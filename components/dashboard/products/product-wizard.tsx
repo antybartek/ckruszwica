@@ -473,7 +473,7 @@ function WizardSuccess({ product, onReset }: { product: Product; onReset: () => 
           </Link>
           {published && product.channels.store && (
             <Link
-              href={`/czesci/${product.slug}`}
+              href={`/sklep?q=${encodeURIComponent(product.sku ?? product.slug)}`}
               className={buttonStyles({ variant: "outline", size: "sm", className: "h-10 gap-1.5 px-4 text-[12px]" })}
             >
               Podgląd w sklepie

@@ -11,15 +11,17 @@ import {
   ShieldCheck,
   Truck,
 } from "lucide-react";
-import { availableCount, getStoreProducts } from "@/lib/db";
+import { CATEGORIES } from "@/lib/catalog";
+import { categoryFacets, catalogStats, loadShoperMeta, queryShoperCatalog } from "@/lib/shoper/catalog";
+import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 import { buttonStyles } from "@/components/ui/button";
 import { CategoryGrid } from "@/components/storefront/category-grid";
-import { ProductCard } from "@/components/storefront/product-card";
 import { ReviewCard } from "@/components/storefront/review-card";
 import { SearchBar } from "@/components/storefront/search-bar";
 import { SectionHeading } from "@/components/storefront/section-heading";
 import { TrustStrip } from "@/components/storefront/trust-strip";
 import { piecesLabel, STORE } from "@/components/storefront/site";
+import { formatPLN } from "@/lib/utils";
 import { VehicleFinder } from "@/components/storefront/vehicle-finder";
 
 export const dynamic = "force-dynamic";
@@ -77,13 +79,17 @@ const STEPS = [
 ];
 
 export default function HomePage() {
-  const products = getStoreProducts();
-  const featured = [...products].sort((a, b) => b.stats.views - a.stats.views).slice(0, 8);
-  const categoryCounts = products.reduce<Record<string, number>>((acc, product) => {
-    acc[product.category] = (acc[product.category] ?? 0) + 1;
-    return acc;
-  }, {});
-  const unitsAvailable = products.reduce((sum, product) => sum + availableCount(product), 0);
+  const { items: featured } = queryShoperCatalog({ page: 1, pageSize: 8, sort: "newest" });
+  const stats = catalogStats();
+  const facets = categoryFacets(loadShoperMeta(), 500);
+  const facetCount = new Map(facets.map((facet) => [facet.id, facet.count]));
+  const categoryCounts = Object.fromEntries(
+    CATEGORIES.map((category) => {
+      const mapped = SHOPER_CATEGORY_BY_KEY[category.key];
+      return [category.key, mapped ? facetCount.get(mapped.id) ?? 0 : 0];
+    }),
+  ) as Record<string, number>;
+  const unitsAvailable = stats.inStock;
 
   return (
     <>
@@ -117,7 +123,7 @@ export default function HomePage() {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/czesci" className={buttonStyles({ size: "lg", className: "group" })}>
+              <Link href="/sklep" className={buttonStyles({ size: "lg", className: "group" })}>
                 Przeglądaj części
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
@@ -153,7 +159,7 @@ export default function HomePage() {
             </ul>
 
             <p className="mt-7 font-mono text-[9.5px] uppercase tracking-[0.14em] text-paper/45">
-              {piecesLabel(products.length)} w katalogu • {unitsAvailable} egzemplarzy • 11 kategorii
+              {piecesLabel(stats.active)} w katalogu • {unitsAvailable} egzemplarzy • 11 kategorii
             </p>
           </div>
 
@@ -248,7 +254,7 @@ export default function HomePage() {
             description="Jedenaście układów, jedna zasada: każdy egzemplarz jest sprawdzony i opisany osobno. Wybierz kategorię albo od razu przejdź do wszystkich części."
             action={
               <Link
-                href="/czesci"
+                href="/sklep"
                 className={buttonStyles({ variant: "outline", size: "md", className: "group" })}
               >
                 Cały katalog
@@ -277,7 +283,7 @@ export default function HomePage() {
             description="Sortowane po zainteresowaniu klientów. Każda karta prowadzi do pełnego raportu egzemplarza: numeru OEM, stanu i historii dawcy."
             action={
               <Link
-                href="/czesci"
+                href="/sklep"
                 className={buttonStyles({ variant: "dark", size: "md", className: "group" })}
               >
                 Zobacz wszystkie
@@ -287,11 +293,41 @@ export default function HomePage() {
           />
           <div className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <Link
+                key={product.id}
+                href={`/sklep/${product.id}`}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/8 bg-white/80 transition hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-ink/[0.04]">
+                  {product.img ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={product.img}
+                      alt={product.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-steel-light">
+                      <PackageCheck className="size-7" aria-hidden="true" />
+                    </div>
+                  )}
+                  <span className="absolute left-2.5 top-2.5 rounded-full bg-paper/90 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-ink">
+                    {product.stock > 0 ? `${product.stock} szt.` : "niedostępny"}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col gap-1.5 p-4">
+                  <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{product.name}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel">
+                    {product.code ? `Kod ${product.code}` : "brak kodu"}
+                  </p>
+                  <p className="mt-auto pt-2 text-[15px] font-semibold text-ink">{formatPLN(product.price)}</p>
+                </div>
+              </Link>
             ))}
           </div>
           <p className="mt-8 text-center font-mono text-[9.5px] uppercase tracking-[0.14em] text-steel">
-            {piecesLabel(products.length)} dostępnych w sklepie • aktualizowane na bieżąco
+            {piecesLabel(stats.active)} dostępnych w sklepie • aktualizowane na bieżąco
           </p>
         </div>
       </section>

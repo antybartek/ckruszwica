@@ -4,11 +4,11 @@ import { Logo } from "@/components/brand/logo";
 import { OPENING_HOURS, STORE } from "./site";
 
 const CATALOG_LINKS = [
-  { href: "/czesci", label: "Wszystkie części" },
-  { href: "/czesci?category=reflektory", label: "Reflektory" },
-  { href: "/czesci?category=lampy-tylne", label: "Lampy tylne" },
-  { href: "/czesci?category=alternatory", label: "Alternatory" },
-  { href: "/czesci?category=turbo", label: "Turbosprężarki" },
+  { href: "/sklep", label: "Wszystkie części" },
+  { href: "/sklep?kategoria=260", label: "Lampy przednie" },
+  { href: "/sklep?kategoria=380", label: "Lampy tylne" },
+  { href: "/sklep?kategoria=571", label: "Alternatory" },
+  { href: "/sklep?kategoria=327", label: "Turbosprężarki" },
 ] as const;
 
 const STORE_LINKS = [

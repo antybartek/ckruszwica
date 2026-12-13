@@ -79,7 +79,7 @@ export function filterProducts(products: Product[], filters: CatalogFilters) {
   return result;
 }
 
-export function catalogHref(filters: CatalogFilters, base = "/czesci") {
+export function catalogHref(filters: CatalogFilters, base = "/sklep") {
   const params = new URLSearchParams();
   Object.entries(filters).forEach(([key, value]) => {
     if (value !== undefined && value !== "" && value !== null) params.set(key, String(value));

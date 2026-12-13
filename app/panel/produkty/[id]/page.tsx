@@ -81,7 +81,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <div className="flex flex-wrap items-center justify-end gap-2">
             <ProductStatusBadge status={product.status} />
             <Link
-              href={`/czesci/${product.slug}`}
+              href={`/sklep?q=${encodeURIComponent(product.sku ?? product.slug)}`}
               className={buttonStyles({ variant: "outline", size: "sm", className: "h-9 gap-1.5 px-3.5 text-[11.5px]" })}
             >
               <Eye className="size-3.5" />

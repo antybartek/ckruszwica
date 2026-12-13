@@ -54,7 +54,7 @@ export function CartDrawer() {
               Każda część w katalogu to konkretny egzemplarz. Znajdź swój numer OEM albo wybierz auto.
             </p>
             <Link
-              href="/czesci"
+              href="/sklep"
               onClick={close}
               className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[13px] font-semibold text-white transition-colors hover:bg-accent-dark"
             >
@@ -94,7 +94,7 @@ export function CartDrawer() {
             <ul className="flex-1 divide-y divide-ink/6 overflow-y-auto scrollbar-thin">
               {lines.map((line) => (
                 <li key={line.productId} className="flex gap-3.5 px-5 py-4">
-                  <Link href={`/czesci/${line.slug}`} onClick={close} className="shrink-0">
+                  <Link href={`/sklep/${line.slug}`} onClick={close} className="shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={line.image}
@@ -105,7 +105,7 @@ export function CartDrawer() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <Link
-                        href={`/czesci/${line.slug}`}
+                        href={`/sklep/${line.slug}`}
                         onClick={close}
                         className="text-[12.5px] font-semibold leading-snug text-ink transition-colors hover:text-accent-dark"
                       >

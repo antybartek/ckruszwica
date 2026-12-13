@@ -26,7 +26,7 @@ function catalogHref(filters: Filters, year?: number) {
   });
   if (year) params.set("year", String(year));
   const query = params.toString();
-  return query ? `/czesci?${query}` : "/czesci";
+  return query ? `/sklep?${query}` : "/sklep";
 }
 
 const SIDES = [
@@ -161,7 +161,7 @@ function FilterPanel({
 
   return (
     <form
-      action="/czesci"
+      action="/sklep"
       method="get"
       onSubmit={() => onDone?.()}
       className={cn(
@@ -178,7 +178,7 @@ function FilterPanel({
               <h2 className="mt-1 font-display text-[22px] font-semibold tracking-[-0.04em]">Filtry</h2>
             </div>
             <Link
-              href="/czesci"
+              href="/sklep"
               onClick={onDone}
               className="text-[11.5px] font-semibold text-steel underline decoration-ink/20 underline-offset-4 hover:text-ink"
             >
@@ -196,7 +196,7 @@ function FilterPanel({
               <h2 className="font-display text-[15px] font-semibold tracking-[-0.02em]">Filtry</h2>
             </div>
             <Link
-              href="/czesci"
+              href="/sklep"
               className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-steel transition-colors hover:text-ink"
             >
               Wyczyść
@@ -390,7 +390,7 @@ function FilterPanel({
               Zastosuj filtry
             </button>
             <Link
-              href="/czesci"
+              href="/sklep"
               className="inline-flex h-9 items-center justify-center rounded-full text-[11px] font-semibold text-steel transition-colors hover:bg-ink/[0.04] hover:text-ink"
             >
               Wyczyść wszystkie
@@ -402,7 +402,7 @@ function FilterPanel({
       {mobile && (
         <div className="flex items-center gap-2 border-t border-ink/10 bg-paper px-5 py-4">
           <Link
-            href="/czesci"
+            href="/sklep"
             onClick={onDone}
             className="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-ink/15 text-[12.5px] font-semibold text-ink"
           >
@@ -473,7 +473,7 @@ export function ActiveFilterChips({
         </Link>
       ))}
       <Link
-        href="/czesci"
+        href="/sklep"
         className="rounded-full px-3 py-1.5 text-[11px] font-semibold text-steel underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink"
       >
         Wyczyść wszystko

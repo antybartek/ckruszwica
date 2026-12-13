@@ -303,7 +303,7 @@ export default async function OrderConfirmationPage({ params }: PageProps) {
 
           <div className="flex flex-col gap-2">
             <Link
-              href="/czesci"
+              href="/sklep"
               className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[12.5px] font-semibold text-white transition-colors hover:bg-accent-dark"
             >
               Wróć do katalogu

@@ -19,7 +19,7 @@ export default function NotFound() {
           Strona, której szukasz, nie istnieje albo oferta została zakończona. Sprawdź aktualne części w katalogu.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/czesci" className={buttonStyles({ size: "lg" })}>
+          <Link href="/sklep" className={buttonStyles({ size: "lg" })}>
             Przeglądaj katalog
           </Link>
           <Link href="/" className={buttonStyles({ variant: "ghost", size: "lg", className: "text-paper hover:bg-white/10" })}>

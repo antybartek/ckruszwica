@@ -26,7 +26,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
     >
       <div className="studio relative aspect-[4/3] overflow-hidden">
         <Link
-          href={`/czesci/${product.slug}`}
+          href={`/sklep?q=${encodeURIComponent(product.sku ?? product.slug)}`}
           aria-label={`Zobacz: ${product.title}`}
           className="absolute inset-0 z-[1]"
         />
@@ -64,7 +64,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
 
         <h3 className="font-display text-[15px] font-semibold leading-[1.22] tracking-[-0.03em]">
           <Link
-            href={`/czesci/${product.slug}`}
+            href={`/sklep?q=${encodeURIComponent(product.sku ?? product.slug)}`}
             className="underline-sweep decoration-transparent transition-colors hover:text-accent-dark"
           >
             {product.shortTitle}

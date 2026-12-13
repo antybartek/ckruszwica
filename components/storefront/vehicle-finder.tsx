@@ -26,11 +26,8 @@ export function VehicleFinder({ className }: { className?: string }) {
       return;
     }
     setError(null);
-    const params = new URLSearchParams();
-    params.set("make", make);
-    if (model) params.set("model", model);
-    if (year) params.set("year", year);
-    router.push(`/czesci?${params.toString()}`);
+    const phrase = [make, model, year].filter(Boolean).join(" ");
+    router.push(`/sklep?q=${encodeURIComponent(phrase)}`);
   };
 
   return (

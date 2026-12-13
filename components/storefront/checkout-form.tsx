@@ -211,7 +211,7 @@ export function CheckoutForm() {
             Koszyk jest pusty. Dodaj konkretny egzemplarz z katalogu — złożenie zamówienia zarezerwuje go na 30 minut.
           </p>
           <Link
-            href="/czesci"
+            href="/sklep"
             className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[13px] font-semibold text-white transition-colors hover:bg-accent-dark"
           >
             Przejdź do katalogu

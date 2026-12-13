@@ -70,7 +70,7 @@ export function ProductActions({
   };
 
   const copyLink = async () => {
-    const url = `${window.location.origin}/czesci/${slug}`;
+    const url = `${window.location.origin}/sklep?q=${encodeURIComponent(slug)}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);

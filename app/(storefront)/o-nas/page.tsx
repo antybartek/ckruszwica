@@ -53,7 +53,7 @@ export default function AboutPage() {
               co ma jeszcze życie: reflektory, alternatory, turbosprężarki, zawieszenie. Resztę oddajemy do recyklingu.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/czesci" className={buttonStyles({ size: "lg" })}>
+              <Link href="/sklep" className={buttonStyles({ size: "lg" })}>
                 Zobacz katalog
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>

@@ -239,7 +239,7 @@ export function ProductTable({ rows, categoryLabel }: { rows: ProductRow[]; cate
                       Edytuj
                     </Link>
                     <Link
-                      href={`/czesci/${row.slug}`}
+                      href={`/sklep?q=${encodeURIComponent(row.sku)}`}
                       className={buttonStyles({ variant: "ghost", size: "sm", className: "h-7 gap-1 px-2 text-[10.5px]" })}
                     >
                       <Eye className="size-3" />
@@ -321,7 +321,7 @@ export function ProductTable({ rows, categoryLabel }: { rows: ProductRow[]; cate
                 Edytuj
               </Link>
               <Link
-                href={`/czesci/${row.slug}`}
+                href={`/sklep?q=${encodeURIComponent(row.sku)}`}
                 className={buttonStyles({ variant: "ghost", size: "sm", className: "h-8 flex-1 gap-1 text-[11px]" })}
               >
                 <Eye className="size-3" />

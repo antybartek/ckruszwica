@@ -8,15 +8,12 @@ import { cn, formatPLN } from "@/lib/utils";
 
 interface SearchResult {
   id: string;
-  slug: string;
   title: string;
-  sku: string;
-  oem: string;
+  code: string;
   price: number;
-  image: string;
-  category: string;
-  available: number;
-  donor: string;
+  image: string | null;
+  stock: number;
+  producer: string;
 }
 
 export function SearchBar({
@@ -95,13 +92,13 @@ export function SearchBar({
     if (trimmed.length < 2) return;
     setOpen(false);
     onNavigate?.();
-    router.push(`/czesci?q=${encodeURIComponent(trimmed)}`);
+    router.push(`/sklep?q=${encodeURIComponent(trimmed)}`);
   };
 
   const goToResult = (result: SearchResult) => {
     setOpen(false);
     onNavigate?.();
-    router.push(`/czesci/${result.slug}`);
+    router.push(`/sklep/${result.id}`);
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -238,7 +235,7 @@ export function SearchBar({
               {results.map((result, index) => (
                 <li key={result.id} role="option" id={`${listId}-${index}`} aria-selected={active === index}>
                   <Link
-                    href={`/czesci/${result.slug}`}
+                    href={`/sklep/${result.id}`}
                     onClick={() => {
                       setOpen(false);
                       onNavigate?.();
@@ -249,20 +246,26 @@ export function SearchBar({
                       active === index ? "bg-ink/[0.05]" : "hover:bg-ink/[0.035]",
                     )}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={result.image}
-                      alt=""
-                      className="size-11 shrink-0 rounded-lg border border-ink/6 bg-white object-contain p-1"
-                    />
+                    {result.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={result.image}
+                        alt=""
+                        className="size-11 shrink-0 rounded-lg border border-ink/6 bg-white object-cover"
+                      />
+                    ) : (
+                      <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-ink/6 bg-white text-steel-light">
+                        <Search className="size-4" aria-hidden="true" />
+                      </span>
+                    )}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[12.5px] font-semibold leading-tight text-ink">
                         {result.title}
                       </span>
                       <span className="mt-1 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.08em] text-steel">
-                        <span>OEM {result.oem}</span>
+                        <span>{result.code ? `Kod ${result.code}` : "brak kodu"}</span>
                         <span className="text-steel-light">•</span>
-                        <span className="truncate">{result.donor}</span>
+                        <span className="truncate">{result.producer || (result.stock > 0 ? `${result.stock} szt.` : "niedostępny")}</span>
                       </span>
                     </span>
                     <span className="shrink-0 font-mono text-[11px] tabular-nums text-ink">{formatPLN(result.price)}</span>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
+import { categoryHref } from "@/lib/shoper/links";
 import { countLabel } from "./site";
 
 export function CategoryGrid({ counts }: { counts: Record<string, number> }) {
@@ -9,7 +10,7 @@ export function CategoryGrid({ counts }: { counts: Record<string, number> }) {
       {CATEGORIES.map((category, index) => (
         <Link
           key={category.key}
-          href={`/czesci?category=${category.key}`}
+          href={categoryHref(category.key)}
           className="card-lift group relative overflow-hidden rounded-2xl border border-ink/8 bg-white/70"
         >
           <div className="studio relative aspect-[5/4] overflow-hidden">

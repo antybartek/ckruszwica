@@ -345,7 +345,7 @@ export default function DeliveryPage() {
               <Phone className="size-4" aria-hidden="true" />
               {STORE.phone}
             </a>
-            <Link href="/czesci" className={buttonStyles({ variant: "outline", size: "md" })}>
+            <Link href="/sklep" className={buttonStyles({ variant: "outline", size: "md" })}>
               Wróć do katalogu
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>

@@ -12,9 +12,8 @@ import { OPENING_HOURS, STORE } from "./site";
 import { SearchBar } from "./search-bar";
 
 const NAV = [
-  { href: "/czesci", label: "Części" },
   { href: "/sklep", label: "Katalog" },
-  { href: "/czesci#marki", label: "Marki" },
+  { href: "/sklep?dostepne=1", label: "Dostępne od ręki" },
   { href: "/dostawa-i-zwroty", label: "Jak kupujemy" },
   { href: "/kontakt", label: "Kontakt" },
 ] as const;
@@ -29,8 +28,8 @@ export function Header() {
   useEffect(() => setMounted(true), []);
 
   const isActive = (href: string) => {
-    if (href === "/czesci") return pathname === "/czesci" || pathname.startsWith("/czesci/");
-    if (href.startsWith("/czesci#")) return false;
+    if (href === "/sklep") return pathname === "/sklep" || pathname.startsWith("/sklep/");
+    if (href.startsWith("/sklep?")) return false;
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
@@ -164,7 +163,7 @@ export function Header() {
               </div>
             </div>
             <Link
-              href="/czesci"
+              href="/sklep"
               onClick={() => setMenuOpen(false)}
               className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full bg-accent text-[13px] font-semibold text-white"
             >

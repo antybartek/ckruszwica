@@ -472,7 +472,7 @@ export function createSocialProduct(product: Product): SocialProduct {
     discountPercent: compareAtPrice ? Math.round((1 - product.price / compareAtPrice) * 100) : null,
     available,
     image: product.images[0] ?? category?.art ?? "/products/inne.svg",
-    url: `${SOCIAL_STORE.siteUrl}/czesci/${product.slug}`,
+    url: `${SOCIAL_STORE.siteUrl}/sklep?q=${encodeURIComponent(product.sku)}`,
     warrantyDays: product.warrantyDays ?? 0,
     warrantyLabel: warrantyLabel(product.warrantyDays ?? 0),
     freeShippingEligible: product.price >= FREE_SHIPPING_THRESHOLD,

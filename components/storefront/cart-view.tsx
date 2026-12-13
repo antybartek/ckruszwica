@@ -67,7 +67,7 @@ export function CartView() {
             historią dawcy.
           </p>
           <Link
-            href="/czesci"
+            href="/sklep"
             className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[13px] font-semibold text-white transition-colors hover:bg-accent-dark"
           >
             Przejdź do katalogu
@@ -106,7 +106,7 @@ export function CartView() {
             <ul className="mt-4 divide-y divide-ink/8 rounded-2xl border border-ink/10 bg-white/75">
               {lines.map((line) => (
                 <li key={line.productId} className="flex gap-4 p-4 md:p-5">
-                  <Link href={`/czesci/${line.slug}`} className="shrink-0">
+                  <Link href={`/sklep/${line.slug}`} className="shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={line.image}
@@ -118,7 +118,7 @@ export function CartView() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <Link
-                          href={`/czesci/${line.slug}`}
+                          href={`/sklep/${line.slug}`}
                           className="text-[13.5px] font-semibold leading-snug transition-colors hover:text-accent-dark"
                         >
                           {line.title}
@@ -178,7 +178,7 @@ export function CartView() {
             </ul>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <Link href="/czesci" className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-steel hover:text-ink">
+              <Link href="/sklep" className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-steel hover:text-ink">
                 <ArrowRight className="size-3.5 rotate-180" aria-hidden="true" />
                 Kontynuuj zakupy
               </Link>
