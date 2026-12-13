@@ -39,6 +39,15 @@ const TOKEN = process.env.SHOPER_TOKEN || "";
 const BASE = `${SHOP}/webapi/rest`;
 const PAGE_LIMIT = 50;
 const PAUSE_MS = Number(process.env.SHOPER_PAUSE_MS || 250);
+const REQ_PER_SEC = Number(process.env.SHOPER_RATE || 1.8);
+let nextSlot = 0;
+/** Globalny limiter: Shoper dlawi powyzej ~2 zadan/s (leaky bucket). */
+async function throttle() {
+  const now = Date.now();
+  const slot = Math.max(now, nextSlot);
+  nextSlot = slot + 1000 / REQ_PER_SEC;
+  if (slot > now) await sleep(slot - now);
+}
 
 if (!TOKEN) {
   console.error("Brak SHOPER_TOKEN (ustaw w .env.local albo w srodowisku).");
@@ -59,13 +68,21 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function api(pathname, params = {}) {
   const url = new URL(BASE + pathname);
   for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
-  for (let attempt = 0; attempt < 6; attempt += 1) {
-    const response = await fetch(url, {
-      headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/json", "User-Agent": "czesci-kruszwica-import/1.0" },
-    });
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    await throttle();
+    let response;
+    try {
+      response = await fetch(url, {
+        headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/json", "User-Agent": "czesci-kruszwica-import/1.0" },
+        signal: AbortSignal.timeout(30_000),
+      });
+    } catch (error) {
+      await sleep(1500 + attempt * 500);
+      continue;
+    }
     if (response.status === 429 || response.status >= 500) {
       const wait = Number(response.headers.get("retry-after") || 2) * 1000;
-      await sleep(Math.max(wait, 1000) + attempt * 250);
+      await sleep(Math.min(Math.max(wait, 1000) + attempt * 250, 15_000));
       continue;
     }
     if (!response.ok) {
@@ -191,23 +208,6 @@ async function main() {
   const lastPage = Math.min(totalPages, maxPages === Infinity ? totalPages : maxPages);
   process.stdout.write(`produkty aktywne: ${total}, stron: ${lastPage} (concurrency: ${concurrency})\n`);
 
-  const stream = fs.createWriteStream(TMP, { flags: "w" });
-  let chain = Promise.resolve();
-  let saved = 0;
-  let started = 0;
-  const startedAt = Date.now();
-
-  const writeLine = (line) => {
-    chain = chain.then(
-      () =>
-        new Promise((resolve) => {
-          if (!stream.write(line)) stream.once("drain", resolve);
-          else resolve();
-        }),
-    );
-    return chain;
-  };
-
   const toRecord = (row) => {
     const tr = row.translations?.pl_PL ?? {};
     const stock = row.stock ?? {};
@@ -240,43 +240,66 @@ async function main() {
     };
   };
 
+  // Kazda strona zapisywana osobno -> import jest wznawialny po przerwaniu.
+  const pagesDir = path.join(DATA_DIR, "pages");
+  fs.mkdirSync(pagesDir, { recursive: true });
+  const pageFile = (page) => path.join(pagesDir, `${String(page).padStart(5, "0")}.ndjson`);
+  const isDone = (page) => fs.existsSync(pageFile(page));
+
+  let completed = 0;
+  for (let page = 1; page <= lastPage; page += 1) if (isDone(page)) completed += 1;
+  if (completed > 0) process.stdout.write(`wznawiam: ${completed} stron juz pobranych\n`);
+
   const queue = [];
-  for (let page = 2; page <= lastPage; page += 1) queue.push(page);
+  for (let page = 1; page <= lastPage; page += 1) if (!isDone(page)) queue.push(page);
+
+  let saved = 0;
+  let started = 0;
+  const startedAt = Date.now();
 
   const worker = async () => {
     while (queue.length > 0) {
       const page = queue.shift();
       if (!page) return;
       const batch = await api("/products", { limit: PAGE_LIMIT, page, filters });
-      for (const row of batch.list) {
-        await writeLine(JSON.stringify(toRecord(row)) + "\n");
-        saved += 1;
-      }
+      const body = batch.list.map((row) => JSON.stringify(toRecord(row))).join("\n") + "\n";
+      const tmp = `${pageFile(page)}.tmp`;
+      fs.writeFileSync(tmp, body);
+      fs.renameSync(tmp, pageFile(page));
+      saved += batch.list.length;
       started += 1;
-      if (started % 25 === 0) {
+      if (started % 10 === 0) {
         const elapsed = (Date.now() - startedAt) / 1000;
-        const rate = saved / Math.max(elapsed, 1);
-        process.stdout.write(`  strony ${started}/${lastPage - 1} | produkty ${saved} | ${rate.toFixed(0)}/s\n`);
+        process.stdout.write(`  strony ${started}/${queue.length + started} | produkty ${saved} | ${(saved / Math.max(elapsed, 1)).toFixed(0)}/s\n`);
       }
       await sleep(PAUSE_MS);
     }
   };
 
-  for (const row of first.list) {
-    await writeLine(JSON.stringify(toRecord(row)) + "\n");
-    saved += 1;
-  }
-
   await Promise.all(Array.from({ length: concurrency }, () => worker()));
-  await chain;
-  await new Promise((resolve) => stream.end(resolve));
 
-  fs.renameSync(TMP, NDJSON);
+  // Scalanie stron w jeden plik (kolejnosc rosnaca).
+  const out = fs.createWriteStream(NDJSON, { flags: "w" });
+  let merged = 0;
+  for (let page = 1; page <= lastPage; page += 1) {
+    const file = pageFile(page);
+    if (!fs.existsSync(file)) continue;
+    const chunk = fs.readFileSync(file);
+    merged += chunk.toString().split("\n").filter(Boolean).length;
+    await new Promise((resolve) => {
+      if (!out.write(chunk)) out.once("drain", resolve);
+      else resolve();
+    });
+  }
+  await new Promise((resolve) => out.end(resolve));
+  fs.rmSync(pagesDir, { recursive: true, force: true });
+  fs.rmSync(TMP, { force: true });
+
   fs.writeFileSync(
     PROGRESS,
-    JSON.stringify({ completedAt: new Date().toISOString(), saved, total, totalPages, shop: SHOP }, null, 1),
+    JSON.stringify({ completedAt: new Date().toISOString(), saved: merged, total, totalPages, shop: SHOP }, null, 1),
   );
-  process.stdout.write(`GOTOWE: zapisano ${saved} produktow do ${path.relative(ROOT, NDJSON)}\n`);
+  process.stdout.write(`GOTOWE: zapisano ${merged} produktow do ${path.relative(ROOT, NDJSON)}\n`);
 }
 
 main().catch((error) => {
