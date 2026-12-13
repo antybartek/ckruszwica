@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="160" height="160" role="img" aria-label="Części Kruszwica — znak">
+  <!-- znak na tle jasnym: płytka ink #0B0E12, K paper #F5F2EA -->
+  <path d="M10 0H30L40 10V30A10 10 0 0 1 30 40H10A10 10 0 0 1 0 30V10A10 10 0 0 1 10 0Z" fill="#0B0E12"/>
+  <path d="M24.49 32.5L16.37 20.82L12.98 20.82L23.08 7.5L30.41 7.5L21.37 19.42L21.37 16.99L32.16 32.5ZM7.84 32.5L7.84 7.5L14.21 7.5L14.21 32.5Z" fill="#F5F2EA"/>
+</svg>

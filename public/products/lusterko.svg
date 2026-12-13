@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Lusterko boczne — wizualizacja produktu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f2ea"/><stop offset=".55" stop-color="#ebe6da"/><stop offset="1" stop-color="#ddd7c8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="58%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0b0e12" stop-opacity=".42"/><stop offset="1" stop-color="#0b0e12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#59636e"/><stop offset=".3" stop-color="#252d35"/><stop offset=".7" stop-color="#10151a"/><stop offset="1" stop-color="#05080b"/>
+    </linearGradient>
+    <linearGradient id="shellLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3ced8" stop-opacity=".55"/><stop offset=".25" stop-color="#8e9aa5" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#d8e6ef"/><stop offset=".35" stop-color="#93a8b5"/><stop offset=".6" stop-color="#5b707e"/><stop offset="1" stop-color="#253640"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eef2f5"/><stop offset=".4" stop-color="#8f9aa4"/><stop offset=".6" stop-color="#e4e9ed"/><stop offset="1" stop-color="#6f7a84"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#0b0e12" stroke-opacity=".05"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+  <g stroke="#0b0e12" stroke-opacity=".18">
+    <path d="M56 56h26M56 56v26M1144 56h-26M1144 56v26M56 844h26M56 844v-26M1144 844h-26M1144 844v-26" fill="none"/>
+  </g>
+
+  <ellipse cx="600" cy="726" rx="330" ry="50" fill="url(#shadow)" filter="url(#soft)"/>
+
+  <g transform="rotate(-6 600 460)">
+    <!-- mounting base / arm -->
+    <path d="M640 588l18 68 40 60c10 15 2 34-16 36l-62 8c-18 2-30-12-30-30v-58Z" fill="#161c22" stroke="#3b444d" stroke-width="3"/>
+    <path d="M664 640l22 52 20 30" fill="none" stroke="#59636e" stroke-width="16" stroke-linecap="round"/>
+    <path d="M664 640l22 52 20 30" fill="none" stroke="#252d35" stroke-width="10" stroke-linecap="round"/>
+    <path d="M656 744c18-2 38 4 48 14" fill="none" stroke="#47515b" stroke-width="2" opacity=".7"/>
+
+    <!-- glass (behind housing rim) -->
+    <path d="M430 452c10-92 88-158 190-170 62-7 122 4 160 28 26 17 36 42 34 78-3 72-46 140-118 174-56 27-128 31-184 10-54-20-88-60-82-120Z" fill="url(#glass)"/>
+    <path d="M430 452c10-92 88-158 190-170 62-7 122 4 160 28 26 17 36 42 34 78-3 72-46 140-118 174-56 27-128 31-184 10-54-20-88-60-82-120Z" fill="none" stroke="#0a0e12" stroke-width="10"/>
+
+    <!-- glass reflections -->
+    <path d="M470 420c32-58 92-98 164-108" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="12" stroke-linecap="round"/>
+    <path d="M500 470c26-38 66-66 112-78" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
+    <path d="M720 350l-96 214" stroke="#ffffff" stroke-opacity=".13" stroke-width="34"/>
+
+    <!-- housing shell -->
+    <path d="M414 456c14-96 96-164 202-174 68-6 132 8 172 36 24 17 32 42 26 74l-18 92c-6 30-26 54-54 70-74 42-174 46-252 12-54-24-84-64-76-110Z" fill="none" stroke="url(#shell)" stroke-width="52" stroke-linejoin="round"/>
+    <path d="M414 456c14-96 96-164 202-174 68-6 132 8 172 36 24 17 32 42 26 74l-18 92c-6 30-26 54-54 70-74 42-174 46-252 12-54-24-84-64-76-110Z" fill="none" stroke="#05080b" stroke-width="16" stroke-linejoin="round" opacity=".7"/>
+
+    <!-- outer cap -->
+    <path d="M812 340c34 6 52 28 46 62l-20 104c-6 34-30 58-66 68l-38-196c26-26 52-42 78-38Z" fill="url(#shell)"/>
+    <path d="M812 340c34 6 52 28 46 62l-20 104c-6 34-30 58-66 68" fill="none" stroke="#6f7a85" stroke-opacity=".5" stroke-width="2"/>
+
+    <!-- top shell -->
+    <path d="M446 430c18-72 86-126 176-138" fill="none" stroke="#7b8792" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- turn signal strip -->
+    <path d="M430 520c10 22 28 40 52 52" fill="none" stroke="#ff7a3d" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+    <path d="M430 520c10 22 28 40 52 52" fill="none" stroke="#ffd7b8" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+
+    <!-- bottom trim -->
+    <path d="M452 590c64 38 156 42 238 12" fill="none" stroke="#1c232a" stroke-width="14" stroke-linecap="round"/>
+    <path d="M452 590c64 38 156 42 238 12" fill="none" stroke="#65717c" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- camera -->
+    <circle cx="804" cy="600" r="14" fill="#070a0d" stroke="#69747f" stroke-width="2"/>
+    <circle cx="804" cy="600" r="6" fill="#2c4d63"/>
+
+    <!-- shell highlights -->
+    <path d="M446 414c22-58 74-100 142-116" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="8" stroke-linecap="round"/>
+    <path d="M846 424c-4 44-18 86-42 120" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,6070 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "id": "p_un000914",
+      "sku": "UN-000914",
+      "slug": "czesc-samochodowa-un-000914",
+      "title": "Część samochodowa",
+      "shortTitle": "Część samochodowa",
+      "category": "inne",
+      "oem": "432423432",
+      "oemAlt": [],
+      "brand": "Do uzupełnienia",
+      "partBrand": "Do weryfikacji",
+      "donor": null,
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": null,
+      "price": 360,
+      "compareAtPrice": null,
+      "units": [
+        {
+          "id": "UN-000914-U1",
+          "code": "UN-000914-A",
+          "location": "Nowe przyjęcie",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 180,
+          "acquiredAt": "2026-12-12T10:08:54.468Z"
+        }
+      ],
+      "location": "Nowe przyjęcie",
+      "images": [
+        "/products/zawieszenie.svg"
+      ],
+      "shortDescription": "Część samochodowa • pojazd do potwierdzenia • OEM 432423432",
+      "description": "Część samochodowa. Część przyjęta do magazynu w Kruszwicy, numer katalogowy 432423432.\n\nElementy, które trudno zaszufladkować — zawsze opisane osobno.\n\nOcena stanu: B — dobry. Stan wstępnie oceniony na podstawie zdjęć — wymaga potwierdzenia przy wydaniu.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym — sprzedajemy dokładnie tę część, którą widzisz. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Do weryfikacji"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "432423432"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Nowe przyjęcie"
+        }
+      ],
+      "fitment": [],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "ai": {
+        "confidence": 78,
+        "oemVerified": false,
+        "state": "to-verify",
+        "notes": [
+          "Numer OEM 432423432 ma poprawny format, ale nie został potwierdzony w katalogu — wymaga weryfikacji (TecDoc / katalog producenta).",
+          "Nie oznaczono kompatybilności. AI nie zgaduje zgodności bez weryfikacji OEM.",
+          "Opis wygenerowany lokalnie (tryb demo). Po dodaniu DEEPSEEK_API_KEY treść wzbogaci model DeepSeek."
+        ],
+        "analyzedAt": "2026-12-12T10:08:54.460Z"
+      },
+      "stats": {
+        "views": 0,
+        "watchers": 0,
+        "sold30d": 0
+      },
+      "createdAt": "2026-12-12T10:08:54.468Z",
+      "warrantyDays": 365,
+      "weightKg": 2,
+      "damageNotes": [
+        "Stan wstępnie oceniony na podstawie zdjęć — wymaga potwierdzenia przy wydaniu."
+      ],
+      "seo": {
+        "title": "Część samochodowa — OEM 432423432 | Części Kruszwica",
+        "description": "Część samochodowa • pojazd do potwierdzenia • OEM 432423432",
+        "keywords": [
+          "do uzupełnienia",
+          "inne",
+          "432423432"
+        ]
+      }
+    },
+    {
+      "id": "p_un000913",
+      "sku": "UN-000913",
+      "slug": "czesc-samochodowa-9432048392482394-un-000913",
+      "title": "Część samochodowa",
+      "shortTitle": "Część samochodowa",
+      "category": "inne",
+      "oem": "9432048392482394",
+      "oemAlt": [],
+      "brand": "Do uzupełnienia",
+      "partBrand": "Do weryfikacji",
+      "donor": null,
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": null,
+      "price": 370,
+      "compareAtPrice": null,
+      "units": [
+        {
+          "id": "UN-000913-U1",
+          "code": "UN-000913-A",
+          "location": "Nowe przyjęcie",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 185,
+          "acquiredAt": "2026-12-12T10:08:29.757Z"
+        }
+      ],
+      "location": "Nowe przyjęcie",
+      "images": [
+        "/products/alternator.svg"
+      ],
+      "shortDescription": "Część samochodowa • pojazd do potwierdzenia • OEM 9432048392482394",
+      "description": "Część samochodowa. Część przyjęta do magazynu w Kruszwicy, numer katalogowy 9432048392482394.\n\nElementy, które trudno zaszufladkować — zawsze opisane osobno.\n\nOcena stanu: B — dobry. Stan wstępnie oceniony na podstawie zdjęć — wymaga potwierdzenia przy wydaniu.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym — sprzedajemy dokładnie tę część, którą widzisz. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Do weryfikacji"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "9432048392482394"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Nowe przyjęcie"
+        }
+      ],
+      "fitment": [],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": false
+      },
+      "ai": {
+        "confidence": 78,
+        "oemVerified": false,
+        "state": "to-verify",
+        "notes": [
+          "Numer OEM 9432048392482394 ma poprawny format, ale nie został potwierdzony w katalogu — wymaga weryfikacji (TecDoc / katalog producenta).",
+          "Nie oznaczono kompatybilności. AI nie zgaduje zgodności bez weryfikacji OEM.",
+          "Opis wygenerowany lokalnie (tryb demo). Po dodaniu DEEPSEEK_API_KEY treść wzbogaci model DeepSeek."
+        ],
+        "analyzedAt": "2026-12-12T10:08:29.727Z"
+      },
+      "stats": {
+        "views": 0,
+        "watchers": 0,
+        "sold30d": 0
+      },
+      "createdAt": "2026-12-12T10:08:29.757Z",
+      "warrantyDays": 365,
+      "weightKg": 2,
+      "damageNotes": [
+        "Stan wstępnie oceniony na podstawie zdjęć — wymaga potwierdzenia przy wydaniu."
+      ],
+      "seo": {
+        "title": "Część samochodowa — OEM 9432048392482394 | Części Kruszwica",
+        "description": "Część samochodowa • pojazd do potwierdzenia • OEM 9432048392482394",
+        "keywords": [
+          "do uzupełnienia",
+          "inne",
+          "9432048392482394"
+        ]
+      }
+    },
+    {
+      "id": "p_vw000125",
+      "sku": "VW-000125",
+      "slug": "reflektor-przedni-lewy-led-5g1941005",
+      "title": "Reflektor przedni lewy LED Volkswagen Golf VII (2013–2017)",
+      "shortTitle": "Reflektor przedni lewy LED",
+      "category": "reflektory",
+      "oem": "5G1941005",
+      "oemAlt": [
+        "5G1941005A",
+        "5G1941753"
+      ],
+      "brand": "Volkswagen",
+      "partBrand": "Hella / Volkswagen",
+      "donor": {
+        "make": "Volkswagen",
+        "model": "Golf VII",
+        "generation": "5G",
+        "years": "2013–2017",
+        "engine": "2.0 TDI CRBC",
+        "vin": "WVWZZZAUZFW012345"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": "lewa",
+      "color": "Czarny",
+      "price": 429,
+      "compareAtPrice": 899,
+      "units": [
+        {
+          "id": "VW-000125-U1",
+          "code": "VW-000125-A",
+          "location": "Regał A-03",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 206,
+          "acquiredAt": "2026-11-23T13:00:00.000Z",
+          "donorVin": "WVWZZZAUZFW012345"
+        }
+      ],
+      "location": "Regał A-03",
+      "images": [
+        "/products/reflektor.svg"
+      ],
+      "shortDescription": "Reflektory • Volkswagen Golf VII • OEM 5G1941005",
+      "description": "Reflektor przedni lewy LED Volkswagen Golf VII (2013–2017) — oryginalna część używana pochodząca z Volkswagen Golf VII 5G (2013–2017), silnik 2.0 TDI CRBC. Numer katalogowy 5G1941005 został zweryfikowany w katalogu producenta.\n\nReflektor sprawdzony pod kątem szczelności, kompletności mocowań i działania wszystkich funkcji świetlnych. Klosz bez pęknięć, odbłyśnik czysty.\n\nUwagi o stanie: Drobne rysy na kloszu, niewidoczne po montażu; Kompletny moduł LED i mocowania.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Hella / Volkswagen"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "5G1941005"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "5G1941005A, 5G1941753"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "lewa"
+        },
+        {
+          "label": "Kolor",
+          "value": "Czarny"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "4,8 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał A-03"
+        },
+        {
+          "label": "Technologia",
+          "value": "Full LED + DRL"
+        },
+        {
+          "label": "Kierunkowskaz",
+          "value": "Dynamiczny, sprawny"
+        },
+        {
+          "label": "Kompletność",
+          "value": "Moduł, żarówki, mocowania"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Volkswagen",
+          "model": "Golf VII",
+          "years": "2013–2017",
+          "engine": "1.2 / 1.4 / 1.6 / 2.0"
+        },
+        {
+          "make": "Volkswagen",
+          "model": "Golf VII Variant",
+          "years": "2014–2017"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-VW-000125",
+      "publishedAt": "2026-12-01T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 1240,
+        "watchers": 23,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 4.8,
+      "damageNotes": [
+        "Drobne rysy na kloszu, niewidoczne po montażu",
+        "Kompletny moduł LED i mocowania"
+      ],
+      "seo": {
+        "title": "Reflektor przedni lewy LED — OEM 5G1941005 | Części Kruszwica",
+        "description": "Reflektor przedni lewy LED do Volkswagen Golf VII. Oryginał, OEM 5G1941005, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "volkswagen",
+          "golf vii",
+          "reflektory",
+          "5g1941005",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_vw000131",
+      "sku": "VW-000131",
+      "slug": "reflektor-przedni-prawy-full-led-3g1941006",
+      "title": "Reflektor przedni prawy Full LED Volkswagen Passat B8 (2015–2019)",
+      "shortTitle": "Reflektor przedni prawy Full LED",
+      "category": "reflektory",
+      "oem": "3G1941006",
+      "oemAlt": [
+        "3G1941006A"
+      ],
+      "brand": "Volkswagen",
+      "partBrand": "Hella / Volkswagen",
+      "donor": {
+        "make": "Volkswagen",
+        "model": "Passat B8",
+        "generation": "3G",
+        "years": "2015–2019",
+        "engine": "2.0 TDI DFCA",
+        "vin": "WVWZZZ3CZHE045678"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": "prawa",
+      "color": "Czarny",
+      "price": 649,
+      "compareAtPrice": 1490,
+      "units": [
+        {
+          "id": "VW-000131-U1",
+          "code": "VW-000131-A",
+          "location": "Regał A-04",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 312,
+          "acquiredAt": "2026-11-23T13:00:00.000Z",
+          "donorVin": "WVWZZZ3CZHE045678"
+        }
+      ],
+      "location": "Regał A-04",
+      "images": [
+        "/products/reflektor.svg"
+      ],
+      "shortDescription": "Reflektory • Volkswagen Passat B8 • OEM 3G1941006",
+      "description": "Reflektor przedni prawy Full LED Volkswagen Passat B8 (2015–2019) — oryginalna część używana pochodząca z Volkswagen Passat B8 3G (2015–2019), silnik 2.0 TDI DFCA. Numer katalogowy 3G1941006 został zweryfikowany w katalogu producenta.\n\nReflektor sprawdzony pod kątem szczelności, kompletności mocowań i działania wszystkich funkcji świetlnych. Klosz bez pęknięć, odbłyśnik czysty.\n\nUwagi o stanie: Klosz bez pęknięć i zmatowień; Sprawne poziomowanie i moduł AFS.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Hella / Volkswagen"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "3G1941006"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "3G1941006A"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "prawa"
+        },
+        {
+          "label": "Kolor",
+          "value": "Czarny"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "6,2 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał A-04"
+        },
+        {
+          "label": "Technologia",
+          "value": "Full LED Matrix"
+        },
+        {
+          "label": "Poziomowanie",
+          "value": "Automatyczne, sprawne"
+        },
+        {
+          "label": "Kompletność",
+          "value": "Moduł, sterownik, mocowania"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Volkswagen",
+          "model": "Passat B8",
+          "years": "2015–2019",
+          "engine": "1.6 / 2.0 TDI, 1.4 / 2.0 TSI"
+        },
+        {
+          "make": "Volkswagen",
+          "model": "Passat B8 Variant",
+          "years": "2015–2019"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-VW-000131",
+      "publishedAt": "2026-12-01T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 890,
+        "watchers": 17,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 6.2,
+      "damageNotes": [
+        "Klosz bez pęknięć i zmatowień",
+        "Sprawne poziomowanie i moduł AFS"
+      ],
+      "seo": {
+        "title": "Reflektor przedni prawy Full LED — OEM 3G1941006 | Części Kruszwica",
+        "description": "Reflektor przedni prawy Full LED do Volkswagen Passat B8. Oryginał, OEM 3G1941006, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "volkswagen",
+          "passat b8",
+          "reflektory",
+          "3g1941006",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_sk000214",
+      "sku": "SK-000214",
+      "slug": "lampa-tylna-lewa-kombi-5e5945111",
+      "title": "Lampa tylna lewa Skoda Octavia III kombi (2013–2017)",
+      "shortTitle": "Lampa tylna lewa kombi",
+      "category": "lampy-tylne",
+      "oem": "5E5945111",
+      "oemAlt": [
+        "5E5945111A"
+      ],
+      "brand": "Skoda",
+      "partBrand": "Skoda / Hella",
+      "donor": {
+        "make": "Skoda",
+        "model": "Octavia III",
+        "generation": "5E",
+        "years": "2013–2017",
+        "engine": "2.0 TDI CRVA"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": "lewa",
+      "color": "Czerwony",
+      "price": 259,
+      "compareAtPrice": 489,
+      "units": [
+        {
+          "id": "SK-000214-U1",
+          "code": "SK-000214-A",
+          "location": "Regał A-11",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 124,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał A-11",
+      "images": [
+        "/products/lampa-tylna.svg"
+      ],
+      "shortDescription": "Lampy tylne • Skoda Octavia III • OEM 5E5945111",
+      "description": "Lampa tylna lewa Skoda Octavia III kombi (2013–2017) — oryginalna część używana pochodząca z Skoda Octavia III 5E (2013–2017), silnik 2.0 TDI CRVA. Numer katalogowy 5E5945111 został zweryfikowany w katalogu producenta.\n\nLampa kompletna, z nieuszkodzonym kloszem i sprawnym wkładem LED. Wszystkie zaczepy na miejscu, uszczelka bez śladów przecieku.\n\nUwagi o stanie: Powierzchowne rysy na kloszu; Wszystkie zaczepy kompletne.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Skoda / Hella"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "5E5945111"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "5E5945111A"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "lewa"
+        },
+        {
+          "label": "Kolor",
+          "value": "Czerwony"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "2,1 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał A-11"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Skoda",
+          "model": "Octavia III Kombi",
+          "years": "2013–2017"
+        },
+        {
+          "make": "Skoda",
+          "model": "Octavia III Combi",
+          "years": "2013–2017",
+          "engine": "wszystkie"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-SK-000214",
+      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 612,
+        "watchers": 9,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 2.1,
+      "damageNotes": [
+        "Powierzchowne rysy na kloszu",
+        "Wszystkie zaczepy kompletne"
+      ],
+      "seo": {
+        "title": "Lampa tylna lewa kombi — OEM 5E5945111 | Części Kruszwica",
+        "description": "Lampa tylna lewa kombi do Skoda Octavia III. Oryginał, OEM 5E5945111, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "skoda",
+          "octavia iii",
+          "lampy-tylne",
+          "5e5945111",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_au000318",
+      "sku": "AU-000318",
+      "slug": "lampa-tylna-prawa-led-8w5945094",
+      "title": "Lampa tylna prawa LED Audi A4 B9 (2016–2019)",
+      "shortTitle": "Lampa tylna prawa LED",
+      "category": "lampy-tylne",
+      "oem": "8W5945094",
+      "oemAlt": [
+        "8W5945094A",
+        "8W5945094B"
+      ],
+      "brand": "Audi",
+      "partBrand": "Audi / Valeo",
+      "donor": {
+        "make": "Audi",
+        "model": "A4 B9",
+        "generation": "8W",
+        "years": "2016–2019",
+        "engine": "2.0 TDI DETA",
+        "vin": "WAUZZZF48JA123987"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": "prawa",
+      "color": "Czerwony",
+      "price": 389,
+      "compareAtPrice": 749,
+      "units": [
+        {
+          "id": "AU-000318-U1",
+          "code": "AU-000318-A",
+          "location": "Regał A-12",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 187,
+          "acquiredAt": "2026-11-23T13:00:00.000Z",
+          "donorVin": "WAUZZZF48JA123987"
+        }
+      ],
+      "location": "Regał A-12",
+      "images": [
+        "/products/lampa-tylna.svg"
+      ],
+      "shortDescription": "Lampy tylne • Audi A4 B9 • OEM 8W5945094",
+      "description": "Lampa tylna prawa LED Audi A4 B9 (2016–2019) — oryginalna część używana pochodząca z Audi A4 B9 8W (2016–2019), silnik 2.0 TDI DETA. Numer katalogowy 8W5945094 został zweryfikowany w katalogu producenta.\n\nLampa kompletna, z nieuszkodzonym kloszem i sprawnym wkładem LED. Wszystkie zaczepy na miejscu, uszczelka bez śladów przecieku.\n\nUwagi o stanie: Klosz bez pęknięć, delikatne ślady użytkowania; Sprawne dynamiczne kierunkowskazy.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Audi / Valeo"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "8W5945094"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "8W5945094A, 8W5945094B"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "prawa"
+        },
+        {
+          "label": "Kolor",
+          "value": "Czerwony"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "2,6 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał A-12"
+        },
+        {
+          "label": "Technologia",
+          "value": "LED"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Audi",
+          "model": "A4 B9",
+          "years": "2016–2019",
+          "engine": "sedan / Avant"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-AU-000318",
+      "publishedAt": "2026-12-02T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 742,
+        "watchers": 14,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 2.6,
+      "damageNotes": [
+        "Klosz bez pęknięć, delikatne ślady użytkowania",
+        "Sprawne dynamiczne kierunkowskazy"
+      ],
+      "seo": {
+        "title": "Lampa tylna prawa LED — OEM 8W5945094 | Części Kruszwica",
+        "description": "Lampa tylna prawa LED do Audi A4 B9. Oryginał, OEM 8W5945094, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "audi",
+          "a4 b9",
+          "lampy-tylne",
+          "8w5945094",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_vw000402",
+      "sku": "VW-000402",
+      "slug": "alternator-valeo-14v-140a-03l903023f",
+      "title": "Alternator Valeo 14V 140A Volkswagen 2.0 TDI",
+      "shortTitle": "Alternator Valeo 14V 140A",
+      "category": "alternatory",
+      "oem": "03L903023F",
+      "oemAlt": [
+        "03L903023C",
+        "0124525086",
+        "0124525127"
+      ],
+      "brand": "Volkswagen",
+      "partBrand": "Valeo",
+      "donor": {
+        "make": "Volkswagen",
+        "model": "Passat B8",
+        "generation": "3G",
+        "years": "2015–2019",
+        "engine": "2.0 TDI CRLB"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": null,
+      "price": 349,
+      "compareAtPrice": 890,
+      "units": [
+        {
+          "id": "VW-000402-U1",
+          "code": "VW-000402-A",
+          "location": "Regał B-02",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 168,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał B-02",
+      "images": [
+        "/products/alternator.svg"
+      ],
+      "shortDescription": "Alternatory • Volkswagen Passat B8 • OEM 03L903023F",
+      "description": "Alternator Valeo 14V 140A Volkswagen 2.0 TDI — oryginalna część używana pochodząca z Volkswagen Passat B8 3G (2015–2019), silnik 2.0 TDI CRLB. Numer katalogowy 03L903023F został zweryfikowany w katalogu producenta.\n\nAlternator po teście na stanowisku: prawidłowe napięcie ładowania, brak hałasu łożysk, kompletny regulator napięcia. Nowy pasek nie jest dołączany.\n\nUwagi o stanie: Obudowa z śladami eksploatacji; Łożyska bez luzu, kompletny regulator.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Valeo"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "03L903023F"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "03L903023C, 0124525086, 0124525127"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "6,9 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał B-02"
+        },
+        {
+          "label": "Napięcie",
+          "value": "14 V"
+        },
+        {
+          "label": "Prąd ładowania",
+          "value": "140 A"
+        },
+        {
+          "label": "Rola",
+          "value": "Klimatyzacja + Start-Stop"
+        },
+        {
+          "label": "Test",
+          "value": "Stanowisko — wynik pozytywny"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Volkswagen",
+          "model": "Golf VI / VII",
+          "years": "2009–2020",
+          "engine": "2.0 TDI"
+        },
+        {
+          "make": "Volkswagen",
+          "model": "Passat B7 / B8",
+          "years": "2010–2019",
+          "engine": "2.0 TDI"
+        },
+        {
+          "make": "Skoda",
+          "model": "Octavia II / III",
+          "years": "2008–2019",
+          "engine": "2.0 TDI"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-VW-000402",
+      "publishedAt": "2026-12-02T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 980,
+        "watchers": 11,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 6.9,
+      "damageNotes": [
+        "Obudowa z śladami eksploatacji",
+        "Łożyska bez luzu, kompletny regulator"
+      ],
+      "seo": {
+        "title": "Alternator Valeo 14V 140A — OEM 03L903023F | Części Kruszwica",
+        "description": "Alternator Valeo 14V 140A do Volkswagen Passat B8. Oryginał, OEM 03L903023F, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "volkswagen",
+          "passat b8",
+          "alternatory",
+          "03l903023f",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_op000117",
+      "sku": "OP-000117",
+      "slug": "alternator-bosch-14v-120a-13579648",
+      "title": "Alternator Bosch 14V 120A Opel Astra J 1.6",
+      "shortTitle": "Alternator Bosch 14V 120A",
+      "category": "alternatory",
+      "oem": "13579648",
+      "oemAlt": [
+        "0124525020",
+        "13502593"
+      ],
+      "brand": "Opel",
+      "partBrand": "Bosch",
+      "donor": {
+        "make": "Opel",
+        "model": "Astra J",
+        "generation": "P10",
+        "years": "2009–2015",
+        "engine": "1.6 16V A16XER"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": null,
+      "price": 289,
+      "compareAtPrice": 690,
+      "units": [
+        {
+          "id": "OP-000117-U1",
+          "code": "OP-000117-A",
+          "location": "Regał B-03",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 139,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał B-03",
+      "images": [
+        "/products/alternator.svg"
+      ],
+      "shortDescription": "Alternatory • Opel Astra J • OEM 13579648",
+      "description": "Alternator Bosch 14V 120A Opel Astra J 1.6 — oryginalna część używana pochodząca z Opel Astra J P10 (2009–2015), silnik 1.6 16V A16XER. Numer katalogowy 13579648 został zweryfikowany w katalogu producenta.\n\nAlternator po teście na stanowisku: prawidłowe napięcie ładowania, brak hałasu łożysk, kompletny regulator napięcia. Nowy pasek nie jest dołączany.\n\nUwagi o stanie: Drobne ślady korozji na obudowie; Koło pasowe bez luzu.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Bosch"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "13579648"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "0124525020, 13502593"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "6,1 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał B-03"
+        },
+        {
+          "label": "Napięcie",
+          "value": "14 V"
+        },
+        {
+          "label": "Prąd ładowania",
+          "value": "120 A"
+        },
+        {
+          "label": "Test",
+          "value": "Stanowisko — wynik pozytywny"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Opel",
+          "model": "Astra J",
+          "years": "2009–2015",
+          "engine": "1.6 / 1.8"
+        },
+        {
+          "make": "Opel",
+          "model": "Insignia A",
+          "years": "2008–2017",
+          "engine": "1.8"
+        },
+        {
+          "make": "Chevrolet",
+          "model": "Cruze",
+          "years": "2009–2015",
+          "engine": "1.6 / 1.8"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-OP-000117",
+      "publishedAt": "2026-11-30T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 436,
+        "watchers": 6,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 6.1,
+      "damageNotes": [
+        "Drobne ślady korozji na obudowie",
+        "Koło pasowe bez luzu"
+      ],
+      "seo": {
+        "title": "Alternator Bosch 14V 120A — OEM 13579648 | Części Kruszwica",
+        "description": "Alternator Bosch 14V 120A do Opel Astra J. Oryginał, OEM 13579648, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "opel",
+          "astra j",
+          "alternatory",
+          "13579648",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_bm000233",
+      "sku": "BM-000233",
+      "slug": "rozrusznik-bosch-2-0d-12417610351",
+      "title": "Rozrusznik Bosch BMW 320d F30 2.0d",
+      "shortTitle": "Rozrusznik Bosch 2.0d",
+      "category": "rozruszniki",
+      "oem": "12417610351",
+      "oemAlt": [
+        "12417610352",
+        "0001139033"
+      ],
+      "brand": "BMW",
+      "partBrand": "Bosch",
+      "donor": {
+        "make": "BMW",
+        "model": "Seria 3 F30",
+        "generation": "F30",
+        "years": "2012–2019",
+        "engine": "2.0d N47D20",
+        "vin": "WBA3B110X0F123456"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": null,
+      "color": null,
+      "price": 329,
+      "compareAtPrice": 899,
+      "units": [
+        {
+          "id": "BM-000233-U1",
+          "code": "BM-000233-A",
+          "location": "Regał B-08",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 158,
+          "acquiredAt": "2026-11-23T13:00:00.000Z",
+          "donorVin": "WBA3B110X0F123456"
+        }
+      ],
+      "location": "Regał B-08",
+      "images": [
+        "/products/rozrusznik.svg"
+      ],
+      "shortDescription": "Rozruszniki • BMW Seria 3 F30 • OEM 12417610351",
+      "description": "Rozrusznik Bosch BMW 320d F30 2.0d — oryginalna część używana pochodząca z BMW Seria 3 F30 F30 (2012–2019), silnik 2.0d N47D20. Numer katalogowy 12417610351 został zweryfikowany w katalogu producenta.\n\nRozrusznik po kontroli rozruchu pod obciążeniem. Bendix pracuje płynnie, szczotki i tuleje w dobrym stanie, obudowa bez pęknięć.\n\nUwagi o stanie: Obudowa czysta, bez pęknięć; Bendix i szczotki w bardzo dobrym stanie.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Bosch"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "12417610351"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "12417610352, 0001139033"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "4,2 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał B-08"
+        },
+        {
+          "label": "Napięcie",
+          "value": "12 V"
+        },
+        {
+          "label": "Moc",
+          "value": "2,2 kW"
+        },
+        {
+          "label": "Test",
+          "value": "Rozruch pod obciążeniem — pozytywny"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "BMW",
+          "model": "Seria 3 F30 / F31",
+          "years": "2012–2019",
+          "engine": "2.0d"
+        },
+        {
+          "make": "BMW",
+          "model": "Seria 5 F10",
+          "years": "2010–2016",
+          "engine": "2.0d"
+        },
+        {
+          "make": "BMW",
+          "model": "X3 F25",
+          "years": "2010–2017",
+          "engine": "2.0d"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-BM-000233",
+      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 521,
+        "watchers": 8,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 4.2,
+      "damageNotes": [
+        "Obudowa czysta, bez pęknięć",
+        "Bendix i szczotki w bardzo dobrym stanie"
+      ],
+      "seo": {
+        "title": "Rozrusznik Bosch 2.0d — OEM 12417610351 | Części Kruszwica",
+        "description": "Rozrusznik Bosch 2.0d do BMW Seria 3 F30. Oryginał, OEM 12417610351, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "bmw",
+          "seria 3 f30",
+          "rozruszniki",
+          "12417610351",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_fo000156",
+      "sku": "FO-000156",
+      "slug": "rozrusznik-valeo-1-6-cv6t-11000-ab",
+      "title": "Rozrusznik Valeo Ford Focus MK3 1.6 Ti-VCT",
+      "shortTitle": "Rozrusznik Valeo 1.6",
+      "category": "rozruszniki",
+      "oem": "CV6T-11000-AB",
+      "oemAlt": [
+        "CV6T11000AB",
+        "438138"
+      ],
+      "brand": "Ford",
+      "partBrand": "Valeo",
+      "donor": {
+        "make": "Ford",
+        "model": "Focus MK3",
+        "generation": "C346",
+        "years": "2011–2018",
+        "engine": "1.6 Ti-VCT PNDA"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": null,
+      "price": 219,
+      "compareAtPrice": 559,
+      "units": [
+        {
+          "id": "FO-000156-U1",
+          "code": "FO-000156-A",
+          "location": "Regał B-09",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 105,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał B-09",
+      "images": [
+        "/products/rozrusznik.svg"
+      ],
+      "shortDescription": "Rozruszniki • Ford Focus MK3 • OEM CV6T-11000-AB",
+      "description": "Rozrusznik Valeo Ford Focus MK3 1.6 Ti-VCT — oryginalna część używana pochodząca z Ford Focus MK3 C346 (2011–2018), silnik 1.6 Ti-VCT PNDA. Numer katalogowy CV6T-11000-AB został zweryfikowany w katalogu producenta.\n\nRozrusznik po kontroli rozruchu pod obciążeniem. Bendix pracuje płynnie, szczotki i tuleje w dobrym stanie, obudowa bez pęknięć.\n\nUwagi o stanie: Ślady eksploatacji na obudowie; Sprawny rozruch na zimnym silniku.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Valeo"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "CV6T-11000-AB"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "CV6T11000AB, 438138"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "3,8 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał B-09"
+        },
+        {
+          "label": "Napięcie",
+          "value": "12 V"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Ford",
+          "model": "Focus MK3",
+          "years": "2011–2018",
+          "engine": "1.6"
+        },
+        {
+          "make": "Ford",
+          "model": "C-Max MK2",
+          "years": "2011–2019",
+          "engine": "1.6"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-FO-000156",
+      "publishedAt": "2026-11-28T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 305,
+        "watchers": 3,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 3.8,
+      "damageNotes": [
+        "Ślady eksploatacji na obudowie",
+        "Sprawny rozruch na zimnym silniku"
+      ],
+      "seo": {
+        "title": "Rozrusznik Valeo 1.6 — OEM CV6T-11000-AB | Części Kruszwica",
+        "description": "Rozrusznik Valeo 1.6 do Ford Focus MK3. Oryginał, OEM CV6T-11000-AB, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "ford",
+          "focus mk3",
+          "rozruszniki",
+          "cv6t-11000-ab",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_op000301",
+      "sku": "OP-000301",
+      "slug": "zderzak-przedni-13225738",
+      "title": "Zderzak przedni Opel Insignia A (2013–2017)",
+      "shortTitle": "Zderzak przedni",
+      "category": "zderzaki",
+      "oem": "13225738",
+      "oemAlt": [
+        "13225737",
+        "13225738"
+      ],
+      "brand": "Opel",
+      "partBrand": "Opel",
+      "donor": {
+        "make": "Opel",
+        "model": "Insignia A",
+        "generation": "A",
+        "years": "2013–2017",
+        "engine": "2.0 CDTI A20DTH"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": "Grafitowy",
+      "price": 449,
+      "compareAtPrice": 990,
+      "units": [
+        {
+          "id": "OP-000301-U1",
+          "code": "OP-000301-A",
+          "location": "Strefa D-01",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 216,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Strefa D-01",
+      "images": [
+        "/products/zderzak.svg"
+      ],
+      "shortDescription": "Zderzaki • Opel Insignia A • OEM 13225738",
+      "description": "Zderzak przedni Opel Insignia A (2013–2017) — oryginalna część używana pochodząca z Opel Insignia A A (2013–2017), silnik 2.0 CDTI A20DTH. Numer katalogowy 13225738 został zweryfikowany w katalogu producenta.\n\nZderzak oryginalny, kompletny. Zaczepy i wzmocnienia sprawdzone, powłoka bez pęknięć strukturalnych. Możliwe drobne ślady eksploatacji opisane poniżej.\n\nUwagi o stanie: Drobne rysy lakieru, do polerowania; Kompletne kratki i czujniki parkowania.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Opel"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "13225738"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "13225737, 13225738"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Kolor",
+          "value": "Grafitowy"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "8,4 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Strefa D-01"
+        },
+        {
+          "label": "Kolor",
+          "value": "Grafitowy metalik"
+        },
+        {
+          "label": "Czujniki",
+          "value": "4 szt. — kompletne"
+        },
+        {
+          "label": "Kompletność",
+          "value": "Kratki, halogeny, czujniki"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Opel",
+          "model": "Insignia A",
+          "years": "2013–2017",
+          "engine": "wszystkie"
+        },
+        {
+          "make": "Opel",
+          "model": "Insignia A Sports Tourer",
+          "years": "2013–2017"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-OP-000301",
+      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 388,
+        "watchers": 5,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 8.4,
+      "damageNotes": [
+        "Drobne rysy lakieru, do polerowania",
+        "Kompletne kratki i czujniki parkowania"
+      ],
+      "seo": {
+        "title": "Zderzak przedni — OEM 13225738 | Części Kruszwica",
+        "description": "Zderzak przedni do Opel Insignia A. Oryginał, OEM 13225738, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "opel",
+          "insignia a",
+          "zderzaki",
+          "13225738",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_vw000512",
+      "sku": "VW-000512",
+      "slug": "zderzak-tylny-gti-5g6807417",
+      "title": "Zderzak tylny Volkswagen Golf VII GTI (2013–2017)",
+      "shortTitle": "Zderzak tylny GTI",
+      "category": "zderzaki",
+      "oem": "5G6807417",
+      "oemAlt": [
+        "5G6807417A"
+      ],
+      "brand": "Volkswagen",
+      "partBrand": "Volkswagen",
+      "donor": {
+        "make": "Volkswagen",
+        "model": "Golf VII GTI",
+        "generation": "5G",
+        "years": "2013–2017",
+        "engine": "2.0 TSI CHHB"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": "Biały",
+      "price": 549,
+      "compareAtPrice": 1190,
+      "units": [
+        {
+          "id": "VW-000512-U1",
+          "code": "VW-000512-A",
+          "location": "Strefa D-02",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 264,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Strefa D-02",
+      "images": [
+        "/products/zderzak.svg"
+      ],
+      "shortDescription": "Zderzaki • Volkswagen Golf VII GTI • OEM 5G6807417",
+      "description": "Zderzak tylny Volkswagen Golf VII GTI (2013–2017) — oryginalna część używana pochodząca z Volkswagen Golf VII GTI 5G (2013–2017), silnik 2.0 TSI CHHB. Numer katalogowy 5G6807417 został zweryfikowany w katalogu producenta.\n\nZderzak oryginalny, kompletny. Zaczepy i wzmocnienia sprawdzone, powłoka bez pęknięć strukturalnych. Możliwe drobne ślady eksploatacji opisane poniżej.\n\nUwagi o stanie: Lakier biały perłowy, drobne odpryski; Kompletne czujniki i dyfuzor.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Volkswagen"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "5G6807417"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "5G6807417A"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Kolor",
+          "value": "Biały"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "9,1 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Strefa D-02"
+        },
+        {
+          "label": "Wersja",
+          "value": "GTI / GTD"
+        },
+        {
+          "label": "Dyfuzor",
+          "value": "Kompletny"
+        },
+        {
+          "label": "Czujniki",
+          "value": "Kompletne"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Volkswagen",
+          "model": "Golf VII GTI / GTD",
+          "years": "2013–2017"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-VW-000512",
+      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 654,
+        "watchers": 12,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 9.1,
+      "damageNotes": [
+        "Lakier biały perłowy, drobne odpryski",
+        "Kompletne czujniki i dyfuzor"
+      ],
+      "seo": {
+        "title": "Zderzak tylny GTI — OEM 5G6807417 | Części Kruszwica",
+        "description": "Zderzak tylny GTI do Volkswagen Golf VII GTI. Oryginał, OEM 5G6807417, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "volkswagen",
+          "golf vii gti",
+          "zderzaki",
+          "5g6807417",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_bm000410",
+      "sku": "BM-000410",
+      "slug": "lusterko-lewe-skladane-51167285005",
+      "title": "Lusterko lewe BMW Seria 3 F30 — składane, podgrzewane",
+      "shortTitle": "Lusterko lewe składane",
+      "category": "lusterka",
+      "oem": "51167285005",
+      "oemAlt": [
+        "51167285006"
+      ],
+      "brand": "BMW",
+      "partBrand": "BMW",
+      "donor": {
+        "make": "BMW",
+        "model": "Seria 3 F30",
+        "generation": "F30",
+        "years": "2012–2019",
+        "engine": "2.0d N47D20",
+        "vin": "WBA3B110X0F654321"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": "lewa",
+      "color": "Czarny",
+      "price": 379,
+      "compareAtPrice": 890,
+      "units": [
+        {
+          "id": "BM-000410-U1",
+          "code": "BM-000410-A",
+          "location": "Regał C-01",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 182,
+          "acquiredAt": "2026-11-23T13:00:00.000Z",
+          "donorVin": "WBA3B110X0F654321"
+        }
+      ],
+      "location": "Regał C-01",
+      "images": [
+        "/products/lusterko.svg"
+      ],
+      "shortDescription": "Lusterka • BMW Seria 3 F30 • OEM 51167285005",
+      "description": "Lusterko lewe BMW Seria 3 F30 — składane, podgrzewane — oryginalna część używana pochodząca z BMW Seria 3 F30 F30 (2012–2019), silnik 2.0d N47D20. Numer katalogowy 51167285005 został zweryfikowany w katalogu producenta.\n\nLusterko kompletne z mechanizmem składania i podgrzewaniem. Silniczki regulacji sprawne, szkło bez pęknięć, obudowa bez ubytków.\n\nUwagi o stanie: Obudowa bez uszkodzeń; Silniczki i podgrzewanie sprawne.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "BMW"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "51167285005"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "51167285006"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "lewa"
+        },
+        {
+          "label": "Kolor",
+          "value": "Czarny"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "2,2 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał C-01"
+        },
+        {
+          "label": "Funkcje",
+          "value": "Składanie elektryczne, podgrzewanie, kierunkowskaz LED"
+        },
+        {
+          "label": "Szkło",
+          "value": "Oryginalne, bez pęknięć"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "BMW",
+          "model": "Seria 3 F30 / F31 / F34",
+          "years": "2012–2019"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-BM-000410",
+      "publishedAt": "2026-12-02T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 812,
+        "watchers": 15,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 2.2,
+      "damageNotes": [
+        "Obudowa bez uszkodzeń",
+        "Silniczki i podgrzewanie sprawne"
+      ],
+      "seo": {
+        "title": "Lusterko lewe składane — OEM 51167285005 | Części Kruszwica",
+        "description": "Lusterko lewe składane do BMW Seria 3 F30. Oryginał, OEM 51167285005, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "bmw",
+          "seria 3 f30",
+          "lusterka",
+          "51167285005",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_mb000077",
+      "sku": "MB-000077",
+      "slug": "lusterko-prawe-w205-2058101016",
+      "title": "Lusterko prawe Mercedes-Benz Klasa C W205",
+      "shortTitle": "Lusterko prawe W205",
+      "category": "lusterka",
+      "oem": "2058101016",
+      "oemAlt": [
+        "A2058101016"
+      ],
+      "brand": "Mercedes-Benz",
+      "partBrand": "Mercedes-Benz",
+      "donor": {
+        "make": "Mercedes-Benz",
+        "model": "Klasa C W205",
+        "generation": "W205",
+        "years": "2014–2018",
+        "engine": "2.1 CDI OM651"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": "prawa",
+      "color": "Srebrny",
+      "price": 429,
+      "compareAtPrice": 950,
+      "units": [
+        {
+          "id": "MB-000077-U1",
+          "code": "MB-000077-A",
+          "location": "Regał C-02",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 206,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał C-02",
+      "images": [
+        "/products/lusterko.svg"
+      ],
+      "shortDescription": "Lusterka • Mercedes-Benz Klasa C W205 • OEM 2058101016",
+      "description": "Lusterko prawe Mercedes-Benz Klasa C W205 — oryginalna część używana pochodząca z Mercedes-Benz Klasa C W205 W205 (2014–2018), silnik 2.1 CDI OM651. Numer katalogowy 2058101016 został zweryfikowany w katalogu producenta.\n\nLusterko kompletne z mechanizmem składania i podgrzewaniem. Silniczki regulacji sprawne, szkło bez pęknięć, obudowa bez ubytków.\n\nUwagi o stanie: Lakier srebrny, bez rys; Kamera 360° sprawna.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Mercedes-Benz"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "2058101016"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "A2058101016"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "prawa"
+        },
+        {
+          "label": "Kolor",
+          "value": "Srebrny"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "2,4 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał C-02"
+        },
+        {
+          "label": "Funkcje",
+          "value": "Składanie, podgrzewanie, kamera 360°"
+        },
+        {
+          "label": "Asystent",
+          "value": "Martwe pole — sprawny"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Mercedes-Benz",
+          "model": "Klasa C W205",
+          "years": "2014–2018"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-MB-000077",
+      "publishedAt": "2026-12-01T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 603,
+        "watchers": 10,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 2.4,
+      "damageNotes": [
+        "Lakier srebrny, bez rys",
+        "Kamera 360° sprawna"
+      ],
+      "seo": {
+        "title": "Lusterko prawe W205 — OEM 2058101016 | Części Kruszwica",
+        "description": "Lusterko prawe W205 do Mercedes-Benz Klasa C W205. Oryginał, OEM 2058101016, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "mercedes-benz",
+          "klasa c w205",
+          "lusterka",
+          "2058101016",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_vw000701",
+      "sku": "VW-000701",
+      "slug": "turbosprezarka-garrett-2-0-tdi-04l253056t",
+      "title": "Turbosprężarka Garrett Volkswagen Passat B8 2.0 TDI",
+      "shortTitle": "Turbosprężarka Garrett 2.0 TDI",
+      "category": "turbo",
+      "oem": "04L253056T",
+      "oemAlt": [
+        "04L253056",
+        "813860-5003S"
+      ],
+      "brand": "Volkswagen",
+      "partBrand": "Garrett",
+      "donor": {
+        "make": "Volkswagen",
+        "model": "Passat B8",
+        "generation": "3G",
+        "years": "2015–2019",
+        "engine": "2.0 TDI CRLB",
+        "vin": "WVWZZZ3CZHE789012"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": null,
+      "color": null,
+      "price": 1290,
+      "compareAtPrice": 3200,
+      "units": [
+        {
+          "id": "VW-000701-U1",
+          "code": "VW-000701-A",
+          "location": "Regał E-01",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 619,
+          "acquiredAt": "2026-11-23T13:00:00.000Z",
+          "donorVin": "WVWZZZ3CZHE789012"
+        }
+      ],
+      "location": "Regał E-01",
+      "images": [
+        "/products/turbo.svg"
+      ],
+      "shortDescription": "Turbosprężarki • Volkswagen Passat B8 • OEM 04L253056T",
+      "description": "Turbosprężarka Garrett Volkswagen Passat B8 2.0 TDI — oryginalna część używana pochodząca z Volkswagen Passat B8 3G (2015–2019), silnik 2.0 TDI CRLB. Numer katalogowy 04L253056T został zweryfikowany w katalogu producenta.\n\nTurbosprężarka po demontażu z sprawnego pojazdu. Wirnik bez kontaktu z obudową, luz osiowy w normie, wastegate działa prawidłowo. Do montażu zalecamy wymianę przewodów olejowych.\n\nUwagi o stanie: Wirnik bez kontaktu z obudową; Luz osiowy w normie producenta; Wastegate sprawny.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Garrett"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "04L253056T"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "04L253056, 813860-5003S"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "8,8 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał E-01"
+        },
+        {
+          "label": "Producent",
+          "value": "Garrett"
+        },
+        {
+          "label": "Numer",
+          "value": "813860-5003S"
+        },
+        {
+          "label": "Kontrola",
+          "value": "Luz wirnika, wastegate, korpus — OK"
+        },
+        {
+          "label": "Przebieg dawcy",
+          "value": "168 000 km"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Volkswagen",
+          "model": "Passat B8",
+          "years": "2015–2019",
+          "engine": "2.0 TDI 150/190 KM"
+        },
+        {
+          "make": "Volkswagen",
+          "model": "Tiguan II",
+          "years": "2016–2020",
+          "engine": "2.0 TDI"
+        },
+        {
+          "make": "Skoda",
+          "model": "Superb III",
+          "years": "2015–2019",
+          "engine": "2.0 TDI"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-VW-000701",
+      "publishedAt": "2026-11-26T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 1105,
+        "watchers": 21,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 8.8,
+      "damageNotes": [
+        "Wirnik bez kontaktu z obudową",
+        "Luz osiowy w normie producenta",
+        "Wastegate sprawny"
+      ],
+      "seo": {
+        "title": "Turbosprężarka Garrett 2.0 TDI — OEM 04L253056T | Części Kruszwica",
+        "description": "Turbosprężarka Garrett 2.0 TDI do Volkswagen Passat B8. Oryginał, OEM 04L253056T, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "volkswagen",
+          "passat b8",
+          "turbo",
+          "04l253056t",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_sk000145",
+      "sku": "SK-000145",
+      "slug": "turbosprezarka-borgwarner-1-6-tdi-04l253019p",
+      "title": "Turbosprężarka BorgWarner Skoda Octavia III 1.6 TDI",
+      "shortTitle": "Turbosprężarka BorgWarner 1.6 TDI",
+      "category": "turbo",
+      "oem": "04L253019P",
+      "oemAlt": [
+        "04L253019",
+        "54399880134"
+      ],
+      "brand": "Skoda",
+      "partBrand": "BorgWarner",
+      "donor": {
+        "make": "Skoda",
+        "model": "Octavia III",
+        "generation": "5E",
+        "years": "2013–2018",
+        "engine": "1.6 TDI CLHA"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": null,
+      "price": 990,
+      "compareAtPrice": 2400,
+      "units": [
+        {
+          "id": "SK-000145-U1",
+          "code": "SK-000145-A",
+          "location": "Regał E-02",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 475,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał E-02",
+      "images": [
+        "/products/turbo.svg"
+      ],
+      "shortDescription": "Turbosprężarki • Skoda Octavia III • OEM 04L253019P",
+      "description": "Turbosprężarka BorgWarner Skoda Octavia III 1.6 TDI — oryginalna część używana pochodząca z Skoda Octavia III 5E (2013–2018), silnik 1.6 TDI CLHA. Numer katalogowy 04L253019P został zweryfikowany w katalogu producenta.\n\nTurbosprężarka po demontażu z sprawnego pojazdu. Wirnik bez kontaktu z obudową, luz osiowy w normie, wastegate działa prawidłowo. Do montażu zalecamy wymianę przewodów olejowych.\n\nUwagi o stanie: Obudowa z śladami eksploatacji; Wirnik suchy, bez luzu; Kanał olejowy czysty.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "BorgWarner"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "04L253019P"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "04L253019, 54399880134"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "7,5 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał E-02"
+        },
+        {
+          "label": "Producent",
+          "value": "BorgWarner"
+        },
+        {
+          "label": "Kontrola",
+          "value": "Wirnik i wastegate — OK"
+        },
+        {
+          "label": "Przebieg dawcy",
+          "value": "212 000 km"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Skoda",
+          "model": "Octavia III",
+          "years": "2013–2018",
+          "engine": "1.6 TDI"
+        },
+        {
+          "make": "Volkswagen",
+          "model": "Golf VII",
+          "years": "2013–2018",
+          "engine": "1.6 TDI"
+        },
+        {
+          "make": "Seat",
+          "model": "Leon III",
+          "years": "2013–2018",
+          "engine": "1.6 TDI"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-SK-000145",
+      "publishedAt": "2026-12-02T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 588,
+        "watchers": 9,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 7.5,
+      "damageNotes": [
+        "Obudowa z śladami eksploatacji",
+        "Wirnik suchy, bez luzu",
+        "Kanał olejowy czysty"
+      ],
+      "seo": {
+        "title": "Turbosprężarka BorgWarner 1.6 TDI — OEM 04L253019P | Części Kruszwica",
+        "description": "Turbosprężarka BorgWarner 1.6 TDI do Skoda Octavia III. Oryginał, OEM 04L253019P, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "skoda",
+          "octavia iii",
+          "turbo",
+          "04l253019p",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_au000509",
+      "sku": "AU-000509",
+      "slug": "wtryskiwacz-bosch-2-0-tdi-0445110646",
+      "title": "Wtryskiwacz Bosch Audi A4 B9 2.0 TDI (0445110646)",
+      "shortTitle": "Wtryskiwacz Bosch 2.0 TDI",
+      "category": "elektronika",
+      "oem": "0445110646",
+      "oemAlt": [
+        "04L130277C",
+        "0445110647"
+      ],
+      "brand": "Audi",
+      "partBrand": "Bosch",
+      "donor": {
+        "make": "Audi",
+        "model": "A4 B9",
+        "generation": "8W",
+        "years": "2016–2019",
+        "engine": "2.0 TDI DETA"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": null,
+      "color": null,
+      "price": 279,
+      "compareAtPrice": 620,
+      "units": [
+        {
+          "id": "AU-000509-U1",
+          "code": "AU-000509-A",
+          "location": "Regał F-01",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 134,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        },
+        {
+          "id": "AU-000509-U2",
+          "code": "AU-000509-B",
+          "location": "Regał F-01",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 142,
+          "acquiredAt": "2026-11-21T13:00:00.000Z"
+        },
+        {
+          "id": "AU-000509-U3",
+          "code": "AU-000509-C",
+          "location": "Regał F-01",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 151,
+          "acquiredAt": "2026-11-19T13:00:00.000Z"
+        },
+        {
+          "id": "AU-000509-U4",
+          "code": "AU-000509-D",
+          "location": "Regał F-01",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 159,
+          "acquiredAt": "2026-11-17T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał F-01",
+      "images": [
+        "/products/wtryskiwacz.svg"
+      ],
+      "shortDescription": "Elektronika • Audi A4 B9 • OEM 0445110646",
+      "description": "Wtryskiwacz Bosch Audi A4 B9 2.0 TDI (0445110646) — oryginalna część używana pochodząca z Audi A4 B9 8W (2016–2019), silnik 2.0 TDI DETA. Numer katalogowy 0445110646 został zweryfikowany w katalogu producenta.\n\nModuł sprawdzony na ławie testowej, komunikacja diagnostyczna poprawna. W razie potrzeby zapewniamy pomoc przy kodowaniu po numerze VIN.\n\nUwagi o stanie: Cztery egzemplarze z tego samego pojazdu; Wszystkie po teście wydajności.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Bosch"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "0445110646"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "04L130277C, 0445110647"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "1,2 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał F-01"
+        },
+        {
+          "label": "Producent",
+          "value": "Bosch"
+        },
+        {
+          "label": "Test",
+          "value": "Wydajność i rozpylanie — wszystkie szt. OK"
+        },
+        {
+          "label": "Dostępna ilość",
+          "value": "4 sztuki (osobne egzemplarze)"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Audi",
+          "model": "A4 B9",
+          "years": "2016–2019",
+          "engine": "2.0 TDI"
+        },
+        {
+          "make": "Volkswagen",
+          "model": "Passat B8",
+          "years": "2015–2019",
+          "engine": "2.0 TDI"
+        },
+        {
+          "make": "Skoda",
+          "model": "Superb III",
+          "years": "2015–2019",
+          "engine": "2.0 TDI"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-AU-000509",
+      "publishedAt": "2026-11-26T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 923,
+        "watchers": 18,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 1.2,
+      "damageNotes": [
+        "Cztery egzemplarze z tego samego pojazdu",
+        "Wszystkie po teście wydajności"
+      ],
+      "seo": {
+        "title": "Wtryskiwacz Bosch 2.0 TDI — OEM 0445110646 | Części Kruszwica",
+        "description": "Wtryskiwacz Bosch 2.0 TDI do Audi A4 B9. Oryginał, OEM 0445110646, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "audi",
+          "a4 b9",
+          "elektronika",
+          "0445110646",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_vw000620",
+      "sku": "VW-000620",
+      "slug": "modul-komfortu-golf-vii-5q0937084",
+      "title": "Moduł komfortu Volkswagen Golf VII (5Q0937084)",
+      "shortTitle": "Moduł komfortu Golf VII",
+      "category": "elektronika",
+      "oem": "5Q0937084",
+      "oemAlt": [
+        "5Q0937084C",
+        "5Q0937084AD"
+      ],
+      "brand": "Volkswagen",
+      "partBrand": "Volkswagen",
+      "donor": {
+        "make": "Volkswagen",
+        "model": "Golf VII",
+        "generation": "5G",
+        "years": "2013–2017",
+        "engine": "1.4 TSI CZEA"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": null,
+      "color": null,
+      "price": 189,
+      "compareAtPrice": 450,
+      "units": [
+        {
+          "id": "VW-000620-U1",
+          "code": "VW-000620-A",
+          "location": "Regał F-05",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 91,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał F-05",
+      "images": [
+        "/products/elektronika.svg"
+      ],
+      "shortDescription": "Elektronika • Volkswagen Golf VII • OEM 5Q0937084",
+      "description": "Moduł komfortu Volkswagen Golf VII (5Q0937084) — oryginalna część używana pochodząca z Volkswagen Golf VII 5G (2013–2017), silnik 1.4 TSI CZEA. Numer katalogowy 5Q0937084 został zweryfikowany w katalogu producenta.\n\nModuł sprawdzony na ławie testowej, komunikacja diagnostyczna poprawna. W razie potrzeby zapewniamy pomoc przy kodowaniu po numerze VIN.\n\nUwagi o stanie: Wtyki i piny bez śladów korozji; Komunikacja diagnostyczna poprawna.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Volkswagen"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "5Q0937084"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "5Q0937084C, 5Q0937084AD"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "0,6 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał F-05"
+        },
+        {
+          "label": "Kodowanie",
+          "value": "Możliwa pomoc przy kodowaniu"
+        },
+        {
+          "label": "Test",
+          "value": "Ława testowa — OK"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Volkswagen",
+          "model": "Golf VII",
+          "years": "2013–2017",
+          "engine": "wszystkie"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-VW-000620",
+      "publishedAt": "2026-11-26T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 356,
+        "watchers": 4,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 0.6,
+      "damageNotes": [
+        "Wtyki i piny bez śladów korozji",
+        "Komunikacja diagnostyczna poprawna"
+      ],
+      "seo": {
+        "title": "Moduł komfortu Golf VII — OEM 5Q0937084 | Części Kruszwica",
+        "description": "Moduł komfortu Golf VII do Volkswagen Golf VII. Oryginał, OEM 5Q0937084, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "volkswagen",
+          "golf vii",
+          "elektronika",
+          "5q0937084",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_bm000702",
+      "sku": "BM-000702",
+      "slug": "sterownik-silnika-ecu-320d-0281031837",
+      "title": "Sterownik silnika ECU BMW 320d F30 (0281031837)",
+      "shortTitle": "Sterownik silnika ECU 320d",
+      "category": "elektronika",
+      "oem": "0281031837",
+      "oemAlt": [
+        "0281018837",
+        "8512345"
+      ],
+      "brand": "BMW",
+      "partBrand": "Bosch",
+      "donor": {
+        "make": "BMW",
+        "model": "Seria 3 F30",
+        "generation": "F30",
+        "years": "2012–2016",
+        "engine": "2.0d N47D20",
+        "vin": "WBA3B110X0F987654"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": null,
+      "price": 599,
+      "compareAtPrice": 1500,
+      "units": [
+        {
+          "id": "BM-000702-U1",
+          "code": "BM-000702-A",
+          "location": "Regał F-08",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 288,
+          "acquiredAt": "2026-11-23T13:00:00.000Z",
+          "donorVin": "WBA3B110X0F987654"
+        }
+      ],
+      "location": "Regał F-08",
+      "images": [
+        "/products/elektronika.svg"
+      ],
+      "shortDescription": "Elektronika • BMW Seria 3 F30 • OEM 0281031837",
+      "description": "Sterownik silnika ECU BMW 320d F30 (0281031837) — oryginalna część używana pochodząca z BMW Seria 3 F30 F30 (2012–2016), silnik 2.0d N47D20. Numer katalogowy 0281031837 został zweryfikowany w katalogu producenta.\n\nModuł sprawdzony na ławie testowej, komunikacja diagnostyczna poprawna. W razie potrzeby zapewniamy pomoc przy kodowaniu po numerze VIN.\n\nUwagi o stanie: Obudowa bez uszkodzeń; Zrzut oprogramowania wykonany przed demontażem.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Bosch"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "0281031837"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "0281018837, 8512345"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "1,1 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał F-08"
+        },
+        {
+          "label": "Kodowanie",
+          "value": "Konieczne dopasowanie do VIN"
+        },
+        {
+          "label": "Test",
+          "value": "Diagnostyka — brak błędów"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "BMW",
+          "model": "Seria 3 F30",
+          "years": "2012–2016",
+          "engine": "2.0d N47"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-BM-000702",
+      "publishedAt": "2026-11-27T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 411,
+        "watchers": 7,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 1.1,
+      "damageNotes": [
+        "Obudowa bez uszkodzeń",
+        "Zrzut oprogramowania wykonany przed demontażem"
+      ],
+      "seo": {
+        "title": "Sterownik silnika ECU 320d — OEM 0281031837 | Części Kruszwica",
+        "description": "Sterownik silnika ECU 320d do BMW Seria 3 F30. Oryginał, OEM 0281031837, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "bmw",
+          "seria 3 f30",
+          "elektronika",
+          "0281031837",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_au000811",
+      "sku": "AU-000811",
+      "slug": "amortyzator-przedni-lewy-8w0413031e",
+      "title": "Amortyzator przedni lewy Audi A4 B9 (8W0413031E)",
+      "shortTitle": "Amortyzator przedni lewy",
+      "category": "zawieszenie",
+      "oem": "8W0413031E",
+      "oemAlt": [
+        "8W0413031D"
+      ],
+      "brand": "Audi",
+      "partBrand": "Sachs",
+      "donor": {
+        "make": "Audi",
+        "model": "A4 B9",
+        "generation": "8W",
+        "years": "2016–2019",
+        "engine": "2.0 TDI DETA"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": "lewa",
+      "color": null,
+      "price": 249,
+      "compareAtPrice": 620,
+      "units": [
+        {
+          "id": "AU-000811-U1",
+          "code": "AU-000811-A",
+          "location": "Regał G-01",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 120,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        },
+        {
+          "id": "AU-000811-U2",
+          "code": "AU-000811-B",
+          "location": "Regał G-01",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 127,
+          "acquiredAt": "2026-11-21T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał G-01",
+      "images": [
+        "/products/zawieszenie.svg"
+      ],
+      "shortDescription": "Zawieszenie • Audi A4 B9 • OEM 8W0413031E",
+      "description": "Amortyzator przedni lewy Audi A4 B9 (8W0413031E) — oryginalna część używana pochodząca z Audi A4 B9 8W (2016–2019), silnik 2.0 TDI DETA. Numer katalogowy 8W0413031E został zweryfikowany w katalogu producenta.\n\nElement zawieszenia sprawdzony pod kątem luzów i szczelności. Tłoczysko bez rys, sprężyna kompletna, guma bez pęknięć.\n\nUwagi o stanie: Dwa egzemplarze z tego samego przebiegu; Tłoczyska bez rys, brak wycieków.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Sachs"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "8W0413031E"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "8W0413031D"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "lewa"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "4,4 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał G-01"
+        },
+        {
+          "label": "Producent",
+          "value": "Sachs"
+        },
+        {
+          "label": "Test",
+          "value": "Tłumienie — OK"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Audi",
+          "model": "A4 B9",
+          "years": "2016–2019",
+          "engine": "wszystkie"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-AU-000811",
+      "publishedAt": "2026-11-26T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 279,
+        "watchers": 5,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 4.4,
+      "damageNotes": [
+        "Dwa egzemplarze z tego samego przebiegu",
+        "Tłoczyska bez rys, brak wycieków"
+      ],
+      "seo": {
+        "title": "Amortyzator przedni lewy — OEM 8W0413031E | Części Kruszwica",
+        "description": "Amortyzator przedni lewy do Audi A4 B9. Oryginał, OEM 8W0413031E, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "audi",
+          "a4 b9",
+          "zawieszenie",
+          "8w0413031e",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_pe000219",
+      "sku": "PE-000219",
+      "slug": "chlodnica-wody-1-6-hdi-9672590480",
+      "title": "Chłodnica wody Peugeot 308 II 1.6 HDi",
+      "shortTitle": "Chłodnica wody 1.6 HDi",
+      "category": "chlodnice",
+      "oem": "9672590480",
+      "oemAlt": [
+        "9672590480",
+        "CR 1326 000S"
+      ],
+      "brand": "Peugeot",
+      "partBrand": "Valeo",
+      "donor": {
+        "make": "Peugeot",
+        "model": "308 II",
+        "generation": "T9",
+        "years": "2013–2018",
+        "engine": "1.6 HDi DV6"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": null,
+      "price": 219,
+      "compareAtPrice": 520,
+      "units": [
+        {
+          "id": "PE-000219-U1",
+          "code": "PE-000219-A",
+          "location": "Strefa H-01",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 105,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Strefa H-01",
+      "images": [
+        "/products/chlodnica.svg"
+      ],
+      "shortDescription": "Chłodnice • Peugeot 308 II • OEM 9672590480",
+      "description": "Chłodnica wody Peugeot 308 II 1.6 HDi — oryginalna część używana pochodząca z Peugeot 308 II T9 (2013–2018), silnik 1.6 HDi DV6. Numer katalogowy 9672590480 został zweryfikowany w katalogu producenta.\n\nChłodnica po próbie szczelności — bez wycieków. Rdzeń czysty, lamele proste, króćce kompletne. Zalecamy montaż z nowymi opaskami.\n\nUwagi o stanie: Lamele miejscowo przygięte; Próba szczelności — bez wycieków.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Valeo"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "9672590480"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "9672590480, CR 1326 000S"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "3,2 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Strefa H-01"
+        },
+        {
+          "label": "Test",
+          "value": "Ciśnieniowa próba szczelności — OK"
+        },
+        {
+          "label": "Króćce",
+          "value": "Kompletne"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Peugeot",
+          "model": "308 II",
+          "years": "2013–2018",
+          "engine": "1.6 HDi"
+        },
+        {
+          "make": "Citroën",
+          "model": "C4 II",
+          "years": "2010–2018",
+          "engine": "1.6 HDi"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-PE-000219",
+      "publishedAt": "2026-11-30T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 198,
+        "watchers": 2,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 3.2,
+      "damageNotes": [
+        "Lamele miejscowo przygięte",
+        "Próba szczelności — bez wycieków"
+      ],
+      "seo": {
+        "title": "Chłodnica wody 1.6 HDi — OEM 9672590480 | Części Kruszwica",
+        "description": "Chłodnica wody 1.6 HDi do Peugeot 308 II. Oryginał, OEM 9672590480, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "peugeot",
+          "308 ii",
+          "chlodnice",
+          "9672590480",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_re000088",
+      "sku": "RE-000088",
+      "slug": "chlodnica-klimatyzacji-921000004r",
+      "title": "Chłodnica klimatyzacji Renault Megane III",
+      "shortTitle": "Chłodnica klimatyzacji",
+      "category": "chlodnice",
+      "oem": "921000004R",
+      "oemAlt": [
+        "921000004R",
+        "9210000"
+      ],
+      "brand": "Renault",
+      "partBrand": "Valeo",
+      "donor": {
+        "make": "Renault",
+        "model": "Megane III",
+        "generation": "BZ",
+        "years": "2008–2015",
+        "engine": "1.5 dCi K9K"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": null,
+      "color": null,
+      "price": 179,
+      "compareAtPrice": 420,
+      "units": [
+        {
+          "id": "RE-000088-U1",
+          "code": "RE-000088-A",
+          "location": "Strefa H-02",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 86,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Strefa H-02",
+      "images": [
+        "/products/chlodnica.svg"
+      ],
+      "shortDescription": "Chłodnice • Renault Megane III • OEM 921000004R",
+      "description": "Chłodnica klimatyzacji Renault Megane III — oryginalna część używana pochodząca z Renault Megane III BZ (2008–2015), silnik 1.5 dCi K9K. Numer katalogowy 921000004R został zweryfikowany w katalogu producenta.\n\nChłodnica po próbie szczelności — bez wycieków. Rdzeń czysty, lamele proste, króćce kompletne. Zalecamy montaż z nowymi opaskami.\n\nUwagi o stanie: Rdzeń czysty, bez zagnieceń; Szczelność potwierdzona.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Valeo"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "921000004R"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "921000004R, 9210000"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "2,7 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Strefa H-02"
+        },
+        {
+          "label": "Czynnik",
+          "value": "R134a"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Renault",
+          "model": "Megane III",
+          "years": "2008–2015",
+          "engine": "wszystkie"
+        },
+        {
+          "make": "Renault",
+          "model": "Scenic III",
+          "years": "2009–2015"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-RE-000088",
+      "publishedAt": "2026-11-30T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 233,
+        "watchers": 3,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 2.7,
+      "damageNotes": [
+        "Rdzeń czysty, bez zagnieceń",
+        "Szczelność potwierdzona"
+      ],
+      "seo": {
+        "title": "Chłodnica klimatyzacji — OEM 921000004R | Części Kruszwica",
+        "description": "Chłodnica klimatyzacji do Renault Megane III. Oryginał, OEM 921000004R, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "renault",
+          "megane iii",
+          "chlodnice",
+          "921000004r",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_to000341",
+      "sku": "TO-000341",
+      "slug": "reflektor-przedni-lewy-8115002a00",
+      "title": "Reflektor przedni lewy Toyota Corolla E170 (2013–2016)",
+      "shortTitle": "Reflektor przedni lewy",
+      "category": "reflektory",
+      "oem": "8115002A00",
+      "oemAlt": [
+        "8115002A00",
+        "81150-02A00"
+      ],
+      "brand": "Toyota",
+      "partBrand": "Toyota / Koito",
+      "donor": {
+        "make": "Toyota",
+        "model": "Corolla E170",
+        "generation": "E170",
+        "years": "2013–2016",
+        "engine": "1.4 D-4D"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": "lewa",
+      "color": "Chrom",
+      "price": 359,
+      "compareAtPrice": 790,
+      "units": [
+        {
+          "id": "TO-000341-U1",
+          "code": "TO-000341-A",
+          "location": "Regał A-06",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 172,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał A-06",
+      "images": [
+        "/products/reflektor.svg"
+      ],
+      "shortDescription": "Reflektory • Toyota Corolla E170 • OEM 8115002A00",
+      "description": "Reflektor przedni lewy Toyota Corolla E170 (2013–2016) — oryginalna część używana pochodząca z Toyota Corolla E170 E170 (2013–2016), silnik 1.4 D-4D. Numer katalogowy 8115002A00 został zweryfikowany w katalogu producenta.\n\nReflektor sprawdzony pod kątem szczelności, kompletności mocowań i działania wszystkich funkcji świetlnych. Klosz bez pęknięć, odbłyśnik czysty.\n\nUwagi o stanie: Drobne zmatowienie klosza; Wszystkie mocowania kompletne.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Toyota / Koito"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "8115002A00"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "8115002A00, 81150-02A00"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "lewa"
+        },
+        {
+          "label": "Kolor",
+          "value": "Chrom"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "4,1 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał A-06"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Toyota",
+          "model": "Corolla E170",
+          "years": "2013–2016",
+          "engine": "wszystkie"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-TO-000341",
+      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 402,
+        "watchers": 6,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 4.1,
+      "damageNotes": [
+        "Drobne zmatowienie klosza",
+        "Wszystkie mocowania kompletne"
+      ],
+      "seo": {
+        "title": "Reflektor przedni lewy — OEM 8115002A00 | Części Kruszwica",
+        "description": "Reflektor przedni lewy do Toyota Corolla E170. Oryginał, OEM 8115002A00, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "toyota",
+          "corolla e170",
+          "reflektory",
+          "8115002a00",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_fo000365",
+      "sku": "FO-000365",
+      "slug": "lampa-tylna-prawa-bm51-13404-bc",
+      "title": "Lampa tylna prawa Ford Focus MK3",
+      "shortTitle": "Lampa tylna prawa",
+      "category": "lampy-tylne",
+      "oem": "BM51-13404-BC",
+      "oemAlt": [
+        "BM5113404BC"
+      ],
+      "brand": "Ford",
+      "partBrand": "Ford",
+      "donor": {
+        "make": "Ford",
+        "model": "Focus MK3",
+        "generation": "C346",
+        "years": "2011–2018",
+        "engine": "1.6 TDCi"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": "prawa",
+      "color": "Czerwony",
+      "price": 199,
+      "compareAtPrice": 430,
+      "units": [
+        {
+          "id": "FO-000365-U1",
+          "code": "FO-000365-A",
+          "location": "Regał A-14",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 96,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał A-14",
+      "images": [
+        "/products/lampa-tylna.svg"
+      ],
+      "shortDescription": "Lampy tylne • Ford Focus MK3 • OEM BM51-13404-BC",
+      "description": "Lampa tylna prawa Ford Focus MK3 — oryginalna część używana pochodząca z Ford Focus MK3 C346 (2011–2018), silnik 1.6 TDCi. Numer katalogowy BM51-13404-BC został zweryfikowany w katalogu producenta.\n\nLampa kompletna, z nieuszkodzonym kloszem i sprawnym wkładem LED. Wszystkie zaczepy na miejscu, uszczelka bez śladów przecieku.\n\nUwagi o stanie: Klosz bez pęknięć; Żarówki i oprawki kompletne.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Ford"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "BM51-13404-BC"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "BM5113404BC"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "prawa"
+        },
+        {
+          "label": "Kolor",
+          "value": "Czerwony"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "1,9 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał A-14"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Ford",
+          "model": "Focus MK3",
+          "years": "2011–2018",
+          "engine": "wszystkie"
+        },
+        {
+          "make": "Ford",
+          "model": "Focus MK3 Turnier",
+          "years": "2011–2018"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-FO-000365",
+      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 311,
+        "watchers": 4,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 1.9,
+      "damageNotes": [
+        "Klosz bez pęknięć",
+        "Żarówki i oprawki kompletne"
+      ],
+      "seo": {
+        "title": "Lampa tylna prawa — OEM BM51-13404-BC | Części Kruszwica",
+        "description": "Lampa tylna prawa do Ford Focus MK3. Oryginał, OEM BM51-13404-BC, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "ford",
+          "focus mk3",
+          "lampy-tylne",
+          "bm51-13404-bc",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_to000118",
+      "sku": "TO-000118",
+      "slug": "alternator-denso-1-4-d-4d-27060-0n040",
+      "title": "Alternator Denso Toyota Auris 1.4 D-4D",
+      "shortTitle": "Alternator Denso 1.4 D-4D",
+      "category": "alternatory",
+      "oem": "27060-0N040",
+      "oemAlt": [
+        "270600N040",
+        "104210-3430"
+      ],
+      "brand": "Toyota",
+      "partBrand": "Denso",
+      "donor": {
+        "make": "Toyota",
+        "model": "Auris I",
+        "generation": "E150",
+        "years": "2007–2012",
+        "engine": "1.4 D-4D 1ND-TV"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": null,
+      "color": null,
+      "price": 319,
+      "compareAtPrice": 690,
+      "units": [
+        {
+          "id": "TO-000118-U1",
+          "code": "TO-000118-A",
+          "location": "Regał B-05",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 153,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał B-05",
+      "images": [
+        "/products/alternator.svg"
+      ],
+      "shortDescription": "Alternatory • Toyota Auris I • OEM 27060-0N040",
+      "description": "Alternator Denso Toyota Auris 1.4 D-4D — oryginalna część używana pochodząca z Toyota Auris I E150 (2007–2012), silnik 1.4 D-4D 1ND-TV. Numer katalogowy 27060-0N040 został zweryfikowany w katalogu producenta.\n\nAlternator po teście na stanowisku: prawidłowe napięcie ładowania, brak hałasu łożysk, kompletny regulator napięcia. Nowy pasek nie jest dołączany.\n\nUwagi o stanie: Obudowa czysta; Test ładowania — wynik pozytywny.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Denso"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "27060-0N040"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "270600N040, 104210-3430"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "2,4 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał B-05"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Toyota",
+          "model": "Auris I",
+          "years": "2007–2012",
+          "engine": "1.4 D-4D"
+        },
+        {
+          "make": "Toyota",
+          "model": "Corolla E150",
+          "years": "2007–2012",
+          "engine": "1.4 D-4D"
+        }
+      ],
+      "status": "review",
+      "channels": {
+        "store": false,
+        "allegro": false,
+        "social": false
+      },
+      "ai": {
+        "confidence": 71,
+        "oemVerified": false,
+        "state": "to-verify",
+        "notes": [
+          "Numer OEM odczytany ze zdjęcia — wymaga potwierdzenia w katalogu Denso",
+          "Brak pewności co do zgodności z wersją z klimatyzacją",
+          "Opis wygenerowany wstępnie, do akceptacji pracownika"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 84,
+        "watchers": 1,
+        "sold30d": 1
+      },
+      "createdAt": "2026-12-11T12:15:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 2.4,
+      "damageNotes": [
+        "Obudowa czysta",
+        "Test ładowania — wynik pozytywny"
+      ],
+      "seo": {
+        "title": "Alternator Denso 1.4 D-4D — OEM 27060-0N040 | Części Kruszwica",
+        "description": "Alternator Denso 1.4 D-4D do Toyota Auris I. Oryginał, OEM 27060-0N040, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "toyota",
+          "auris i",
+          "alternatory",
+          "27060-0n040",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_ci000056",
+      "sku": "CI-000056",
+      "slug": "zderzak-przedni-7401g6",
+      "title": "Zderzak przedni Citroën C5 II",
+      "shortTitle": "Zderzak przedni",
+      "category": "zderzaki",
+      "oem": "7401G6",
+      "oemAlt": [
+        "7401.G6",
+        "7401G7"
+      ],
+      "brand": "Citroën",
+      "partBrand": "Citroën",
+      "donor": {
+        "make": "Citroën",
+        "model": "C5 II",
+        "generation": "X7",
+        "years": "2008–2017",
+        "engine": "2.0 HDi RHR"
+      },
+      "condition": "used",
+      "conditionGrade": "B",
+      "side": null,
+      "color": "Czarny",
+      "price": 389,
+      "compareAtPrice": 820,
+      "units": [
+        {
+          "id": "CI-000056-U1",
+          "code": "CI-000056-A",
+          "location": "Strefa D-04",
+          "status": "available",
+          "conditionGrade": "B",
+          "cost": 187,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Strefa D-04",
+      "images": [
+        "/products/zderzak.svg"
+      ],
+      "shortDescription": "Zderzaki • Citroën C5 II • OEM 7401G6",
+      "description": "Zderzak przedni Citroën C5 II — oryginalna część używana pochodząca z Citroën C5 II X7 (2008–2017), silnik 2.0 HDi RHR. Numer katalogowy 7401G6 został zweryfikowany w katalogu producenta.\n\nZderzak oryginalny, kompletny. Zaczepy i wzmocnienia sprawdzone, powłoka bez pęknięć strukturalnych. Możliwe drobne ślady eksploatacji opisane poniżej.\n\nUwagi o stanie: Rysy na powłoce; Kompletny, bez pęknięć.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Citroën"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "7401G6"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "7401.G6, 7401G7"
+        },
+        {
+          "label": "Stan",
+          "value": "Dobry"
+        },
+        {
+          "label": "Kolor",
+          "value": "Czarny"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "2,4 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Strefa D-04"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Citroën",
+          "model": "C5 II",
+          "years": "2008–2017",
+          "engine": "wszystkie"
+        }
+      ],
+      "status": "draft",
+      "channels": {
+        "store": false,
+        "allegro": false,
+        "social": false
+      },
+      "ai": {
+        "confidence": 88,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "OEM potwierdzony",
+          "Brak zdjęć detali mocowań — dodać przed publikacją"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 0,
+        "watchers": 0,
+        "sold30d": 1
+      },
+      "createdAt": "2026-12-10T20:40:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 2.4,
+      "damageNotes": [
+        "Rysy na powłoce",
+        "Kompletny, bez pęknięć"
+      ],
+      "seo": {
+        "title": "Zderzak przedni — OEM 7401G6 | Części Kruszwica",
+        "description": "Zderzak przedni do Citroën C5 II. Oryginał, OEM 7401G6, stan B. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "citroën",
+          "c5 ii",
+          "zderzaki",
+          "7401g6",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_vw000126",
+      "sku": "VW-000126",
+      "slug": "reflektor-przedni-prawy-5g1941006",
+      "title": "Reflektor przedni prawy Volkswagen Golf VII (2013–2017)",
+      "shortTitle": "Reflektor przedni prawy",
+      "category": "reflektory",
+      "oem": "5G1941006",
+      "oemAlt": [
+        "5G1941006A"
+      ],
+      "brand": "Volkswagen",
+      "partBrand": "Hella",
+      "donor": {
+        "make": "Volkswagen",
+        "model": "Golf VII",
+        "generation": "5G",
+        "years": "2013–2017",
+        "engine": "1.6 TDI CLHA"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": "prawa",
+      "color": "Czarny",
+      "price": 439,
+      "compareAtPrice": 899,
+      "units": [
+        {
+          "id": "VW-000126-U1",
+          "code": "VW-000126-A",
+          "location": "Regał A-03",
+          "status": "sold",
+          "conditionGrade": "A",
+          "cost": 211,
+          "acquiredAt": "2026-11-23T13:00:00.000Z",
+          "soldAt": "2026-11-30T19:20:00.000Z"
+        }
+      ],
+      "location": "Regał A-03",
+      "images": [
+        "/products/reflektor.svg"
+      ],
+      "shortDescription": "Reflektory • Volkswagen Golf VII • OEM 5G1941006",
+      "description": "Reflektor przedni prawy Volkswagen Golf VII (2013–2017) — oryginalna część używana pochodząca z Volkswagen Golf VII 5G (2013–2017), silnik 1.6 TDI CLHA. Numer katalogowy 5G1941006 został zweryfikowany w katalogu producenta.\n\nReflektor sprawdzony pod kątem szczelności, kompletności mocowań i działania wszystkich funkcji świetlnych. Klosz bez pęknięć, odbłyśnik czysty.\n\nUwagi o stanie: Bez uwag; Sprzedany — egzemplarz niedostępny.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Hella"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "5G1941006"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "5G1941006A"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "prawa"
+        },
+        {
+          "label": "Kolor",
+          "value": "Czarny"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "2,4 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał A-03"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Volkswagen",
+          "model": "Golf VII",
+          "years": "2013–2017"
+        }
+      ],
+      "status": "sold",
+      "channels": {
+        "store": false,
+        "allegro": false,
+        "social": false
+      },
+      "publishedAt": "2026-11-07T13:00:00.000Z",
+      "soldAt": "2026-11-30T19:20:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 1560,
+        "watchers": 26,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-03T15:00:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 2.4,
+      "damageNotes": [
+        "Bez uwag",
+        "Sprzedany — egzemplarz niedostępny"
+      ],
+      "seo": {
+        "title": "Reflektor przedni prawy — OEM 5G1941006 | Części Kruszwica",
+        "description": "Reflektor przedni prawy do Volkswagen Golf VII. Oryginał, OEM 5G1941006, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "volkswagen",
+          "golf vii",
+          "reflektory",
+          "5g1941006",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_vw000733",
+      "sku": "VW-000733",
+      "slug": "sprezarka-klimatyzacji-5q0820803e",
+      "title": "Sprężarka klimatyzacji Volkswagen Golf VII",
+      "shortTitle": "Sprężarka klimatyzacji",
+      "category": "chlodnice",
+      "oem": "5Q0820803E",
+      "oemAlt": [
+        "5Q0820803",
+        "5Q0820803F"
+      ],
+      "brand": "Volkswagen",
+      "partBrand": "Denso",
+      "donor": {
+        "make": "Volkswagen",
+        "model": "Golf VII",
+        "generation": "5G",
+        "years": "2013–2017",
+        "engine": "1.6 TDI CLHA"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": null,
+      "color": null,
+      "price": 499,
+      "compareAtPrice": 1150,
+      "units": [
+        {
+          "id": "VW-000733-U1",
+          "code": "VW-000733-A",
+          "location": "Strefa H-03",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 240,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Strefa H-03",
+      "images": [
+        "/products/chlodnica.svg"
+      ],
+      "shortDescription": "Chłodnice • Volkswagen Golf VII • OEM 5Q0820803E",
+      "description": "Sprężarka klimatyzacji Volkswagen Golf VII — oryginalna część używana pochodząca z Volkswagen Golf VII 5G (2013–2017), silnik 1.6 TDI CLHA. Numer katalogowy 5Q0820803E został zweryfikowany w katalogu producenta.\n\nChłodnica po próbie szczelności — bez wycieków. Rdzeń czysty, lamele proste, króćce kompletne. Zalecamy montaż z nowymi opaskami.\n\nUwagi o stanie: Sprzęgło i sprężanie sprawne; Brak wycieków oleju.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Denso"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "5Q0820803E"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "5Q0820803, 5Q0820803F"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "6,5 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Strefa H-03"
+        },
+        {
+          "label": "Czynnik",
+          "value": "R134a"
+        },
+        {
+          "label": "Test",
+          "value": "Wydajność chłodzenia — OK"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Volkswagen",
+          "model": "Golf VII",
+          "years": "2013–2017",
+          "engine": "wszystkie"
+        },
+        {
+          "make": "Volkswagen",
+          "model": "Golf VII Variant",
+          "years": "2014–2017"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-VW-000733",
+      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 367,
+        "watchers": 6,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 6.5,
+      "damageNotes": [
+        "Sprzęgło i sprężanie sprawne",
+        "Brak wycieków oleju"
+      ],
+      "seo": {
+        "title": "Sprężarka klimatyzacji — OEM 5Q0820803E | Części Kruszwica",
+        "description": "Sprężarka klimatyzacji do Volkswagen Golf VII. Oryginał, OEM 5Q0820803E, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "volkswagen",
+          "golf vii",
+          "chlodnice",
+          "5q0820803e",
+          "używane części samochodowe"
+        ]
+      }
+    },
+    {
+      "id": "p_au000912",
+      "sku": "AU-000912",
+      "slug": "wahacz-przedni-lewy-8w0407151b",
+      "title": "Wahacz przedni lewy Audi A4 B9",
+      "shortTitle": "Wahacz przedni lewy",
+      "category": "zawieszenie",
+      "oem": "8W0407151B",
+      "oemAlt": [
+        "8W0407151A",
+        "8W0407151C"
+      ],
+      "brand": "Audi",
+      "partBrand": "Lemförder",
+      "donor": {
+        "make": "Audi",
+        "model": "A4 B9",
+        "generation": "8W",
+        "years": "2016–2019",
+        "engine": "2.0 TDI DETA"
+      },
+      "condition": "used",
+      "conditionGrade": "A",
+      "side": "lewa",
+      "color": null,
+      "price": 169,
+      "compareAtPrice": 420,
+      "units": [
+        {
+          "id": "AU-000912-U1",
+          "code": "AU-000912-A",
+          "location": "Regał G-05",
+          "status": "available",
+          "conditionGrade": "A",
+          "cost": 81,
+          "acquiredAt": "2026-11-23T13:00:00.000Z"
+        }
+      ],
+      "location": "Regał G-05",
+      "images": [
+        "/products/zawieszenie.svg"
+      ],
+      "shortDescription": "Zawieszenie • Audi A4 B9 • OEM 8W0407151B",
+      "description": "Wahacz przedni lewy Audi A4 B9 — oryginalna część używana pochodząca z Audi A4 B9 8W (2016–2019), silnik 2.0 TDI DETA. Numer katalogowy 8W0407151B został zweryfikowany w katalogu producenta.\n\nElement zawieszenia sprawdzony pod kątem luzów i szczelności. Tłoczysko bez rys, sprężyna kompletna, guma bez pęknięć.\n\nUwagi o stanie: Sworzeń bez luzu; Guma bez pęknięć.\n\nKażda sztuka jest osobnym egzemplarzem magazynowym. Sprzedajemy dokładnie tę część, którą widzisz na zdjęciach. Gwarancja rozruchowa 12 miesięcy, wysyłka w 24 h, możliwy odbiór osobisty w Kruszwicy.",
+      "specs": [
+        {
+          "label": "Producent części",
+          "value": "Lemförder"
+        },
+        {
+          "label": "Numer OEM",
+          "value": "8W0407151B"
+        },
+        {
+          "label": "Numery zamienne",
+          "value": "8W0407151A, 8W0407151C"
+        },
+        {
+          "label": "Stan",
+          "value": "Bardzo dobry"
+        },
+        {
+          "label": "Strona montażu",
+          "value": "lewa"
+        },
+        {
+          "label": "Gwarancja",
+          "value": "12 miesięcy (rozruchowa)"
+        },
+        {
+          "label": "Waga",
+          "value": "3,6 kg"
+        },
+        {
+          "label": "Lokalizacja",
+          "value": "Regał G-05"
+        },
+        {
+          "label": "Producent",
+          "value": "Lemförder"
+        }
+      ],
+      "fitment": [
+        {
+          "make": "Audi",
+          "model": "A4 B9",
+          "years": "2016–2019",
+          "engine": "wszystkie"
+        }
+      ],
+      "status": "active",
+      "channels": {
+        "store": true,
+        "allegro": true,
+        "social": true
+      },
+      "allegroOfferId": "ALG-AU-000912",
+      "publishedAt": "2026-11-28T15:00:00.000Z",
+      "ai": {
+        "confidence": 92,
+        "oemVerified": true,
+        "state": "verified",
+        "notes": [
+          "Numer OEM potwierdzony w katalogu producenta",
+          "Stan oceniony na podstawie zdjęć i oględzin"
+        ],
+        "analyzedAt": "2026-12-08T18:20:00.000Z"
+      },
+      "stats": {
+        "views": 144,
+        "watchers": 1,
+        "sold30d": 1
+      },
+      "createdAt": "2026-11-29T12:30:00.000Z",
+      "warrantyDays": 365,
+      "weightKg": 3.6,
+      "damageNotes": [
+        "Sworzeń bez luzu",
+        "Guma bez pęknięć"
+      ],
+      "seo": {
+        "title": "Wahacz przedni lewy — OEM 8W0407151B | Części Kruszwica",
+        "description": "Wahacz przedni lewy do Audi A4 B9. Oryginał, OEM 8W0407151B, stan A. Gwarancja 12 miesięcy, wysyłka 24 h.",
+        "keywords": [
+          "audi",
+          "a4 b9",
+          "zawieszenie",
+          "8w0407151b",
+          "używane części samochodowe"
+        ]
+      }
+    }
+  ],
+  "orders": [
+    {
+      "id": "o_1842",
+      "number": "CK/2026/1842",
+      "channel": "store",
+      "createdAt": "2026-12-11T19:54:00.000Z",
+      "customer": {
+        "name": "Anna Wiśniewska",
+        "email": "anna.wisniewska@example.com",
+        "phone": "+48 601 234 567"
+      },
+      "items": [
+        {
+          "productId": "p_vw000125",
+          "sku": "VW-000125",
+          "title": "Reflektor przedni lewy LED",
+          "oem": "5G1941005",
+          "price": 429,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/reflektor.svg"
+        }
+      ],
+      "shipping": {
+        "method": "inpost-locker",
+        "label": "InPost Paczkomat",
+        "cost": 14.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica",
+          "locker": "KRS01M"
+        },
+        "carrier": "InPost"
+      },
+      "payment": {
+        "method": "blik",
+        "label": "BLIK",
+        "status": "pending",
+        "providerId": "pi_1842_store"
+      },
+      "status": "new",
+      "total": 443.99,
+      "timeline": [
+        {
+          "at": "2026-12-11T19:54:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Sklep"
+        }
+      ]
+    },
+    {
+      "id": "o_1841",
+      "number": "CK/2026/1841",
+      "channel": "allegro",
+      "createdAt": "2026-12-11T18:47:00.000Z",
+      "customer": {
+        "name": "Marek Lewandowski",
+        "email": "m.lewandowski@example.com",
+        "phone": "+48 602 345 678"
+      },
+      "items": [
+        {
+          "productId": "p_op000117",
+          "sku": "OP-000117",
+          "title": "Alternator Bosch 14V 120A",
+          "oem": "13579648",
+          "price": 289,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/alternator.svg"
+        }
+      ],
+      "shipping": {
+        "method": "dpd-courier",
+        "label": "Kurier DPD",
+        "cost": 19.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica"
+        },
+        "carrier": "DPD"
+      },
+      "payment": {
+        "method": "allegro-finance",
+        "label": "Allegro Finance",
+        "status": "paid",
+        "providerId": "pi_1841_allegro"
+      },
+      "status": "paid",
+      "total": 308.99,
+      "timeline": [
+        {
+          "at": "2026-12-11T18:47:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Allegro API"
+        },
+        {
+          "at": "2026-12-11T19:47:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "Allegro Finance"
+        }
+      ]
+    },
+    {
+      "id": "o_1840",
+      "number": "CK/2026/1840",
+      "channel": "store",
+      "createdAt": "2026-12-10T17:40:00.000Z",
+      "customer": {
+        "name": "Katarzyna Zielińska",
+        "email": "k.zielinska@example.com",
+        "phone": "+48 603 456 789"
+      },
+      "items": [
+        {
+          "productId": "p_bm000410",
+          "sku": "BM-000410",
+          "title": "Lusterko lewe składane",
+          "oem": "51167285005",
+          "price": 379,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/lusterko.svg"
+        }
+      ],
+      "shipping": {
+        "method": "inpost-locker",
+        "label": "InPost Paczkomat",
+        "cost": 14.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica",
+          "locker": "KRS01M"
+        },
+        "carrier": "InPost",
+        "tracking": "DEMO-INP-035905319"
+      },
+      "payment": {
+        "method": "p24",
+        "label": "Przelewy24",
+        "status": "paid",
+        "providerId": "pi_1840_store"
+      },
+      "status": "packing",
+      "total": 393.99,
+      "timeline": [
+        {
+          "at": "2026-12-10T17:40:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Sklep"
+        },
+        {
+          "at": "2026-12-10T18:40:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "Przelewy24"
+        },
+        {
+          "at": "2026-12-11T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-12-12T00:38:25.321Z",
+          "label": "Przesyłka InPost utworzona — DEMO-INP-035905319",
+          "by": "Panel wysyłki"
+        }
+      ]
+    },
+    {
+      "id": "o_1839",
+      "number": "CK/2026/1839",
+      "channel": "allegro",
+      "createdAt": "2026-12-09T16:33:00.000Z",
+      "customer": {
+        "name": "Piotr Nowak",
+        "email": "piotr.nowak@example.com",
+        "phone": "+48 604 567 890"
+      },
+      "items": [
+        {
+          "productId": "p_vw000701",
+          "sku": "VW-000701",
+          "title": "Turbosprężarka Garrett 2.0 TDI",
+          "oem": "04L253056T",
+          "price": 1290,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/turbo.svg"
+        }
+      ],
+      "shipping": {
+        "method": "dhl-courier",
+        "label": "Kurier DHL",
+        "cost": 21.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica"
+        },
+        "tracking": "INP4120068043",
+        "carrier": "DHL"
+      },
+      "payment": {
+        "method": "allegro-finance",
+        "label": "Allegro Finance",
+        "status": "paid",
+        "providerId": "pi_1839_allegro"
+      },
+      "status": "shipped",
+      "total": 1311.99,
+      "timeline": [
+        {
+          "at": "2026-12-09T16:33:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Allegro API"
+        },
+        {
+          "at": "2026-12-09T17:33:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "Allegro Finance"
+        },
+        {
+          "at": "2026-12-10T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-12-10T19:25:00.000Z",
+          "label": "Przesyłka nadana",
+          "by": "Kurier DHL"
+        }
+      ]
+    },
+    {
+      "id": "o_1838",
+      "number": "CK/2026/1838",
+      "channel": "store",
+      "createdAt": "2026-12-08T15:26:00.000Z",
+      "customer": {
+        "name": "Tomasz Wójcik",
+        "email": "t.wojcik@example.com",
+        "phone": "+48 605 678 901"
+      },
+      "items": [
+        {
+          "productId": "p_pe000219",
+          "sku": "PE-000219",
+          "title": "Chłodnica wody 1.6 HDi",
+          "oem": "9672590480",
+          "price": 219,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/chlodnica.svg"
+        }
+      ],
+      "shipping": {
+        "method": "dpd-courier",
+        "label": "Kurier DPD",
+        "cost": 19.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica"
+        },
+        "tracking": "INP4120068006",
+        "carrier": "DPD"
+      },
+      "payment": {
+        "method": "blik",
+        "label": "BLIK",
+        "status": "paid",
+        "providerId": "pi_1838_store"
+      },
+      "status": "delivered",
+      "total": 238.99,
+      "timeline": [
+        {
+          "at": "2026-12-08T15:26:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Sklep"
+        },
+        {
+          "at": "2026-12-08T16:26:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "BLIK"
+        },
+        {
+          "at": "2026-12-09T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-12-09T19:25:00.000Z",
+          "label": "Przesyłka nadana",
+          "by": "Kurier DPD"
+        },
+        {
+          "at": "2026-12-09T15:05:00.000Z",
+          "label": "Przesyłka dostarczona",
+          "by": "InPost"
+        }
+      ]
+    },
+    {
+      "id": "o_1837",
+      "number": "CK/2026/1837",
+      "channel": "allegro",
+      "createdAt": "2026-12-07T14:19:00.000Z",
+      "customer": {
+        "name": "Magdalena Kaczmarek",
+        "email": "m.kaczmarek@example.com",
+        "phone": "+48 606 789 012"
+      },
+      "items": [
+        {
+          "productId": "p_au000509",
+          "sku": "AU-000509",
+          "title": "Wtryskiwacz Bosch 2.0 TDI",
+          "oem": "0445110646",
+          "price": 279,
+          "qty": 2,
+          "unitIds": [],
+          "image": "/products/wtryskiwacz.svg"
+        }
+      ],
+      "shipping": {
+        "method": "inpost-locker",
+        "label": "InPost Paczkomat",
+        "cost": 14.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica",
+          "locker": "KRS01M"
+        },
+        "tracking": "INP4120067969",
+        "carrier": "InPost"
+      },
+      "payment": {
+        "method": "allegro-finance",
+        "label": "Allegro Finance",
+        "status": "paid",
+        "providerId": "pi_1837_allegro"
+      },
+      "status": "delivered",
+      "total": 572.99,
+      "timeline": [
+        {
+          "at": "2026-12-07T14:19:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Allegro API"
+        },
+        {
+          "at": "2026-12-07T15:19:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "Allegro Finance"
+        },
+        {
+          "at": "2026-12-08T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-12-08T19:25:00.000Z",
+          "label": "Przesyłka nadana",
+          "by": "InPost Paczkomat"
+        },
+        {
+          "at": "2026-12-08T15:05:00.000Z",
+          "label": "Przesyłka dostarczona",
+          "by": "InPost"
+        }
+      ]
+    },
+    {
+      "id": "o_1836",
+      "number": "CK/2026/1836",
+      "channel": "store",
+      "createdAt": "2026-12-06T13:12:00.000Z",
+      "customer": {
+        "name": "Rafał Piotrowski",
+        "email": "r.piotrowski@example.com",
+        "phone": "+48 607 890 123"
+      },
+      "items": [
+        {
+          "productId": "p_sk000214",
+          "sku": "SK-000214",
+          "title": "Lampa tylna lewa kombi",
+          "oem": "5E5945111",
+          "price": 259,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/lampa-tylna.svg"
+        },
+        {
+          "productId": "p_fo000365",
+          "sku": "FO-000365",
+          "title": "Lampa tylna prawa",
+          "oem": "BM51-13404-BC",
+          "price": 199,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/lampa-tylna.svg"
+        }
+      ],
+      "shipping": {
+        "method": "inpost-locker",
+        "label": "InPost Paczkomat",
+        "cost": 14.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica",
+          "locker": "KRS01M"
+        },
+        "tracking": "INP4120067932",
+        "carrier": "InPost"
+      },
+      "payment": {
+        "method": "p24",
+        "label": "Przelewy24",
+        "status": "paid",
+        "providerId": "pi_1836_store"
+      },
+      "status": "shipped",
+      "total": 472.99,
+      "timeline": [
+        {
+          "at": "2026-12-06T13:12:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Sklep"
+        },
+        {
+          "at": "2026-12-06T14:12:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "Przelewy24"
+        },
+        {
+          "at": "2026-12-07T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-12-07T19:25:00.000Z",
+          "label": "Przesyłka nadana",
+          "by": "InPost Paczkomat"
+        }
+      ]
+    },
+    {
+      "id": "o_1835",
+      "number": "CK/2026/1835",
+      "channel": "allegro",
+      "createdAt": "2026-12-04T21:05:00.000Z",
+      "customer": {
+        "name": "Joanna Grabowska",
+        "email": "j.grabowska@example.com",
+        "phone": "+48 608 901 234"
+      },
+      "items": [
+        {
+          "productId": "p_re000088",
+          "sku": "RE-000088",
+          "title": "Chłodnica klimatyzacji",
+          "oem": "921000004R",
+          "price": 179,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/chlodnica.svg"
+        }
+      ],
+      "shipping": {
+        "method": "dpd-courier",
+        "label": "Kurier DPD",
+        "cost": 19.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica"
+        },
+        "tracking": "INP4120067895",
+        "carrier": "DPD"
+      },
+      "payment": {
+        "method": "allegro-finance",
+        "label": "Allegro Finance",
+        "status": "paid",
+        "providerId": "pi_1835_allegro"
+      },
+      "status": "delivered",
+      "total": 198.99,
+      "timeline": [
+        {
+          "at": "2026-12-04T21:05:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Allegro API"
+        },
+        {
+          "at": "2026-12-04T22:05:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "Allegro Finance"
+        },
+        {
+          "at": "2026-12-05T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-12-05T19:25:00.000Z",
+          "label": "Przesyłka nadana",
+          "by": "Kurier DPD"
+        },
+        {
+          "at": "2026-12-05T15:05:00.000Z",
+          "label": "Przesyłka dostarczona",
+          "by": "InPost"
+        }
+      ]
+    },
+    {
+      "id": "o_1834",
+      "number": "CK/2026/1834",
+      "channel": "store",
+      "createdAt": "2026-12-03T20:58:00.000Z",
+      "customer": {
+        "name": "Michał Pawlak",
+        "email": "m.pawlak@example.com",
+        "phone": "+48 609 012 345"
+      },
+      "items": [
+        {
+          "productId": "p_vw000620",
+          "sku": "VW-000620",
+          "title": "Moduł komfortu Golf VII",
+          "oem": "5Q0937084",
+          "price": 189,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/elektronika.svg"
+        }
+      ],
+      "shipping": {
+        "method": "pickup",
+        "label": "Odbiór osobisty — Kruszwica",
+        "cost": 0,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica"
+        },
+        "carrier": "Odbiór osobisty"
+      },
+      "payment": {
+        "method": "transfer",
+        "label": "Przelew tradycyjny",
+        "status": "pending",
+        "providerId": "pi_1834_store"
+      },
+      "status": "cancelled",
+      "total": 189,
+      "timeline": [
+        {
+          "at": "2026-12-03T20:58:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Sklep"
+        },
+        {
+          "at": "2026-12-03T17:00:00.000Z",
+          "label": "Zamówienie anulowane",
+          "by": "Obsługa klienta"
+        }
+      ],
+      "notes": "Klient zrezygnował — część dopasowana do innej wersji wyposażenia."
+    },
+    {
+      "id": "o_1833",
+      "number": "CK/2026/1833",
+      "channel": "store",
+      "createdAt": "2026-12-01T19:51:00.000Z",
+      "customer": {
+        "name": "Agnieszka Michalska",
+        "email": "a.michalska@example.com",
+        "phone": "+48 600 123 456"
+      },
+      "items": [
+        {
+          "productId": "p_au000811",
+          "sku": "AU-000811",
+          "title": "Amortyzator przedni lewy",
+          "oem": "8W0413031E",
+          "price": 249,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/zawieszenie.svg"
+        }
+      ],
+      "shipping": {
+        "method": "inpost-locker",
+        "label": "InPost Paczkomat",
+        "cost": 14.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica",
+          "locker": "KRS01M"
+        },
+        "carrier": "InPost"
+      },
+      "payment": {
+        "method": "paypal",
+        "label": "PayPal",
+        "status": "paid",
+        "providerId": "pi_1833_store"
+      },
+      "status": "returned",
+      "total": 263.99,
+      "timeline": [
+        {
+          "at": "2026-12-01T19:51:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Sklep"
+        },
+        {
+          "at": "2026-12-01T20:51:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "PayPal"
+        },
+        {
+          "at": "2026-12-03T16:00:00.000Z",
+          "label": "Zwrot przyjęty do magazynu",
+          "by": "Magazyn"
+        }
+      ],
+      "notes": "Zwrot bez uszkodzeń, część wróciła na magazyn."
+    },
+    {
+      "id": "o_1832",
+      "number": "CK/2026/1832",
+      "channel": "allegro",
+      "createdAt": "2026-11-28T18:44:00.000Z",
+      "customer": {
+        "name": "Damian Król",
+        "email": "d.krol@example.com",
+        "phone": "+48 601 987 654"
+      },
+      "items": [
+        {
+          "productId": "p_au000318",
+          "sku": "AU-000318",
+          "title": "Lampa tylna prawa LED",
+          "oem": "8W5945094",
+          "price": 389,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/lampa-tylna.svg"
+        }
+      ],
+      "shipping": {
+        "method": "dhl-courier",
+        "label": "Kurier DHL",
+        "cost": 21.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica"
+        },
+        "tracking": "INP4120067784",
+        "carrier": "DHL"
+      },
+      "payment": {
+        "method": "allegro-finance",
+        "label": "Allegro Finance",
+        "status": "paid",
+        "providerId": "pi_1832_allegro"
+      },
+      "status": "delivered",
+      "total": 410.99,
+      "timeline": [
+        {
+          "at": "2026-11-28T18:44:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Allegro API"
+        },
+        {
+          "at": "2026-11-28T19:44:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "Allegro Finance"
+        },
+        {
+          "at": "2026-11-29T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-11-29T19:25:00.000Z",
+          "label": "Przesyłka nadana",
+          "by": "Kurier DHL"
+        },
+        {
+          "at": "2026-11-29T15:05:00.000Z",
+          "label": "Przesyłka dostarczona",
+          "by": "InPost"
+        }
+      ]
+    },
+    {
+      "id": "o_1831",
+      "number": "CK/2026/1831",
+      "channel": "store",
+      "createdAt": "2026-11-25T17:37:00.000Z",
+      "customer": {
+        "name": "Ewa Jankowska",
+        "email": "e.jankowska@example.com",
+        "phone": "+48 602 876 543"
+      },
+      "items": [
+        {
+          "productId": "p_to000341",
+          "sku": "TO-000341",
+          "title": "Reflektor przedni lewy",
+          "oem": "8115002A00",
+          "price": 359,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/reflektor.svg"
+        }
+      ],
+      "shipping": {
+        "method": "inpost-locker",
+        "label": "InPost Paczkomat",
+        "cost": 14.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica",
+          "locker": "KRS01M"
+        },
+        "tracking": "INP4120067747",
+        "carrier": "InPost"
+      },
+      "payment": {
+        "method": "blik",
+        "label": "BLIK",
+        "status": "paid",
+        "providerId": "pi_1831_store"
+      },
+      "status": "delivered",
+      "total": 373.99,
+      "timeline": [
+        {
+          "at": "2026-11-25T17:37:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Sklep"
+        },
+        {
+          "at": "2026-11-25T18:37:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "BLIK"
+        },
+        {
+          "at": "2026-11-26T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-11-26T19:25:00.000Z",
+          "label": "Przesyłka nadana",
+          "by": "InPost Paczkomat"
+        },
+        {
+          "at": "2026-11-26T15:05:00.000Z",
+          "label": "Przesyłka dostarczona",
+          "by": "InPost"
+        }
+      ]
+    },
+    {
+      "id": "o_1830",
+      "number": "CK/2026/1830",
+      "channel": "allegro",
+      "createdAt": "2026-11-20T16:30:00.000Z",
+      "customer": {
+        "name": "Krzysztof Mazur",
+        "email": "k.mazur@example.com",
+        "phone": "+48 603 765 432"
+      },
+      "items": [
+        {
+          "productId": "p_op000301",
+          "sku": "OP-000301",
+          "title": "Zderzak przedni",
+          "oem": "13225738",
+          "price": 449,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/zderzak.svg"
+        }
+      ],
+      "shipping": {
+        "method": "dpd-courier",
+        "label": "Kurier DPD",
+        "cost": 19.99,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica"
+        },
+        "tracking": "INP4120067710",
+        "carrier": "DPD"
+      },
+      "payment": {
+        "method": "allegro-finance",
+        "label": "Allegro Finance",
+        "status": "paid",
+        "providerId": "pi_1830_allegro"
+      },
+      "status": "delivered",
+      "total": 468.99,
+      "timeline": [
+        {
+          "at": "2026-11-20T16:30:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Allegro API"
+        },
+        {
+          "at": "2026-11-20T17:30:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "Allegro Finance"
+        },
+        {
+          "at": "2026-11-21T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-11-21T19:25:00.000Z",
+          "label": "Przesyłka nadana",
+          "by": "Kurier DPD"
+        },
+        {
+          "at": "2026-11-21T15:05:00.000Z",
+          "label": "Przesyłka dostarczona",
+          "by": "InPost"
+        }
+      ]
+    },
+    {
+      "id": "o_1829",
+      "number": "CK/2026/1829",
+      "channel": "store",
+      "createdAt": "2026-11-15T15:23:00.000Z",
+      "customer": {
+        "name": "Natalia Dudek",
+        "email": "n.dudek@example.com",
+        "phone": "+48 604 654 321"
+      },
+      "items": [
+        {
+          "productId": "p_vw000733",
+          "sku": "VW-000733",
+          "title": "Sprężarka klimatyzacji",
+          "oem": "5Q0820803E",
+          "price": 499,
+          "qty": 1,
+          "unitIds": [],
+          "image": "/products/chlodnica.svg"
+        }
+      ],
+      "shipping": {
+        "method": "pickup",
+        "label": "Odbiór osobisty — Kruszwica",
+        "cost": 0,
+        "address": {
+          "street": "ul. Poznańska 14/3",
+          "postalCode": "62-050",
+          "city": "Kruszwica"
+        },
+        "tracking": "INP4120067673",
+        "carrier": "Odbiór osobisty"
+      },
+      "payment": {
+        "method": "p24",
+        "label": "Przelewy24",
+        "status": "paid",
+        "providerId": "pi_1829_store"
+      },
+      "status": "delivered",
+      "total": 499,
+      "timeline": [
+        {
+          "at": "2026-11-15T15:23:00.000Z",
+          "label": "Zamówienie złożone",
+          "by": "Sklep"
+        },
+        {
+          "at": "2026-11-15T16:23:00.000Z",
+          "label": "Płatność potwierdzona",
+          "by": "Przelewy24"
+        },
+        {
+          "at": "2026-11-16T16:10:00.000Z",
+          "label": "Przygotowano do wysyłki",
+          "by": "Magazyn"
+        },
+        {
+          "at": "2026-11-16T19:25:00.000Z",
+          "label": "Przesyłka nadana",
+          "by": "Odbiór osobisty — Kruszwica"
+        },
+        {
+          "at": "2026-11-16T15:05:00.000Z",
+          "label": "Przesyłka dostarczona",
+          "by": "InPost"
+        }
+      ]
+    }
+  ],
+  "syncEvents": [
+    {
+      "id": "se_1797070134468",
+      "at": "2026-12-12T10:08:54.468Z",
+      "channel": "store",
+      "type": "publish",
+      "productId": "p_un000914",
+      "sku": "UN-000914",
+      "message": "Storefront: nowy produkt opublikowany",
+      "status": "success"
+    },
+    {
+      "id": "se_1797070109758",
+      "at": "2026-12-12T10:08:29.757Z",
+      "channel": "store",
+      "type": "publish",
+      "productId": "p_un000913",
+      "sku": "UN-000913",
+      "message": "Storefront: nowy produkt opublikowany",
+      "status": "success"
+    },
+    {
+      "id": "se_1",
+      "at": "2026-12-11T15:42:00.000Z",
+      "channel": "inventory",
+      "type": "reservation",
+      "productId": "p_vw000125",
+      "sku": "VW-000125",
+      "message": "Rezerwacja egzemplarza VW-000125-A na 30 min dla zamówienia CK/2026/1842",
+      "status": "success"
+    },
+    {
+      "id": "se_2",
+      "at": "2026-12-11T15:43:00.000Z",
+      "channel": "allegro",
+      "type": "stock",
+      "productId": "p_vw000125",
+      "sku": "VW-000125",
+      "message": "Allegro: dostępność zmieniona 1 → 0 (oferta ALG-VW-000125)",
+      "status": "success"
+    },
+    {
+      "id": "se_3",
+      "at": "2026-12-11T15:44:00.000Z",
+      "channel": "store",
+      "type": "stock",
+      "productId": "p_vw000125",
+      "sku": "VW-000125",
+      "message": "Storefront: produkt oznaczony jako niedostępny (rezerwacja)",
+      "status": "success"
+    },
+    {
+      "id": "se_4",
+      "at": "2026-12-11T14:12:00.000Z",
+      "channel": "allegro",
+      "type": "price",
+      "productId": "p_op000117",
+      "sku": "OP-000117",
+      "message": "Allegro: cena zaktualizowana 299 zł → 289 zł (Pricing AI, reguła −3%)",
+      "status": "success"
+    },
+    {
+      "id": "se_5",
+      "at": "2026-12-11T13:05:00.000Z",
+      "channel": "social",
+      "type": "publish",
+      "productId": "p_vw000701",
+      "sku": "VW-000701",
+      "message": "Instagram: zaplanowano publikację posta na 18:30",
+      "status": "pending"
+    },
+    {
+      "id": "se_6",
+      "at": "2026-12-10T20:20:00.000Z",
+      "channel": "allegro",
+      "type": "publish",
+      "productId": "p_bm000410",
+      "sku": "BM-000410",
+      "message": "Allegro: oferta utworzona i aktywowana (ALG-BM-000410)",
+      "status": "success"
+    },
+    {
+      "id": "se_7",
+      "at": "2026-12-10T18:05:00.000Z",
+      "channel": "allegro",
+      "type": "stock",
+      "productId": "p_to000118",
+      "sku": "TO-000118",
+      "message": "Allegro: timeout API — ponowna próba za 60 s (próba 2/5)",
+      "status": "retry"
+    },
+    {
+      "id": "se_8",
+      "at": "2026-12-09T12:15:00.000Z",
+      "channel": "inventory",
+      "type": "stock",
+      "sku": "AU-000509",
+      "message": "Ręczna korekta stanu: +1 szt. po przyjęciu zwrotu (AU-000509-D)",
+      "status": "success"
+    },
+    {
+      "id": "se_9",
+      "at": "2026-12-09T22:30:00.000Z",
+      "channel": "store",
+      "type": "publish",
+      "productId": "p_vw000733",
+      "sku": "VW-000733",
+      "message": "Storefront: produkt opublikowany, indeksacja SEO zlecona",
+      "status": "success"
+    },
+    {
+      "id": "se_10",
+      "at": "2026-12-07T16:00:00.000Z",
+      "channel": "allegro",
+      "type": "error",
+      "productId": "p_ci000056",
+      "sku": "CI-000056",
+      "message": "Allegro: odrzucono publikację — brak wymaganego parametru „Rodzaj nadwozia”",
+      "status": "failed"
+    }
+  ],
+  "posts": [
+    {
+      "id": "sp_8",
+      "productId": "p_vw000125",
+      "sku": "VW-000125",
+      "channel": "facebook",
+      "caption": "Reflektor przedni lewy LED do Volkswagen Golf VII — sprawdzony egzemplarz z naszej rozbiórki.\n\nOEM 5G1941005, stan A, cena 429 zł zamiast 899 zł. Jedna sztuka — nie powtórzy się.\n\nGwarancja 12 miesięcy, wysyłka w 24 h lub odbiór w Kruszwicy.",
+      "hashtags": [
+        "#czescisamochodowe",
+        "#używaneczęści",
+        "#kruszwica",
+        "#volkswagen",
+        "#golfvii",
+        "#reflektory"
+      ],
+      "image": "/products/reflektor.svg",
+      "status": "scheduled",
+      "scheduledAt": "2026-12-12T21:30:00.000Z"
+    },
+    {
+      "id": "sp_7",
+      "productId": "p_vw000125",
+      "sku": "VW-000125",
+      "channel": "facebook",
+      "caption": "Reflektor przedni lewy LED do Volkswagen Golf VII — sprawdzony egzemplarz z naszej rozbiórki.\n\nOEM 5G1941005, stan A, cena 429 zł zamiast 899 zł. Jedna sztuka — nie powtórzy się.\n\nGwarancja 12 miesięcy, wysyłka w 24 h lub odbiór w Kruszwicy.",
+      "hashtags": [
+        "#czescisamochodowe",
+        "#używaneczęści",
+        "#kruszwica",
+        "#volkswagen",
+        "#golfvii",
+        "#reflektory"
+      ],
+      "image": "/products/reflektor.svg",
+      "status": "draft",
+      "scheduledAt": "2026-12-12T21:30:00.000Z"
+    },
+    {
+      "id": "sp_1",
+      "productId": "p_vw000701",
+      "sku": "VW-000701",
+      "channel": "instagram",
+      "caption": "Nowa dostawa: turbosprężarka Garrett do Passata B8 2.0 TDI. Sprawdzony wirnik, wastegate po kontroli, 12 miesięcy gwarancji. Jedna sztuka — kto pierwszy, ten lepszy.",
+      "hashtags": [
+        "#czesciużywane",
+        "#passatb8",
+        "#turbosprezarka",
+        "#kruszwica"
+      ],
+      "image": "/products/turbo.svg",
+      "status": "scheduled",
+      "scheduledAt": "2026-12-12T05:26:14.158Z"
+    },
+    {
+      "id": "sp_2",
+      "productId": "p_vw000125",
+      "sku": "VW-000125",
+      "channel": "facebook",
+      "caption": "Reflektor Full LED do Golfa VII w stanie A — kompletny, z modułem i mocowaniami. Cena 429 zł zamiast 899 zł w ASO. Wysyłamy w 24 h.",
+      "hashtags": [
+        "#golf7",
+        "#reflektor",
+        "#częścisamochodowe"
+      ],
+      "image": "/products/reflektor.svg",
+      "status": "published",
+      "scheduledAt": "2026-12-09T22:00:00.000Z",
+      "publishedAt": "2026-12-09T22:02:00.000Z",
+      "metrics": {
+        "reach": 4820,
+        "clicks": 214,
+        "likes": 168,
+        "orders": 1
+      }
+    },
+    {
+      "id": "sp_3",
+      "productId": "p_au000509",
+      "sku": "AU-000509",
+      "channel": "instagram",
+      "caption": "Cztery wtryskiwacze Bosch z jednego Audi A4 B9 — każdy po teście wydajności. Kupujesz dokładnie ten egzemplarz, który widzisz.",
+      "hashtags": [
+        "#audi",
+        "#wtryskiwacze",
+        "#bosch",
+        "#a4b9"
+      ],
+      "image": "/products/elektronika.svg",
+      "status": "published",
+      "scheduledAt": "2026-12-06T21:30:00.000Z",
+      "publishedAt": "2026-12-06T21:31:00.000Z",
+      "metrics": {
+        "reach": 3110,
+        "clicks": 142,
+        "likes": 96,
+        "orders": 1
+      }
+    },
+    {
+      "id": "sp_4",
+      "productId": "p_bm000410",
+      "sku": "BM-000410",
+      "channel": "facebook",
+      "caption": "Lusterko do BMW F30 — składane, podgrzewane, z kierunkowskazem LED. Stan A, gotowe do montażu.",
+      "hashtags": [
+        "#bmw",
+        "#f30",
+        "#lusterko"
+      ],
+      "image": "/products/lusterko.svg",
+      "status": "scheduled",
+      "scheduledAt": "2026-12-13T07:50:14.158Z"
+    },
+    {
+      "id": "sp_5",
+      "productId": "p_op000301",
+      "sku": "OP-000301",
+      "channel": "tiktok",
+      "caption": "Zderzak do Insignii — 60 sekund o tym, jak sprawdzamy kompletność przed wysyłką.",
+      "hashtags": [
+        "#opel",
+        "#insignia",
+        "#warsztat"
+      ],
+      "image": "/products/zderzak.svg",
+      "status": "draft",
+      "scheduledAt": "2026-12-15T00:38:14.158Z"
+    },
+    {
+      "id": "sp_6",
+      "productId": "p_sk000214",
+      "sku": "SK-000214",
+      "channel": "google",
+      "caption": "Lampa tylna lewa Skoda Octavia III kombi — OEM 5E5945111. Dostępna od ręki, wysyłka 24 h.",
+      "hashtags": [
+        "#skoda",
+        "#octavia"
+      ],
+      "image": "/products/lampa-tylna.svg",
+      "status": "published",
+      "scheduledAt": "2026-12-02T16:00:00.000Z",
+      "publishedAt": "2026-12-02T16:01:00.000Z",
+      "metrics": {
+        "reach": 1290,
+        "clicks": 58,
+        "likes": 0,
+        "orders": 0
+      }
+    }
+  ],
+  "pricing": [
+    {
+      "productId": "p_au000318",
+      "market": [
+        {
+          "seller": "Auto-Lampy24",
+          "price": 360,
+          "condition": "A",
+          "shipping": 20
+        },
+        {
+          "seller": "VAG Center",
+          "price": 380,
+          "condition": "A",
+          "shipping": 25
+        },
+        {
+          "seller": "Premium Parts",
+          "price": 395,
+          "condition": "B",
+          "shipping": 0
+        },
+        {
+          "seller": "Części z Rozbiórki",
+          "price": 360,
+          "condition": "A",
+          "shipping": 15
+        }
+      ],
+      "suggestedPrice": 350,
+      "minPrice": 265,
+      "marginPercent": 47,
+      "confidence": 84,
+      "rationale": [
+        "Mediana rynku dla stanu A: 360 zł (3 porównywalnych ofert).",
+        "Uwzględniono koszt prowizji Allegro (8,5%) oraz dostawę 20 zł.",
+        "Rekomendacja 350 zł zapewnia marżę 47% i pozycję poniżej mediany."
+      ],
+      "updatedAt": "2026-12-12T01:36:29.151Z",
+      "source": "rules"
+    },
+    {
+      "productId": "p_vw000125",
+      "market": [
+        {
+          "seller": "Auto-Lampy24",
+          "price": 469,
+          "condition": "A",
+          "shipping": 20
+        },
+        {
+          "seller": "Części z Rozbiórki",
+          "price": 399,
+          "condition": "B",
+          "shipping": 25
+        },
+        {
+          "seller": "LED Garage",
+          "price": 529,
+          "condition": "A",
+          "shipping": 0
+        },
+        {
+          "seller": "MotoOryginał",
+          "price": 449,
+          "condition": "A",
+          "shipping": 18
+        }
+      ],
+      "suggestedPrice": 429,
+      "minPrice": 370,
+      "marginPercent": 47,
+      "confidence": 91,
+      "rationale": [
+        "Mediana rynku dla stanu A: 459 zł",
+        "Uwzględniono koszt prowizji Allegro 8,5% i dostawy 14,99 zł",
+        "Cena poniżej mediany o 6,5% — wysoka rotacja przy zachowaniu marży 47%"
+      ],
+      "updatedAt": "2026-12-11T10:30:00.000Z"
+    },
+    {
+      "productId": "p_vw000131",
+      "market": [
+        {
+          "seller": "VAG Center",
+          "price": 699,
+          "condition": "A",
+          "shipping": 0
+        },
+        {
+          "seller": "Lampy Premium",
+          "price": 749,
+          "condition": "A",
+          "shipping": 15
+        },
+        {
+          "seller": "Auto Części Kujawy",
+          "price": 620,
+          "condition": "B",
+          "shipping": 20
+        }
+      ],
+      "suggestedPrice": 649,
+      "minPrice": 560,
+      "marginPercent": 52,
+      "confidence": 88,
+      "rationale": [
+        "Brak identycznej oferty Full LED Matrix w stanie A",
+        "Cena 649 zł lokuje produkt 7% pod najtańszą ofertą porównywalną"
+      ],
+      "updatedAt": "2026-12-11T10:30:00.000Z"
+    },
+    {
+      "productId": "p_bm000410",
+      "market": [
+        {
+          "seller": "BMW Części Łódź",
+          "price": 420,
+          "condition": "A",
+          "shipping": 20
+        },
+        {
+          "seller": "Moto Elektronika",
+          "price": 359,
+          "condition": "B",
+          "shipping": 15
+        }
+      ],
+      "suggestedPrice": 379,
+      "minPrice": 320,
+      "marginPercent": 41,
+      "confidence": 84,
+      "rationale": [
+        "Różnica względem najtańszej oferty stanu A to 10%",
+        "Uwzględniono funkcję kamery 360° jako przewagę"
+      ],
+      "updatedAt": "2026-12-10T13:00:00.000Z"
+    },
+    {
+      "productId": "p_vw000701",
+      "market": [
+        {
+          "seller": "Turbo Serwis",
+          "price": 1450,
+          "condition": "A",
+          "shipping": 0
+        },
+        {
+          "seller": "Garrett Shop",
+          "price": 1690,
+          "condition": "A",
+          "shipping": 25
+        },
+        {
+          "seller": "Auto Turbo PL",
+          "price": 1180,
+          "condition": "B",
+          "shipping": 30
+        }
+      ],
+      "suggestedPrice": 1290,
+      "minPrice": 1050,
+      "marginPercent": 38,
+      "confidence": 79,
+      "rationale": [
+        "Cena 11% poniżej najtańszej oferty stanu A",
+        "Wysoka wartość koszyka — rekomendowana wysyłka kurierska gratis od 1000 zł"
+      ],
+      "updatedAt": "2026-12-09T11:20:00.000Z"
+    },
+    {
+      "productId": "p_sk000214",
+      "market": [
+        {
+          "seller": "Skoda Parts",
+          "price": 289,
+          "condition": "A",
+          "shipping": 18
+        },
+        {
+          "seller": "Lampy z Niemiec",
+          "price": 249,
+          "condition": "B",
+          "shipping": 22
+        }
+      ],
+      "suggestedPrice": 259,
+      "minPrice": 210,
+      "marginPercent": 44,
+      "confidence": 86,
+      "rationale": [
+        "Pozycja cenowa równa medianie rynku dla stanu B",
+        "Marża 44% powyżej progu minimalnego 35%"
+      ],
+      "updatedAt": "2026-12-08T15:45:00.000Z"
+    }
+  ],
+  "priceRules": [
+    {
+      "id": "pr_1",
+      "label": "Minimalna marża",
+      "value": 30,
+      "unit": "percent",
+      "active": true
+    },
+    {
+      "id": "pr_2",
+      "label": "Maks. obniżka względem mediany",
+      "value": 12,
+      "unit": "percent",
+      "active": true
+    },
+    {
+      "id": "pr_3",
+      "label": "Cena minimalna części",
+      "value": 59,
+      "unit": "pln",
+      "active": true
+    },
+    {
+      "id": "pr_4",
+      "label": "Darmowa dostawa od",
+      "value": 299,
+      "unit": "pln",
+      "active": true
+    },
+    {
+      "id": "pr_5",
+      "label": "Brak sprzedaży — ponów promocję po",
+      "value": 14,
+      "unit": "days",
+      "active": true
+    }
+  ],
+  "agents": [
+    {
+      "key": "product",
+      "name": "Product AI",
+      "role": "Identyfikacja części, OCR, weryfikacja OEM, opisy i atrybuty",
+      "model": "DeepSeek V3.2 + vision adapter",
+      "autonomy": "assisted",
+      "enabled": true,
+      "tools": [
+        "DeepSeek Chat",
+        "OCR / vision adapter",
+        "Katalog OEM",
+        "Baza historyczna"
+      ],
+      "guardrails": [
+        "Kompatybilność tylko po weryfikacji OEM w katalogu",
+        "Pewność < 80% → obowiązkowa weryfikacja pracownika",
+        "Zakaz publikacji bez akceptacji człowieka"
+      ],
+      "lastRunAt": "2026-12-11T15:20:00.000Z",
+      "stats": {
+        "runs": 412,
+        "successRate": 97.6,
+        "savedMinutes": 1840
+      }
+    },
+    {
+      "key": "pricing",
+      "name": "Pricing AI",
+      "role": "Analiza ofert konkurencji i rekomendacja ceny w ramach reguł",
+      "model": "DeepSeek V3.2 + silnik reguł",
+      "autonomy": "assisted",
+      "enabled": true,
+      "tools": [
+        "Allegro REST API",
+        "Silnik marż",
+        "Historia sprzedaży",
+        "DeepSeek Chat"
+      ],
+      "guardrails": [
+        "Nigdy poniżej ceny minimalnej właściciela",
+        "Maks. jedna zmiana ceny na produkt w 24 h",
+        "Każda zmiana zapisana w audycie"
+      ],
+      "lastRunAt": "2026-12-11T10:30:00.000Z",
+      "stats": {
+        "runs": 268,
+        "successRate": 99.1,
+        "savedMinutes": 920
+      }
+    },
+    {
+      "key": "inventory",
+      "name": "Inventory Sync",
+      "role": "Jedno źródło prawdy dla stanów, rezerwacji i kanałów",
+      "model": "Deterministyczny (bez LLM)",
+      "autonomy": "auto",
+      "enabled": true,
+      "tools": [
+        "PostgreSQL / zdarzenia",
+        "Redis + kolejka",
+        "Allegro API",
+        "Storefront"
+      ],
+      "guardrails": [
+        "Rezerwacja transakcyjna — brak podwójnej sprzedaży",
+        "Webhook + kolejka + reconcile co 5 min",
+        "Rollback przy błędzie publikacji"
+      ],
+      "lastRunAt": "2026-12-11T15:43:00.000Z",
+      "stats": {
+        "runs": 12480,
+        "successRate": 99.98,
+        "savedMinutes": 2400
+      }
+    },
+    {
+      "key": "commerce",
+      "name": "Commerce AI",
+      "role": "Publikacja i utrzymanie ofert w sklepie oraz na Allegro",
+      "model": "DeepSeek V3.2 + API kanałów",
+      "autonomy": "assisted",
+      "enabled": true,
+      "tools": [
+        "Allegro REST API",
+        "Storefront API",
+        "Media pipeline"
+      ],
+      "guardrails": [
+        "Publikacja tylko po statusie „zatwierdzony”",
+        "Walidacja atrybutów wymaganych przez kanał",
+        "Automatyczne wycofanie przy błędzie ceny"
+      ],
+      "lastRunAt": "2026-12-10T20:20:00.000Z",
+      "stats": {
+        "runs": 389,
+        "successRate": 95.4,
+        "savedMinutes": 1560
+      }
+    },
+    {
+      "key": "fulfillment",
+      "name": "Fulfillment AI",
+      "role": "Zamówienia, płatności, etykiety i powiadomienia",
+      "model": "DeepSeek V3.2 + API kurierów",
+      "autonomy": "assisted",
+      "enabled": true,
+      "tools": [
+        "Przelewy24",
+        "PayPal",
+        "InPost / DPD / DHL",
+        "E-mail / SMS"
+      ],
+      "guardrails": [
+        "Płatność potwierdzana wyłącznie webhookiem po weryfikacji",
+        "Etykieta dopiero po statusie „opłacone”",
+        "Brak automatycznych zwrotów bez akceptacji"
+      ],
+      "lastRunAt": "2026-12-11T14:15:00.000Z",
+      "stats": {
+        "runs": 814,
+        "successRate": 98.2,
+        "savedMinutes": 2100
+      }
+    },
+    {
+      "key": "marketing",
+      "name": "Marketing AI",
+      "role": "Treści społecznościowe, grafiki i harmonogram publikacji",
+      "model": "DeepSeek V3.2",
+      "autonomy": "manual",
+      "enabled": true,
+      "tools": [
+        "DeepSeek Chat",
+        "Generator grafik",
+        "Meta Graph API",
+        "TikTok API"
+      ],
+      "guardrails": [
+        "Limit 3 postów dziennie na kanał",
+        "Pauza przy spadku zaangażowania > 30%",
+        "Zakaz publikacji bez zatwierdzenia grafiki"
+      ],
+      "lastRunAt": "2026-12-12T01:14:43.193Z",
+      "stats": {
+        "runs": 157,
+        "successRate": 93.8,
+        "savedMinutes": 780
+      }
+    }
+  ],
+  "agentRuns": [
+    {
+      "id": "ar_1797038083193",
+      "agent": "marketing",
+      "startedAt": "2026-12-12T01:14:43.192Z",
+      "finishedAt": "2026-12-12T01:14:43.193Z",
+      "status": "success",
+      "trigger": "Ręczne uruchomienie z panelu agentów",
+      "summary": "Przygotowano rekomendacje treści. Zaplanowane posty: 2. Limit 3 postów/dzień zachowany.",
+      "steps": [
+        {
+          "at": "2026-12-12T01:14:43.192Z",
+          "label": "Wybór produktów",
+          "detail": "Priorytet: wysokie wyświetlenia, brak sprzedaży 14 dni",
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-12T01:14:43.192Z",
+          "label": "Generowanie treści",
+          "detail": "VW-000125 — tryb demo",
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-12T01:14:43.193Z",
+          "label": "Harmonogram",
+          "detail": "2 postów już zaplanowanych",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "ar_1",
+      "agent": "product",
+      "startedAt": "2026-12-11T15:18:00.000Z",
+      "finishedAt": "2026-12-11T15:20:00.000Z",
+      "status": "success",
+      "trigger": "Nowy produkt: TO-000118",
+      "summary": "Odczytano OEM 27060-0N040, pewność 71% — skierowano do ręcznej weryfikacji.",
+      "steps": [
+        {
+          "at": "2026-12-11T15:18:00.000Z",
+          "label": "Analiza 6 zdjęć",
+          "detail": "Vision adapter: typ części + stan",
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-11T15:19:00.000Z",
+          "label": "OCR tabliczki",
+          "detail": "Odczyt: 27060-0N040 (pewność 71%)",
+          "status": "warn"
+        },
+        {
+          "at": "2026-12-11T15:19:00.000Z",
+          "label": "Weryfikacja katalogowa",
+          "detail": "Brak jednoznacznego trafienia w katalogu Denso",
+          "status": "warn"
+        },
+        {
+          "at": "2026-12-11T15:20:00.000Z",
+          "label": "Decyzja",
+          "detail": "Produkt oznaczony jako „do weryfikacji”",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "ar_2",
+      "agent": "pricing",
+      "startedAt": "2026-12-11T10:28:00.000Z",
+      "finishedAt": "2026-12-11T10:30:00.000Z",
+      "status": "success",
+      "trigger": "Harmonogram dzienny (06:30)",
+      "summary": "Przeanalizowano 22 aktywne oferty. 3 rekomendacje cen, 1 wdrożona automatycznie.",
+      "steps": [
+        {
+          "at": "2026-12-11T10:28:00.000Z",
+          "label": "Pobrano oferty konkurencji",
+          "detail": "Allegro API: 22 produkty, 84 oferty",
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-11T10:29:00.000Z",
+          "label": "Analiza marż",
+          "detail": "Wszystkie rekomendacje w regułach",
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-11T10:30:00.000Z",
+          "label": "Aktualizacja OP-000117",
+          "detail": "299 zł → 289 zł (−3%)",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "ar_3",
+      "agent": "inventory",
+      "startedAt": "2026-12-11T15:42:00.000Z",
+      "finishedAt": "2026-12-11T15:44:00.000Z",
+      "status": "success",
+      "trigger": "Zamówienie CK/2026/1842",
+      "summary": "Rezerwacja egzemplarza, blokada kanałów i powiadomienie o 0 szt.",
+      "steps": [
+        {
+          "at": "2026-12-11T15:42:00.000Z",
+          "label": "Rezerwacja VW-000125-A",
+          "detail": "Blokada 30 min, transakcja DB",
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-11T15:43:00.000Z",
+          "label": "Synchronizacja Allegro",
+          "detail": "Stan 1 → 0",
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-11T15:44:00.000Z",
+          "label": "Synchronizacja sklepu",
+          "detail": "Produkt niedostępny",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "ar_4",
+      "agent": "marketing",
+      "startedAt": "2026-12-11T13:03:00.000Z",
+      "finishedAt": "2026-12-11T13:05:00.000Z",
+      "status": "success",
+      "trigger": "Harmonogram social (09:00)",
+      "summary": "Przygotowano 3 posty, 2 zaplanowane, 1 do akceptacji grafiki.",
+      "steps": [
+        {
+          "at": "2026-12-11T13:03:00.000Z",
+          "label": "Wybór produktów",
+          "detail": "Priorytet: wysokie wyświetlenia, brak sprzedaży 14 dni",
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-11T13:04:00.000Z",
+          "label": "Generowanie treści",
+          "detail": "DeepSeek: 3 warianty captionów",
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-11T13:05:00.000Z",
+          "label": "Harmonogram",
+          "detail": "2 posty zaplanowane, 1 szkic",
+          "status": "ok"
+        }
+      ]
+    }
+  ],
+  "shipments": [
+    {
+      "id": "sh_mxjos2sn_z68ej",
+      "orderId": "o_1840",
+      "orderNumber": "CK/2026/1840",
+      "provider": "inpost",
+      "service": "inpost_locker_standard",
+      "serviceLabel": "Paczkomat standard",
+      "status": "label_ready",
+      "mode": "demo",
+      "trackingNumber": "DEMO-INP-035905319",
+      "carrier": "InPost",
+      "labelBase64": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iMTAwMCIgdmlld0JveD0iMCAwIDcwMCAxMDAwIj4KICA8cmVjdCB3aWR0aD0iNzAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9IiNGNUYyRUEiLz4KICA8cmVjdCB3aWR0aD0iNzAwIiBoZWlnaHQ9IjE3MCIgZmlsbD0iIzBCMEUxMiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2IDQ2KSBzY2FsZSgxLjcpIj4KICAgIDxwYXRoIGQ9Ik0xMCAwSDMwTDQwIDEwVjMwQTEwIDEwIDAgMCAxIDMwIDQwSDEwQTEwIDEwIDAgMCAxIDAgMzBWMTBBMTAgMTAgMCAwIDEgMTAgMFoiIGZpbGw9IiNGNUYyRUEiLz4KICAgIDxwYXRoIGQ9Ik0yNC40OSAzMi41TDE2LjM3IDIwLjgyTDEyLjk4IDIwLjgyTDIzLjA4IDcuNUwzMC40MSA3LjVMMjEuMzcgMTkuNDJMMjEuMzcgMTYuOTlMMzIuMTYgMzIuNVpNNy44NCAzMi41TDcuODQgNy41TDE0LjIxIDcuNUwxNC4yMSAzMi41WiIgZmlsbD0iIzBCMEUxMiIvPgogIDwvZz4KICA8dGV4dCB4PSIxNDAiIHk9IjkwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNGNUYyRUEiIGxldHRlci1zcGFjaW5nPSIzIj5DWsSYxZpDSTwvdGV4dD4KICA8dGV4dCB4PSIxNDAiIHk9IjEyOCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRjVGMkVBIiBsZXR0ZXItc3BhY2luZz0iLTEiPktSVVNaV0lDQTwvdGV4dD4KICA8dGV4dCB4PSI2NjQiIHk9IjgyIiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGRjREMTQiIGxldHRlci1zcGFjaW5nPSIyIj5FVFlLSUVUQSBERU1PPC90ZXh0PgogIDx0ZXh0IHg9IjY2NCIgeT0iMTA4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGNUYyRUEiPklOUE9TVCBTSElQWDwvdGV4dD4KICA8dGV4dCB4PSI2NjQiIHk9IjEzMiIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjRjVGMkVBIiBvcGFjaXR5PSIuNiI+UGFjemtvbWF0IHN0YW5kYXJkPC90ZXh0PgoKICA8dGV4dCB4PSI0MCIgeT0iMjE4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM1RDY2NzIiIGxldHRlci1zcGFjaW5nPSIyIj5PREJJT1JDQTwvdGV4dD4KICA8dGV4dCB4PSI0MCIgeT0iMjUyIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwQjBFMTIiPkthdGFyenluYSBaaWVsacWEc2thPC90ZXh0PgogIDx0ZXh0IHg9IjQwIiB5PSIyODIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzBCMEUxMiI+dWwuIFBvem5hxYRza2EgMTQvMzwvdGV4dD4KICA8dGV4dCB4PSI0MCIgeT0iMzA4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMwQjBFMTIiPjYyLTA1MCBLcnVzendpY2E8L3RleHQ+CiAgPHRleHQgeD0iNDAiIHk9IjMzOCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEIwRTEyIj5QYWN6a29tYXQ6IEtSUzAxTTwvdGV4dD4KICA8dGV4dCB4PSI0MCIgeT0iMzcwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM1RDY2NzIiPis0OCA2MDMgNDU2IDc4OSDCtyBrLnppZWxpbnNrYUBleGFtcGxlLmNvbTwvdGV4dD4KCiAgPGxpbmUgeDE9IjQwIiB5MT0iNDAwIiB4Mj0iNjYwIiB5Mj0iNDAwIiBzdHJva2U9IiMwQjBFMTIiIHN0cm9rZS1vcGFjaXR5PSIuMTUiLz4KICA8dGV4dCB4PSI0MCIgeT0iNDM2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM1RDY2NzIiIGxldHRlci1zcGFjaW5nPSIyIj5OQURBV0NBPC90ZXh0PgogIDx0ZXh0IHg9IjQwIiB5PSI0NjIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBCMEUxMiI+Q3rEmcWbY2kgS3J1c3p3aWNhPC90ZXh0PgogIDx0ZXh0IHg9IjQwIiB5PSI0ODQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVENjY3MiI+dWwuIEdvcGxhxYRza2EgMTggwrcgODgtMTUwIEtydXN6d2ljYTwvdGV4dD4KICA8dGV4dCB4PSI0MCIgeT0iNTA0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM1RDY2NzIiPis0OCA1MiAzNTEgMjIgMTAgwrcgc2tsZXBAY3plc2NpLWtydXN6d2ljYS5wbDwvdGV4dD4KCiAgPHRleHQgeD0iNDAiIHk9IjU1NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNUQ2NjcyIiBsZXR0ZXItc3BhY2luZz0iMiI+WkFNw5NXSUVOSUU8L3RleHQ+CiAgPHRleHQgeD0iNDAiIHk9IjU4NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEIwRTEyIj5DSy8yMDI2LzE4NDA8L3RleHQ+CiAgPHRleHQgeD0iMzMwIiB5PSI1ODUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVENjY3MiI+UGFjemtvbWF0IHN0YW5kYXJkPC90ZXh0PgoKICA8Zz48cmVjdCB4PSI0MC4wIiB5PSI2NDAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEzMCIgZmlsbD0iIzBCMEUxMiIvPjxyZWN0IHg9IjQ1LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDkuMCIgeT0iNjQwIiB3aWR0aD0iMiIgaGVpZ2h0PSIxMzAiIGZpbGw9IiMwQjBFMTIiLz48cmVjdCB4PSI1Ni4wIiB5PSI2NDAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEzMCIgZmlsbD0iIzBCMEUxMiIvPjxyZWN0IHg9IjYzLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjkuMCIgeT0iNjQwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxMzAiIGZpbGw9IiMwQjBFMTIiLz48cmVjdCB4PSI3Ny4wIiB5PSI2NDAiIHdpZHRoPSIyIiBoZWlnaHQ9IjEzMCIgZmlsbD0iIzBCMEUxMiIvPjxyZWN0IHg9Ijg1LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iOTAuMCIgeT0iNjQwIiB3aWR0aD0iMyIgaGVpZ2h0PSIxMzAiIGZpbGw9IiMwQjBFMTIiLz48cmVjdCB4PSI5Ni4wIiB5PSI2NDAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEzMCIgZmlsbD0iIzBCMEUxMiIvPjxyZWN0IHg9Ijk4LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTAxLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTA2LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTEwLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTEzLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTE4LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTIzLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTI5LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTM1LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTM5LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTQzLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTQ4LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTU1LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTYyLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTcxLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTc1LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTgyLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTg5LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTkxLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMTk4LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjA3LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjEyLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjIzLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjMxLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjMyLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjM3LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjQzLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjQ3LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjU0LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjYzLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjcyLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjgwLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjg3LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMjk0LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzAyLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzEyLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzE4LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzI1LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzM2LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzQyLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzQ5LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzU3LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzY1LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzcyLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzc1LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzgyLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzg4LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzkzLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iMzk5LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDA3LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDEyLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDE3LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDIxLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDMyLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDM1LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDQzLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDUzLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDU2LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDYxLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDY4LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDc0LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDgyLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDkyLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNDk4LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTA1LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTA5LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTIwLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTI3LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTMyLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTM3LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTM4LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTQyLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTQ4LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTU1LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTYzLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTcxLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTc3LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTg0LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTg3LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNTk0LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjAwLjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjAzLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjEwLjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjE0LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjE4LjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjI0LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjI2LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjI4LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjMwLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjM4LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjQ1LjAiIHk9IjY0MCIgd2lkdGg9IjEiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjUyLjAiIHk9IjY0MCIgd2lkdGg9IjMiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PHJlY3QgeD0iNjU2LjAiIHk9IjY0MCIgd2lkdGg9IjIiIGhlaWdodD0iMTMwIiBmaWxsPSIjMEIwRTEyIi8+PC9nPgogIDx0ZXh0IHg9IjQwIiB5PSI4MDYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzVENjY3MiIgbGV0dGVyLXNwYWNpbmc9IjIiPk5VTUVSIMWaTEVEWkVOSUE8L3RleHQ+CiAgPHRleHQgeD0iNDAiIHk9Ijg0MiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEIwRTEyIiBsZXR0ZXItc3BhY2luZz0iMSI+REVNTy1JTlAtMDM1OTA1MzE5PC90ZXh0PgoKICA8cmVjdCB4PSI0MCIgeT0iODkwIiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjY0IiByeD0iOCIgZmlsbD0iI0ZGNEQxNCIgb3BhY2l0eT0iLjEiLz4KICA8dGV4dCB4PSI2MCIgeT0iOTIwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNCODNBMjQiPkVUWUtJRVRBIFRFU1RPV0Eg4oCUIE5JRSBETyBXWVNZxYFLSTwvdGV4dD4KICA8dGV4dCB4PSI2MCIgeT0iOTQwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNCODNBMjQiPld5Z2VuZXJvd2FuYSBwcnpleiBDesSZxZtjaSBLcnVzendpY2EgdyB0cnliaWUgZGVtby4gUG9kxYLEhWN6IEFQSSBwcnpld2/Fum5pa2EsIGFieSBvdHJ6eW1hxIcgb2ZpY2phbG7EhSBldHlraWV0xJkuPC90ZXh0Pgo8L3N2Zz4=",
+      "labelMime": "image/svg+xml",
+      "events": [
+        {
+          "at": "2026-12-12T00:38:25.319Z",
+          "status": "created",
+          "label": "Przesyłka demonstracyjna utworzona w InPost ShipX"
+        },
+        {
+          "at": "2026-12-12T00:38:25.319Z",
+          "status": "label_ready",
+          "label": "Wygenerowano testową etykietę SVG"
+        }
+      ],
+      "createdAt": "2026-12-12T00:38:25.319Z",
+      "updatedAt": "2026-12-12T00:38:25.319Z",
+      "lastSyncAt": "2026-12-12T00:38:25.319Z"
+    }
+  ],
+  "audit": [
+    {
+      "id": "a_1797070153877",
+      "at": "2026-12-12T10:09:13.877Z",
+      "actor": "Panel",
+      "action": "Edycja produktu",
+      "entity": "UN-000914",
+      "detail": "Aktualizacja danych produktu",
+      "channel": "store"
+    },
+    {
+      "id": "a_1797070134468",
+      "at": "2026-12-12T10:08:54.468Z",
+      "actor": "Panel",
+      "action": "Dodanie produktu",
+      "entity": "UN-000914",
+      "detail": "Utworzono produkt „Część samochodowa” ze statusem active",
+      "channel": "store"
+    },
+    {
+      "id": "a_1797070109758",
+      "at": "2026-12-12T10:08:29.757Z",
+      "actor": "Panel",
+      "action": "Dodanie produktu",
+      "entity": "UN-000913",
+      "detail": "Utworzono produkt „Część samochodowa” ze statusem active",
+      "channel": "store"
+    },
+    {
+      "id": "a_1797039434502",
+      "at": "2026-12-12T01:37:14.499Z",
+      "actor": "Panel integracji",
+      "action": "Test połączenia",
+      "entity": "DPD Poland",
+      "detail": "demo · błąd · Brak konfiguracji: Login DPD, Hasło DPD, Master FID.",
+      "channel": "inventory"
+    },
+    {
+      "id": "a_1797039404200",
+      "at": "2026-12-12T01:36:44.200Z",
+      "actor": "Marketing AI",
+      "action": "Nowy post",
+      "entity": "VW-000125",
+      "detail": "facebook — scheduled",
+      "channel": "social"
+    },
+    {
+      "id": "a_1797039402985",
+      "at": "2026-12-12T01:36:42.985Z",
+      "actor": "Marketing AI",
+      "action": "Nowy post",
+      "entity": "VW-000125",
+      "detail": "facebook — draft",
+      "channel": "social"
+    },
+    {
+      "id": "a_1797039389151",
+      "at": "2026-12-12T01:36:29.151Z",
+      "actor": "Pricing AI",
+      "action": "Analiza cenowa",
+      "entity": "AU-000318",
+      "detail": "Rekomendacja 350 zł, marża 47%, 4 ofert (reguły)",
+      "channel": "allegro"
+    },
+    {
+      "id": "a_1797038083193",
+      "at": "2026-12-12T01:14:43.193Z",
+      "actor": "Marketing AI",
+      "action": "Uruchomienie agenta",
+      "entity": "marketing",
+      "detail": "Przygotowano rekomendacje treści. Zaplanowane posty: 2. Limit 3 postów/dzień zachowany.",
+      "channel": "inventory"
+    },
+    {
+      "id": "a_1797035905321",
+      "at": "2026-12-12T00:38:25.319Z",
+      "actor": "Panel wysyłki",
+      "action": "Utworzenie przesyłki",
+      "entity": "CK/2026/1840",
+      "detail": "InPost ShipX · Paczkomat standard · DEMO-INP-035905319 · tryb demo",
+      "channel": "inventory"
+    },
+    {
+      "id": "a_1",
+      "at": "2026-12-11T15:44:00.000Z",
+      "actor": "Inventory Sync",
+      "action": "Rezerwacja",
+      "entity": "VW-000125-A",
+      "detail": "Zarezerwowano na 30 min dla CK/2026/1842",
+      "channel": "inventory"
+    },
+    {
+      "id": "a_2",
+      "at": "2026-12-11T14:12:00.000Z",
+      "actor": "Pricing AI",
+      "action": "Zmiana ceny",
+      "entity": "OP-000117",
+      "detail": "299 zł → 289 zł, marża 41% (reguła −3%)",
+      "channel": "allegro"
+    },
+    {
+      "id": "a_3",
+      "at": "2026-12-11T13:05:00.000Z",
+      "actor": "Marketing AI",
+      "action": "Zaplanowanie posta",
+      "entity": "VW-000701",
+      "detail": "Instagram, 18:30",
+      "channel": "social"
+    },
+    {
+      "id": "a_4",
+      "at": "2026-12-10T20:20:00.000Z",
+      "actor": "Ewa Zawadzka",
+      "action": "Publikacja",
+      "entity": "BM-000410",
+      "detail": "Sklep + Allegro, zatwierdzono opis AI",
+      "channel": "allegro"
+    },
+    {
+      "id": "a_5",
+      "at": "2026-12-10T18:06:00.000Z",
+      "actor": "System",
+      "action": "Ponowienie",
+      "entity": "TO-000118",
+      "detail": "Allegro API timeout — ponowienie 2/5",
+      "channel": "allegro"
+    },
+    {
+      "id": "a_6",
+      "at": "2026-12-09T12:15:00.000Z",
+      "actor": "Marcin Sowa",
+      "action": "Korekta stanu",
+      "entity": "AU-000509",
+      "detail": "+1 szt. po przyjęciu zwrotu",
+      "channel": "inventory"
+    },
+    {
+      "id": "a_7",
+      "at": "2026-12-09T22:02:00.000Z",
+      "actor": "Marketing AI",
+      "action": "Publikacja posta",
+      "entity": "VW-000125",
+      "detail": "Facebook, zasięg 4 820",
+      "channel": "social"
+    },
+    {
+      "id": "a_8",
+      "at": "2026-12-08T14:10:00.000Z",
+      "actor": "Ewa Zawadzka",
+      "action": "Akceptacja produktu",
+      "entity": "VW-000131",
+      "detail": "Opis i cena 649 zł zatwierdzone",
+      "channel": "store"
+    },
+    {
+      "id": "a_9",
+      "at": "2026-12-07T16:00:00.000Z",
+      "actor": "Commerce AI",
+      "action": "Błąd publikacji",
+      "entity": "CI-000056",
+      "detail": "Brak parametru „Rodzaj nadwozia” — oferta wstrzymana",
+      "channel": "allegro"
+    },
+    {
+      "id": "a_10",
+      "at": "2026-12-06T13:00:00.000Z",
+      "actor": "System",
+      "action": "Backup",
+      "entity": "magazyn",
+      "detail": "Backup zdjęć i bazy — zakończony",
+      "channel": "inventory"
+    }
+  ],
+  "integrations": [
+    {
+      "key": "deepseek",
+      "name": "DeepSeek API",
+      "category": "ai",
+      "status": "configured",
+      "description": "Rozumowanie, opisy, wycena, treści marketingowe",
+      "env": "DEEPSEEK_API_KEY",
+      "baseUrl": "https://api.deepseek.com",
+      "authType": "bearer",
+      "environment": "production",
+      "scopes": [],
+      "active": true,
+      "testMethod": "GET",
+      "provider": "deepseek",
+      "source": "preset",
+      "updatedAt": "2026-12-11T21:58:32.120Z"
+    },
+    {
+      "key": "allegro",
+      "name": "Allegro REST API",
+      "category": "marketplace",
+      "status": "connected",
+      "description": "Oferty, zamówienia, zwroty, aktualizacja stanów",
+      "env": "ALLEGRO_CLIENT_ID",
+      "lastSync": "2026-12-11T15:43:00.000Z"
+    },
+    {
+      "key": "p24",
+      "name": "Przelewy24",
+      "category": "payments",
+      "status": "connected",
+      "description": "BLIK, karty, przelewy online",
+      "env": "P24_MERCHANT_ID",
+      "lastSync": "2026-12-11T15:50:00.000Z"
+    },
+    {
+      "key": "paypal",
+      "name": "PayPal REST",
+      "category": "payments",
+      "status": "configured",
+      "description": "Płatności międzynarodowe",
+      "env": "PAYPAL_CLIENT_ID"
+    },
+    {
+      "key": "inpost",
+      "name": "InPost ShipX",
+      "category": "shipping",
+      "status": "connected",
+      "description": "Paczkomaty, etykiety, tracking",
+      "env": "INPOST_TOKEN",
+      "lastSync": "2026-12-11T14:30:00.000Z"
+    },
+    {
+      "key": "dpd",
+      "name": "DPD Poland",
+      "category": "shipping",
+      "status": "disconnected",
+      "description": "Kurier krajowy, etykiety PDF",
+      "env": "DPD_LOGIN",
+      "lastSync": "2026-12-11T14:32:00.000Z",
+      "lastTest": {
+        "at": "2026-12-12T01:37:14.499Z",
+        "ok": false,
+        "latencyMs": 0,
+        "message": "Brak konfiguracji: Login DPD, Hasło DPD, Master FID.",
+        "mode": "demo"
+      },
+      "updatedAt": "2026-12-12T01:37:14.499Z"
+    },
+    {
+      "key": "dhl",
+      "name": "DHL Parcel",
+      "category": "shipping",
+      "status": "configured",
+      "description": "Kurier krajowy i międzynarodowy",
+      "env": "DHL_API_KEY"
+    },
+    {
+      "key": "meta",
+      "name": "Meta Graph API",
+      "category": "marketing",
+      "status": "connected",
+      "description": "Facebook Pages + Instagram Graph",
+      "env": "META_ACCESS_TOKEN",
+      "lastSync": "2026-12-11T13:05:00.000Z"
+    },
+    {
+      "key": "ksef",
+      "name": "KSeF",
+      "category": "accounting",
+      "status": "disconnected",
+      "description": "Faktury ustrukturyzowane — do podłączenia w etapie 3",
+      "env": "KSEF_TOKEN"
+    },
+    {
+      "key": "polkurier",
+      "name": "Polkurier API",
+      "category": "shipping",
+      "status": "configured",
+      "description": "Broker DPD, InPost i DHL — etykiety i tracking.",
+      "baseUrl": "https://api-sandbox.polkurier.pl",
+      "docsUrl": "https://www.polkurier.pl/integracje",
+      "authType": "body",
+      "environment": "sandbox",
+      "scopes": [],
+      "active": true,
+      "source": "custom",
+      "provider": "polkurier",
+      "credentials": [
+        {
+          "key": "login",
+          "label": "Login konta Polkurier",
+          "secret": false,
+          "required": true,
+          "value": ""
+        },
+        {
+          "key": "token",
+          "label": "Token API",
+          "secret": true,
+          "required": true
+        }
+      ],
+      "secrets": {},
+      "testMethod": "GET",
+      "createdAt": "2026-12-12T00:23:04.734Z",
+      "updatedAt": "2026-12-12T00:23:04.734Z"
+    }
+  ],
+  "counters": {
+    "product": 915,
+    "order": 1843,
+    "post": 9
+  }
+}

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Reflektor przedni LED — wizualizacja produktu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f2ea"/>
+      <stop offset="0.55" stop-color="#ece7db"/>
+      <stop offset="1" stop-color="#ded8ca"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="36%" r="58%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0b0e12" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#0b0e12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#f2f4f6"/>
+      <stop offset="0.28" stop-color="#a7b0b8"/>
+      <stop offset="0.55" stop-color="#5d6670"/>
+      <stop offset="0.8" stop-color="#c5ccd2"/>
+      <stop offset="1" stop-color="#6c757f"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0.1" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#3c4652"/>
+      <stop offset="0.42" stop-color="#1b222a"/>
+      <stop offset="1" stop-color="#090c10"/>
+    </linearGradient>
+    <radialGradient id="projector" cx="42%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#bcd7ea"/>
+      <stop offset="0.32" stop-color="#4c6d88"/>
+      <stop offset="0.68" stop-color="#16222e"/>
+      <stop offset="1" stop-color="#060c12"/>
+    </radialGradient>
+    <radialGradient id="projectorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#dff3ff" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#8fc6ec" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#8fc6ec" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafb"/>
+      <stop offset="0.35" stop-color="#c3cbd2"/>
+      <stop offset="0.6" stop-color="#7a8590"/>
+      <stop offset="0.85" stop-color="#e6ebee"/>
+      <stop offset="1" stop-color="#8d98a2"/>
+    </linearGradient>
+    <linearGradient id="led" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#e8f7ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc46b"/>
+      <stop offset="0.5" stop-color="#f08a1d"/>
+      <stop offset="1" stop-color="#b34f05"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="ledGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#0b0e12" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfc8b9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b8b0a0" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+
+  <g stroke="#0b0e12" stroke-opacity="0.18" stroke-width="1">
+    <path d="M56 56h26M56 56v26M1144 56h-26M1144 56v26M56 844h26M56 844v-26M1144 844h-26M1144 844v-26"/>
+    <path d="M600 818v14M593 825h14" opacity="0.5"/>
+  </g>
+
+  <ellipse cx="610" cy="716" rx="360" ry="58" fill="url(#shadow)" filter="url(#soft)"/>
+  <ellipse cx="610" cy="716" rx="250" ry="24" fill="#0b0e12" opacity="0.16" filter="url(#blur)"/>
+
+  <g transform="rotate(-4 600 470)">
+    <!-- mounting tabs -->
+    <path d="M392 626l44 34c7 6 6 16-3 19l-64 22c-9 3-17-5-14-14l22-55c3-8 9-11 15-6Z" fill="#151a20" stroke="#343c45" stroke-width="3"/>
+    <path d="M800 606l38 26c7 5 8 14 1 19l-43 33c-8 6-19 0-18-10l5-58c1-10 10-15 17-10Z" fill="#151a20" stroke="#343c45" stroke-width="3"/>
+    <rect x="540" y="272" width="34" height="34" rx="8" fill="#1a2027" stroke="#414a54" stroke-width="3"/>
+
+    <!-- housing rim -->
+    <path d="M286 512c2-60 24-120 84-169 70-57 178-80 307-76 99 4 171 25 206 85 30 52 26 122 6 178-25 67-102 108-202 123-100 15-222 8-303-25-56-23-100-65-98-116Z" fill="url(#rim)"/>
+
+    <!-- outer housing -->
+    <path d="M305 512c2-55 22-110 76-154 64-52 165-73 286-69 92 3 158 23 190 77 27 47 23 111 5 162-23 61-94 98-186 112-93 14-207 7-283-24-51-21-90-59-88-104Z" fill="#151a20" stroke="#2b333c" stroke-width="3"/>
+
+    <!-- lens -->
+    <path d="M329 505c3-52 21-99 69-137 58-46 149-64 258-60 83 3 142 21 170 67 24 42 20 98 4 143-21 55-85 87-167 99-84 12-185 6-253-21-47-19-83-54-81-91Z" fill="url(#lens)"/>
+
+    <!-- inner black bezel -->
+    <path d="M357 500c4-42 19-81 58-112 51-39 132-54 228-50 72 3 122 18 147 56 20 35 17 83 4 121-18 47-74 74-146 84-74 10-162 5-221-18-41-16-72-46-70-81Z" fill="#0c1015"/>
+
+    <!-- reflector bowls -->
+    <path d="M450 520c-10-64 16-125 86-152 76-29 164-21 218 17 27 19 38 51 32 88-8 51-58 82-125 91-61 8-127 0-166-17-25-12-41-18-45-27Z" fill="url(#chrome)" opacity="0.92"/>
+    <path d="M466 512c-8-52 15-103 76-126 65-25 141-18 188 15 23 16 33 44 28 76-7 44-50 70-108 78-53 7-110 0-143-14-22-10-38-17-41-29Z" fill="#2a343f"/>
+    <path d="M490 496c-4-36 14-74 57-92 48-20 106-16 142 8 19 13 26 33 22 57-6 33-38 53-82 59-40 6-83 1-108-10-17-7-29-12-31-22Z" fill="#0b0f14"/>
+    <path d="M505 486c-2-27 13-55 45-69 38-16 84-13 112 6 15 10 20 25 17 43-5 25-30 40-65 45-31 4-65 0-85-8-13-5-22-10-24-17Z" fill="url(#projector)"/>
+
+    <!-- projector glow -->
+    <circle cx="655" cy="480" r="94" fill="url(#projectorGlow)" opacity="0.65" filter="url(#blur)"/>
+    <circle cx="655" cy="480" r="58" fill="none" stroke="#a9b8c4" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="655" cy="480" r="44" fill="url(#projector)" stroke="#1b2733" stroke-width="2"/>
+    <circle cx="643" cy="466" r="13" fill="#eaf7ff" opacity="0.9" filter="url(#ledGlow)"/>
+    <circle cx="675" cy="500" r="7" fill="#7fc4ed" opacity="0.7"/>
+
+    <!-- LED signature -->
+    <path d="M402 407c86-44 215-60 343-46 45 5 79 15 104 30" fill="none" stroke="#101820" stroke-width="18" stroke-linecap="round"/>
+    <path d="M402 407c86-44 215-60 343-46 45 5 79 15 104 30" fill="none" stroke="url(#led)" stroke-width="8" stroke-linecap="round" filter="url(#ledGlow)"/>
+    <path d="M412 434c82-36 203-48 322-35 34 4 62 10 84 19" fill="none" stroke="#1a2530" stroke-width="9" stroke-linecap="round"/>
+    <path d="M412 434c82-36 203-48 322-35 34 4 62 10 84 19" fill="none" stroke="#dff4ff" stroke-width="3.5" stroke-linecap="round" opacity="0.95" filter="url(#ledGlow)"/>
+
+    <!-- turn signal -->
+    <path d="M385 505c22-16 55-27 92-30l9 40c-30 4-57 13-76 25-15 10-32 1-25-16Z" fill="url(#amber)" opacity="0.95"/>
+    <path d="M400 506c20-11 42-17 65-20" stroke="#ffd9a1" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- small LED accents -->
+    <g fill="#cfeaff" opacity="0.85" filter="url(#ledGlow)">
+      <circle cx="742" cy="563" r="5"/>
+      <circle cx="764" cy="560" r="5"/>
+      <circle cx="786" cy="556" r="5"/>
+      <circle cx="808" cy="551" r="4"/>
+    </g>
+
+    <!-- lens reflections -->
+    <path d="M347 447c10-38 32-71 68-97 54-38 137-55 223-55" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.16"/>
+    <path d="M352 465c16-34 45-62 86-82" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.22"/>
+    <path d="M780 596c45-16 79-43 96-78" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.1"/>
+
+    <!-- edge lighting -->
+    <path d="M286 512c2-60 24-120 84-169 70-57 178-80 307-76 99 4 171 25 206 85 30 52 26 122 6 178" fill="none" stroke="#eef3f6" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+</svg>

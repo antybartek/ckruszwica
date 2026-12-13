@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Sterownik elektroniczny — wizualizacja produktu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f2ea"/><stop offset=".55" stop-color="#ebe6da"/><stop offset="1" stop-color="#ddd7c8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="58%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0b0e12" stop-opacity=".42"/><stop offset="1" stop-color="#0b0e12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="alu" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#e8edf1"/><stop offset=".28" stop-color="#b9c3cb"/><stop offset=".6" stop-color="#7b8791"/><stop offset=".82" stop-color="#aeb8c1"/><stop offset="1" stop-color="#59636d"/>
+    </linearGradient>
+    <linearGradient id="aluDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b97a2"/><stop offset=".5" stop-color="#5a6570"/><stop offset="1" stop-color="#2b333b"/>
+    </linearGradient>
+    <linearGradient id="plastic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a323a"/><stop offset="1" stop-color="#0b0f13"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2eee3"/><stop offset="1" stop-color="#d9d3c4"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#0b0e12" stroke-opacity=".05"/>
+    </pattern>
+    <pattern id="fins" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="none"/><rect x="0" y="0" width="5" height="18" fill="#0b0e12" opacity=".2"/><rect x="7" y="0" width="2" height="18" fill="#fff" opacity=".2"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+  <g stroke="#0b0e12" stroke-opacity=".18">
+    <path d="M56 56h26M56 56v26M1144 56h-26M1144 56v26M56 844h26M56 844v-26M1144 844h-26M1144 844v-26" fill="none"/>
+  </g>
+
+  <ellipse cx="600" cy="712" rx="330" ry="48" fill="url(#shadow)" filter="url(#soft)"/>
+
+  <g transform="rotate(-3 600 460)">
+    <!-- shadow -->
+    <rect x="292" y="352" width="620" height="330" rx="20" fill="#0b0e12" opacity=".18" filter="url(#blur)"/>
+
+    <!-- cooling fin block top -->
+    <path d="M330 300h540c18 0 30 12 30 30v44H300v-44c0-18 12-30 30-30Z" fill="url(#aluDark)"/>
+    <rect x="300" y="300" width="600" height="74" fill="url(#fins)" opacity=".45"/>
+    <path d="M330 300h540c18 0 30 12 30 30v6H300v-6c0-18 12-30 30-30Z" fill="#e8edf1" opacity=".45"/>
+
+    <!-- main enclosure -->
+    <rect x="300" y="344" width="600" height="300" rx="14" fill="url(#alu)" stroke="#39424b" stroke-width="2"/>
+    <rect x="312" y="356" width="576" height="276" rx="10" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+
+    <!-- label -->
+    <rect x="360" y="392" width="330" height="196" rx="6" fill="url(#label)" stroke="#a9a193" stroke-width="1.5"/>
+    <text x="382" y="424" font-family="monospace" font-size="17" font-weight="bold" fill="#3c352b" letter-spacing="1.5">BOSCH EDC17C64</text>
+    <text x="382" y="450" font-family="monospace" font-size="11" fill="#6f6555" letter-spacing="1">0281031837 · 8512345</text>
+    <path d="M382 466h286" stroke="#b3aa9a" stroke-width="1"/>
+    <text x="382" y="490" font-family="monospace" font-size="10" fill="#6f6555" letter-spacing="1">BMW 320d F30 · N47D20</text>
+    <text x="382" y="510" font-family="monospace" font-size="10" fill="#6f6555" letter-spacing="1">12V · 2012–2016 · DIESEL</text>
+    <!-- barcode -->
+    <g fill="#2f2a22">
+      <rect x="382" y="530" width="3" height="38"/><rect x="389" y="530" width="1.5" height="38"/><rect x="394" y="530" width="5" height="38"/>
+      <rect x="403" y="530" width="2" height="38"/><rect x="409" y="530" width="6" height="38"/><rect x="419" y="530" width="2" height="38"/>
+      <rect x="425" y="530" width="4" height="38"/><rect x="433" y="530" width="1.5" height="38"/><rect x="438" y="530" width="7" height="38"/>
+      <rect x="449" y="530" width="2" height="38"/><rect x="455" y="530" width="3" height="38"/><rect x="462" y="530" width="6" height="38"/>
+      <rect x="472" y="530" width="2" height="38"/><rect x="478" y="530" width="4" height="38"/><rect x="486" y="530" width="1.5" height="38"/>
+      <rect x="491" y="530" width="6" height="38"/><rect x="501" y="530" width="3" height="38"/><rect x="508" y="530" width="2" height="38"/>
+      <rect x="514" y="530" width="5" height="38"/><rect x="523" y="530" width="2" height="38"/><rect x="529" y="530" width="4" height="38"/>
+      <rect x="537" y="530" width="7" height="38"/><rect x="548" y="530" width="2" height="38"/><rect x="554" y="530" width="3" height="38"/>
+      <rect x="561" y="530" width="5" height="38"/><rect x="570" y="530" width="2" height="38"/><rect x="576" y="530" width="6" height="38"/>
+      <rect x="586" y="530" width="2" height="38"/><rect x="592" y="530" width="3" height="38"/><rect x="599" y="530" width="5" height="38"/>
+    </g>
+    <text x="382" y="586" font-family="monospace" font-size="9" fill="#6f6555" letter-spacing="2">0281031837 8512345</text>
+
+    <!-- right side connector block -->
+    <rect x="726" y="386" width="140" height="74" rx="8" fill="url(#plastic)" stroke="#4a545e" stroke-width="2"/>
+    <g fill="#0d1216" stroke="#5d6873" stroke-width="1.5">
+      <rect x="742" y="400" width="30" height="18" rx="3"/><rect x="780" y="400" width="30" height="18" rx="3"/><rect x="818" y="400" width="30" height="18" rx="3"/>
+      <rect x="742" y="426" width="30" height="18" rx="3"/><rect x="780" y="426" width="30" height="18" rx="3"/><rect x="818" y="426" width="30" height="18" rx="3"/>
+    </g>
+    <g stroke="#c9a05c" stroke-width="2">
+      <path d="M748 409h18M786 409h18M824 409h18M748 435h18M786 435h18M824 435h18"/>
+    </g>
+
+    <!-- bottom connectors -->
+    <rect x="620" y="624" width="188" height="66" rx="8" fill="url(#plastic)" stroke="#4a545e" stroke-width="2"/>
+    <g fill="#0d1216" stroke="#5d6873" stroke-width="1.5">
+      <rect x="636" y="638" width="22" height="36" rx="3"/><rect x="664" y="638" width="22" height="36" rx="3"/>
+      <rect x="692" y="638" width="22" height="36" rx="3"/><rect x="720" y="638" width="22" height="36" rx="3"/>
+      <rect x="748" y="638" width="22" height="36" rx="3"/><rect x="776" y="638" width="22" height="36" rx="3"/>
+    </g>
+
+    <!-- side bracket -->
+    <path d="M270 420h36v128h-36c-10 0-18-8-18-18v-92c0-10 8-18 18-18Z" fill="#4a545e" stroke="#2b333b" stroke-width="2"/>
+    <circle cx="280" cy="452" r="9" fill="#0b0e12" stroke="#88949f" stroke-width="2"/>
+    <circle cx="280" cy="516" r="9" fill="#0b0e12" stroke="#88949f" stroke-width="2"/>
+
+    <!-- LEDs / status -->
+    <circle cx="818" cy="538" r="8" fill="#3ddc84" opacity=".9"/>
+    <circle cx="818" cy="538" r="16" fill="#3ddc84" opacity=".18"/>
+    <circle cx="846" cy="538" r="8" fill="#ffb020" opacity=".5"/>
+
+    <!-- screws -->
+    <g fill="#5d6873" stroke="#2b333b" stroke-width="1.5">
+      <circle cx="330" cy="374" r="9"/><circle cx="870" cy="374" r="9"/>
+      <circle cx="330" cy="614" r="9"/><circle cx="870" cy="614" r="9"/>
+    </g>
+    <g stroke="#c8d1d9" stroke-width="1.6">
+      <path d="M325 369l10 10M335 369l-10 10"/><path d="M865 369l10 10M875 369l-10 10"/>
+      <path d="M325 609l10 10M335 609l-10 10"/><path d="M865 609l10 10M875 609l-10 10"/>
+    </g>
+
+    <!-- highlights -->
+    <path d="M330 356h540" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>
+    <path d="M316 500h-24M316 530h-24" stroke="#0b0e12" stroke-opacity=".3" stroke-width="2"/>
+  </g>
+</svg>

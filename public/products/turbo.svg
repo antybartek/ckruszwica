@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Turbosprężarka — wizualizacja produktu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f2ea"/><stop offset=".55" stop-color="#ebe6da"/><stop offset="1" stop-color="#ddd7c8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="58%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0b0e12" stop-opacity=".42"/><stop offset="1" stop-color="#0b0e12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="volute" cx="40%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#c2ccd5"/><stop offset=".35" stop-color="#8996a2"/><stop offset=".7" stop-color="#4e5a65"/><stop offset="1" stop-color="#222a31"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0f4f7"/><stop offset=".3" stop-color="#b4bfc8"/><stop offset=".6" stop-color="#6c7883"/><stop offset=".85" stop-color="#c6d0d8"/><stop offset="1" stop-color="#59636d"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a434c"/><stop offset="1" stop-color="#0c1015"/>
+    </linearGradient>
+    <radialGradient id="inlet" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#0a0d10"/><stop offset=".7" stop-color="#161c22"/><stop offset="1" stop-color="#3d4751"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#0b0e12" stroke-opacity=".05"/>
+    </pattern>
+    <pattern id="cast" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#0b0e12" opacity=".18"/>
+      <circle cx="13" cy="12" r="1.1" fill="#fff" opacity=".12"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+  <g stroke="#0b0e12" stroke-opacity=".18">
+    <path d="M56 56h26M56 56v26M1144 56h-26M1144 56v26M56 844h26M56 844v-26M1144 844h-26M1144 844v-26" fill="none"/>
+  </g>
+
+  <ellipse cx="600" cy="716" rx="360" ry="54" fill="url(#shadow)" filter="url(#soft)"/>
+
+  <g transform="rotate(-5 600 460)">
+    <!-- turbine housing (left) -->
+    <path d="M392 470c0-72 54-126 124-132l58-4c26-2 46 18 46 44v182c0 26-20 46-46 44l-58-4c-70-6-124-58-124-130Z" fill="#3b444d" stroke="#20272e" stroke-width="3"/>
+    <circle cx="368" cy="468" r="92" fill="url(#dark)" stroke="#5a6570" stroke-width="3"/>
+    <circle cx="368" cy="468" r="66" fill="url(#inlet)" stroke="#39424b" stroke-width="2"/>
+    <circle cx="368" cy="468" r="44" fill="#0a0d10"/>
+    <circle cx="368" cy="468" r="22" fill="#3f4952"/>
+    <g stroke="#8a96a1" stroke-width="3" opacity=".7">
+      <path d="M368 424v88M324 468h88M337 437l62 62M399 437l-62 62"/>
+    </g>
+    <!-- flange holes -->
+    <g fill="#0b0e12" stroke="#6f7a85" stroke-width="2">
+      <circle cx="310" cy="410" r="8"/><circle cx="310" cy="526" r="8"/><circle cx="426" cy="410" r="8"/><circle cx="426" cy="526" r="8"/>
+    </g>
+
+    <!-- center bearing housing -->
+    <rect x="470" y="382" width="146" height="172" rx="46" fill="url(#steel)" stroke="#2c343c" stroke-width="2"/>
+    <rect x="470" y="382" width="146" height="172" rx="46" fill="url(#cast)" opacity=".6"/>
+    <!-- oil ports -->
+    <rect x="520" y="338" width="34" height="52" rx="8" fill="url(#steel)" stroke="#39424b" stroke-width="2"/>
+    <circle cx="537" cy="338" r="13" fill="#151b21" stroke="#77828c" stroke-width="2"/>
+    <rect x="534" y="540" width="26" height="42" rx="7" fill="url(#steel)" stroke="#39424b" stroke-width="2"/>
+
+    <!-- compressor volute (right) -->
+    <circle cx="742" cy="470" r="216" fill="url(#volute)"/>
+    <circle cx="742" cy="470" r="216" fill="url(#cast)" opacity=".5"/>
+    <path d="M742 470c0-54 44-98 98-98 68 0 118 58 118 126 0 84-68 152-152 152-100 0-178-82-178-182 0-116 96-210 214-210 132 0 238 108 238 242" fill="none" stroke="#c6d0d8" stroke-opacity=".16" stroke-width="26"/>
+    <circle cx="742" cy="470" r="216" fill="none" stroke="#20272e" stroke-width="3"/>
+    <circle cx="742" cy="470" r="196" fill="none" stroke="#d7dfe6" stroke-opacity=".18" stroke-width="2"/>
+
+    <!-- compressor inlet -->
+    <circle cx="742" cy="470" r="128" fill="url(#steel)" stroke="#333c45" stroke-width="3"/>
+    <circle cx="742" cy="470" r="112" fill="#20272e"/>
+    <circle cx="742" cy="470" r="112" fill="url(#inlet)"/>
+    <circle cx="742" cy="470" r="84" fill="none" stroke="#96a2ad" stroke-opacity=".45" stroke-width="3"/>
+    <!-- compressor wheel -->
+    <g fill="url(#steel)" opacity=".9">
+      <path d="M742 470c-18-8-32-24-34-42 12 2 24 10 34 20 10-10 22-18 34-20-2 18-16 34-34 42Z"/>
+      <path d="M742 470c8-18 24-32 42-34-2 12-10 24-20 34 10 10 18 22 20 34-18-2-34-16-42-34Z"/>
+      <path d="M742 470c18 8 32 24 34 42-12-2-24-10-34-20-10 10-22 18-34 20 2-18 16-34 34-42Z"/>
+      <path d="M742 470c-8 18-24 32-42 34 2-12 10-24 20-34-10-10-18-22-20-34 18 2 34 16 42 34Z"/>
+    </g>
+    <circle cx="742" cy="470" r="28" fill="#12171c" stroke="#8b97a2" stroke-width="2"/>
+    <circle cx="742" cy="470" r="10" fill="#c3ccd4"/>
+
+    <!-- outlet flange -->
+    <path d="M932 314c38-10 66 12 66 44v68l-58 8Z" fill="url(#steel)" stroke="#39424b" stroke-width="2"/>
+    <circle cx="974" cy="352" r="10" fill="#0b0e12" stroke="#77828c" stroke-width="2"/>
+    <circle cx="974" cy="420" r="10" fill="#0b0e12" stroke="#77828c" stroke-width="2"/>
+
+    <!-- wastegate actuator -->
+    <circle cx="880" cy="252" r="46" fill="url(#steel)" stroke="#39424b" stroke-width="2"/>
+    <circle cx="880" cy="252" r="33" fill="#222a31" stroke="#6f7a85" stroke-width="2"/>
+    <path d="M880 298v54c0 22-14 38-36 44" fill="none" stroke="#9aa6b1" stroke-width="9" stroke-linecap="round"/>
+    <path d="M844 396l-38 12" fill="none" stroke="#6f7a85" stroke-width="7" stroke-linecap="round"/>
+    <rect x="760" y="212" width="76" height="16" rx="8" fill="#1a2027" stroke="#6a7580" stroke-width="1.5" transform="rotate(-8 798 220)"/>
+
+    <!-- bracket -->
+    <path d="M600 606l-44 76c-8 14-24 18-38 10l-30-18c-12-8-15-24-7-36l52-76Z" fill="url(#steel)" stroke="#39424b" stroke-width="2"/>
+    <circle cx="540" cy="662" r="12" fill="#0b0e12" stroke="#77828c" stroke-width="2"/>
+
+    <!-- highlights -->
+    <path d="M586 352c86-26 178-22 254 12" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="8" stroke-linecap="round"/>
+    <path d="M590 612c78 22 160 20 228-6" fill="none" stroke="#0b0e12" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

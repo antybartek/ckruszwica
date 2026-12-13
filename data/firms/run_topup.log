@@ -1,0 +1,17 @@
+  'kasacja samochodów' region=- total=876 pages<= 20 (25 on p1)
+  [tls] verification failed ([SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ); continuing without cert check (sandbox/proxy interception). Public read-only scraping only.
+  'demontaż samochodów' region=- total=308 pages<= 10 (25 on p1)
+  'kasacja aut' region=- total=869 pages<= 8 (25 on p1)
+  'skup pojazdów' region=- total=None pages<= 8 (25 on p1)
+  'recykling pojazdów' region=- total=200 pages<= 6 (25 on p1)
+  'stacja demontażu' region=- total=220 pages<= 6 (25 on p1)
+  'punkt zbierania pojazdów' region=- total=1 pages<= 1 (1 on p1)
+  'części używane' region=- total=None pages<= 10 (25 on p1)
+  'skup aut uszkodzonych' region=- total=197 pages<= 6 (25 on p1)
+  'części z anglii' region=- total=5 pages<= 1 (5 on p1)
+[plan] queries done, raw rows=1856, pages budget used=83
+[raw] saved 1856 rows -> /Users/bartek/Desktop/ckruszwica/data/firms/raw.jsonl
+[dedupe] unique=1110 by tier={'A': 763, 'B': 259, 'C': 88, 'D': 0}
+[http] {'network': 70, 'cache': 6, 'errors': 0}
+[out] /Users/bartek/Desktop/ckruszwica/data/firms/baza_firm_czesci_2026-12-11.csv
+[out] /Users/bartek/Desktop/ckruszwica/data/firms/baza_firm_czesci_2026-12-11.xlsx
