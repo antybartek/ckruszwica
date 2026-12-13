@@ -12,7 +12,7 @@ import {
   Truck,
 } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
-import { categoryFacets, catalogStats, displayCode, loadShoperMeta, queryShoperCatalog } from "@/lib/shoper/catalog";
+import { categoryCollages, categoryFacets, catalogStats, displayCode, loadShoperMeta, queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 import { buttonStyles } from "@/components/ui/button";
 import { CategoryGrid } from "@/components/storefront/category-grid";
@@ -81,7 +81,9 @@ const STEPS = [
 export default function HomePage() {
   const { items: featured } = queryShoperCatalog({ page: 1, pageSize: 8, sort: "newest" });
   const stats = catalogStats();
-  const facets = categoryFacets(loadShoperMeta(), 500);
+  const meta = loadShoperMeta();
+  const facets = categoryFacets(meta, 500);
+  const collages = categoryCollages(meta, 4);
   const facetCount = new Map(facets.map((facet) => [facet.id, facet.count]));
   const categoryCounts = Object.fromEntries(
     CATEGORIES.map((category) => {
@@ -263,7 +265,7 @@ export default function HomePage() {
             }
           />
           <div className="mt-10 md:mt-12">
-            <CategoryGrid counts={categoryCounts} />
+            <CategoryGrid counts={categoryCounts} images={collages} />
           </div>
         </div>
       </section>

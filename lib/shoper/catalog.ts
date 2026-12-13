@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { normalize } from "@/lib/search";
+import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 
 /** Normalizuje każde słowo osobno i skleja spacjami — dzięki temu fraza „VW Golf” działa. */
 function normalizeWords(value: string): string {
@@ -338,6 +339,53 @@ export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
 
 export function getShoperProduct(id: string): ShoperProduct | null {
   return loadShoperProducts().find((product) => product.id === id) ?? null;
+}
+
+const KEYWORDS_FOR_CATEGORY: Record<string, string[]> = {
+  zawieszenie: ["zawieszenie", "amortyzator", "sprezyna", "wahacz", "sprężyna"],
+};
+
+const globalCollage = globalThis as unknown as { __shoperCollages?: { stamp: string; value: Record<string, string[]> } };
+
+/**
+ * Kolaże zdjęć dla kafelków kategorii na stronie głównej.
+ * Bierze realne zdjęcia produktów z katalogu (najpierw te dostępne od ręki).
+ */
+export function categoryCollages(meta: ShoperMeta | null, perCategory = 4): Record<string, string[]> {
+  const stamp = stampOf(PRODUCTS_FILE);
+  const cached = globalCollage.__shoperCollages;
+  if (cached && cached.stamp === stamp) return cached.value;
+
+  const products = loadShoperProducts();
+  const byId = new Map((meta?.categories ?? []).map((row) => [row.id, row.name.toLowerCase()]));
+
+  const result: Record<string, string[]> = {};
+  for (const [key, mapping] of Object.entries(SHOPER_CATEGORY_BY_KEY)) {
+    if (!mapping) continue;
+    const bucket: string[] = [];
+    for (const product of products) {
+      if (bucket.length >= perCategory) break;
+      if (!product.img || !product.active) continue;
+      if (product.categories.includes(mapping.id)) bucket.push(product.img);
+    }
+    result[key] = bucket;
+  }
+
+  // Fallback po słowach kluczowych (np. zawieszenie nie ma jednej kategorii w Shoperze).
+  for (const [key, keywords] of Object.entries(KEYWORDS_FOR_CATEGORY)) {
+    if (result[key]?.length) continue;
+    const bucket: string[] = [];
+    for (const product of products) {
+      if (bucket.length >= perCategory) break;
+      if (!product.img) continue;
+      const hay = product.haystack ?? "";
+      if (keywords.some((keyword) => hay.includes(normalize(keyword)))) bucket.push(product.img);
+    }
+    result[key] = bucket;
+  }
+
+  globalCollage.__shoperCollages = { stamp, value: result };
+  return result;
 }
 
 export interface CategoryFacet {
