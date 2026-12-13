@@ -50,7 +50,9 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
   const q = text(params.q, 60);
   const category = text(params.kategoria, 20);
   const sortParam = text(params.sort, 20);
-  const sort = (SORTS.find((option) => option.id === sortParam)?.id ?? "newest") as CatalogQuery["sort"];
+  const activeSort = (SORTS.find((option) => option.id === sortParam)?.id ?? "newest") as NonNullable<CatalogQuery["sort"]>;
+  // Brak parametru = sortowanie domyślne (najnowsze, a przy wyszukiwaniu — trafność).
+  const sort: CatalogQuery["sort"] = sortParam ? activeSort : undefined;
   const stockOnly = single(params.dostepne) === "1";
   const yearRaw = Number(single(params.rok));
   const year = Number.isFinite(yearRaw) && yearRaw > 1950 ? Math.floor(yearRaw) : undefined;
@@ -120,7 +122,7 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
     }
   }
 
-  const baseParams = { q, kategoria: category, sort, dostepne: stockOnly ? "1" : undefined, rok: year ? String(year) : undefined };
+  const baseParams = { q, kategoria: category, sort: activeSort, dostepne: stockOnly ? "1" : undefined, rok: year ? String(year) : undefined };
   const current = facets.find((facet) => facet.id === category);
 
   return (
@@ -159,7 +161,7 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <Link
-          href={buildHref({ q, sort, dostepne: stockOnly ? "1" : undefined })}
+          href={buildHref({ q, dostepne: stockOnly ? "1" : undefined })}
           className={`rounded-full border px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] ${
             category ? "border-ink/10 text-steel hover:text-ink" : "border-ink bg-ink text-paper"
           }`}
@@ -169,7 +171,7 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
         {facets.map((facet) => (
           <Link
             key={facet.id}
-            href={buildHref({ q, kategoria: facet.id, sort, dostepne: stockOnly ? "1" : undefined })}
+            href={buildHref({ q, kategoria: facet.id, dostepne: stockOnly ? "1" : undefined })}
             className={`rounded-full border px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] ${
               category === facet.id ? "border-ink bg-ink text-paper" : "border-ink/10 text-steel hover:text-ink"
             }`}
@@ -186,7 +188,7 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
               key={option.id}
               href={buildHref({ ...baseParams, sort: option.id })}
               className={`rounded-lg px-2.5 py-1 text-[11.5px] ${
-                sort === option.id ? "bg-ink/8 font-semibold text-ink" : "text-steel hover:text-ink"
+                activeSort === option.id ? "bg-ink/8 font-semibold text-ink" : "text-steel hover:text-ink"
               }`}
             >
               {option.label}

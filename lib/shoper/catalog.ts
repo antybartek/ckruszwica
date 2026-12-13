@@ -244,6 +244,11 @@ function tokenMatches(haystack: string, token: string) {
   return false;
 }
 
+function byNewest(a: ShoperProduct, b: ShoperProduct) {
+  if (a.added !== b.added) return a.added < b.added ? 1 : -1;
+  return Number(b.id) - Number(a.id);
+}
+
 function queryWords(needle: string) {
   return needle.split(/\s+/).map((word) => normalize(word)).filter(Boolean);
 }
@@ -309,25 +314,15 @@ export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
     );
   }
 
-  if (query.q?.trim()) {
+  // Jawnie wybrany sort ma pierwszeństwo; przy wyszukiwaniu bez wyboru sortujemy po trafności.
+  if (query.sort === "price-asc") rows.sort((a, b) => a.price - b.price);
+  else if (query.sort === "price-desc") rows.sort((a, b) => b.price - a.price);
+  else if (query.sort === "name") rows.sort((a, b) => a.name.localeCompare(b.name, "pl"));
+  else if (query.sort === "newest") rows.sort(byNewest);
+  else if (query.q?.trim()) {
     const needle = query.q.trim();
     rows = [...rows].sort((a, b) => relevance(b, needle) - relevance(a, needle));
-  }
-
-  switch (query.sort) {
-    case "price-asc":
-      rows.sort((a, b) => a.price - b.price);
-      break;
-    case "price-desc":
-      rows.sort((a, b) => b.price - a.price);
-      break;
-    case "name":
-      rows.sort((a, b) => a.name.localeCompare(b.name, "pl"));
-      break;
-    default:
-      // Przy zapytaniu zostawiamy sortowanie po trafności; bez zapytania — od najnowszych.
-      if (!query.q?.trim()) rows.sort((a, b) => (a.added < b.added ? 1 : a.added > b.added ? -1 : 0));
-  }
+  } else rows.sort(byNewest);
 
   const total = rows.length;
   const pages = Math.max(1, Math.ceil(total / pageSize));
