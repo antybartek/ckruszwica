@@ -96,11 +96,6 @@ for (const line of lines) {
     }
     if (total % 100 === 0) {
       process.stdout.write(`  ${fixed}/${total} naprawionych (rekord ${index})\n`);
-      if (total % 1000 === 0) {
-        // Publikujemy postep, zeby katalog korzystal z poprawionych danych na biezaco.
-        await new Promise((resolve) => out.write("", resolve));
-        fs.copyFileSync(TMP, FILE);
-      }
     }
   }
   if (!out.write(JSON.stringify(record) + "\n")) await new Promise((resolve) => out.once("drain", resolve));
