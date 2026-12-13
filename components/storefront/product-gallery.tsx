@@ -1,14 +1,28 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, PackageSearch, X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Minus, PackageSearch, Plus, X, ZoomIn } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 6;
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), max);
+}
 
 export function ProductGallery({ images, alt }: { images: string[]; alt: string }) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
-  const swipeStart = useRef<number | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+
+  const overlayRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ distance: number; zoom: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; panX: number; panY: number; moved: boolean } | null>(null);
 
   const count = images.length;
   const current = images[active];
@@ -16,12 +30,30 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
   const next = useCallback(() => setActive((index) => (count ? (index + 1) % count : 0)), [count]);
   const prev = useCallback(() => setActive((index) => (count ? (index - 1 + count) % count : 0)), [count]);
 
+  const reset = useCallback(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, []);
+
+  const changeZoom = useCallback((target: number) => {
+    const value = clamp(target, MIN_ZOOM, MAX_ZOOM);
+    setZoom(value);
+    if (value === 1) setPan({ x: 0, y: 0 });
+  }, []);
+
+  useEffect(() => {
+    reset();
+  }, [active, reset]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
       if (event.key === "ArrowRight") next();
       if (event.key === "ArrowLeft") prev();
+      if (event.key === "+" || event.key === "=") changeZoom(zoom + 0.5);
+      if (event.key === "-") changeZoom(zoom - 0.5);
+      if (event.key === "0") reset();
     };
     document.addEventListener("keydown", onKey);
     const previousOverflow = document.body.style.overflow;
@@ -31,18 +63,100 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
     };
-  }, [open, next, prev]);
+  }, [open, next, prev, changeZoom, reset, zoom]);
 
-  const onTouchStart = (event: React.TouchEvent) => {
-    swipeStart.current = event.touches[0]?.clientX ?? null;
+  // Zoom kółkiem myszy / trackpadem — do punktu pod kursorem.
+  useEffect(() => {
+    const node = overlayRef.current;
+    if (!open || !node) return;
+
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const rect = node.getBoundingClientRect();
+      const cx = event.clientX - rect.left - rect.width / 2;
+      const cy = event.clientY - rect.top - rect.height / 2;
+      const factor = Math.exp(-event.deltaY * 0.0015);
+      const nextZoom = clamp(zoom * factor, MIN_ZOOM, MAX_ZOOM);
+      const ratio = nextZoom / zoom;
+      setPan((current) => ({
+        x: cx - (cx - current.x) * ratio,
+        y: cy - (cy - current.y) * ratio,
+      }));
+      setZoom(nextZoom);
+      if (nextZoom === 1) setPan({ x: 0, y: 0 });
+    };
+
+    node.addEventListener("wheel", onWheel, { passive: false });
+    return () => node.removeEventListener("wheel", onWheel);
+  }, [open, zoom]);
+
+  const onPointerDown = (event: React.PointerEvent) => {
+    (event.target as HTMLElement).setPointerCapture?.(event.pointerId);
+    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()];
+      pinch.current = { distance: Math.hypot(a.x - b.x, a.y - b.y), zoom };
+      drag.current = null;
+      return;
+    }
+    setDragging(zoom > 1);
+    drag.current = {
+      x: event.clientX,
+      y: event.clientY,
+      panX: pan.x,
+      panY: pan.y,
+      moved: false,
+    };
   };
-  const onTouchEnd = (event: React.TouchEvent) => {
-    if (swipeStart.current === null) return;
-    const delta = (event.changedTouches[0]?.clientX ?? 0) - swipeStart.current;
-    swipeStart.current = null;
-    if (Math.abs(delta) < 45) return;
-    if (delta < 0) next();
-    else prev();
+
+  const onPointerMove = (event: React.PointerEvent) => {
+    if (!pointers.current.has(event.pointerId)) return;
+    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (pointers.current.size === 2 && pinch.current) {
+      const [a, b] = [...pointers.current.values()];
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      const nextZoom = clamp(pinch.current.zoom * (distance / Math.max(pinch.current.distance, 1)), MIN_ZOOM, MAX_ZOOM);
+      setZoom(nextZoom);
+      if (nextZoom === 1) setPan({ x: 0, y: 0 });
+      return;
+    }
+
+    if (drag.current && zoom > 1) {
+      const dx = event.clientX - drag.current.x;
+      const dy = event.clientY - drag.current.y;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) drag.current.moved = true;
+      setPan({ x: drag.current.panX + dx, y: drag.current.panY + dy });
+    } else if (drag.current) {
+      const dx = event.clientX - drag.current.x;
+      if (Math.abs(dx) > 10) drag.current.moved = true;
+    }
+  };
+
+  const onPointerUp = (event: React.PointerEvent) => {
+    pointers.current.delete(event.pointerId);
+    if (pointers.current.size < 2) pinch.current = null;
+
+    const state = drag.current;
+    drag.current = null;
+    setDragging(false);
+    if (!state) return;
+
+    // Swipe (bez zoomu) przełącza zdjęcia; przy powiększeniu przesuwamy kadr.
+    if (!state.moved) return;
+    if (zoom === 1) {
+      const delta = event.clientX - state.x;
+      if (Math.abs(delta) >= 45) {
+        if (delta < 0) next();
+        else prev();
+      }
+    }
+  };
+
+  const onDoubleClick = () => {
+    if (zoom > 1) reset();
+    else changeZoom(2.5);
   };
 
   return (
@@ -96,15 +210,19 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
 
       {open && (
         <div
+          ref={overlayRef}
           role="dialog"
           aria-modal="true"
           aria-label={`Galeria: ${alt}`}
-          className="fixed inset-0 z-[120] flex flex-col bg-ink/95 backdrop-blur-sm"
+          className="fixed inset-0 z-[120] flex touch-none flex-col bg-ink/95 backdrop-blur-sm"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onDoubleClick={onDoubleClick}
           onClick={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
           }}
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
         >
           <div className="flex items-center justify-between px-4 py-3 text-paper/70">
             <span className="font-mono text-[11px]">
@@ -121,7 +239,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
             </button>
           </div>
 
-          <div className="relative flex flex-1 items-center justify-center px-3 pb-6 sm:px-14">
+          <div className="relative flex flex-1 items-center justify-center overflow-hidden px-3 pb-2 sm:px-14">
             {count > 1 && (
               <button
                 type="button"
@@ -137,7 +255,14 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
             <img
               src={current}
               alt={alt}
-              className="max-h-[76vh] w-auto max-w-full rounded-lg object-contain"
+              draggable={false}
+              onClick={(event) => event.stopPropagation()}
+              style={{
+                transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+                transition: dragging ? "none" : "transform 120ms ease-out",
+                cursor: zoom > 1 ? "grab" : "zoom-in",
+              }}
+              className="max-h-[74vh] w-auto max-w-full select-none rounded-lg object-contain"
             />
 
             {count > 1 && (
@@ -150,6 +275,40 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
                 <ChevronRight className="size-6" aria-hidden="true" />
               </button>
             )}
+
+            <p className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 text-center text-[10.5px] text-paper/45">
+              Kółko myszy / dwa palce = powiększenie · dwuklik = 250% · przy zoomie przeciągaj, aby przesuwać
+            </p>
+          </div>
+
+          <div className="flex items-center justify-center gap-2 pb-4">
+            <button
+              type="button"
+              onClick={() => changeZoom(zoom - 0.5)}
+              aria-label="Pomniejsz"
+              disabled={zoom <= MIN_ZOOM}
+              className="grid size-10 place-items-center rounded-full bg-white/10 text-paper transition hover:bg-white/20 disabled:opacity-30"
+            >
+              <Minus className="size-4" aria-hidden="true" />
+            </button>
+            <span className="min-w-[4.5rem] text-center font-mono text-[11px] text-paper/70">{Math.round(zoom * 100)}%</span>
+            <button
+              type="button"
+              onClick={() => changeZoom(zoom + 0.5)}
+              aria-label="Powiększ"
+              disabled={zoom >= MAX_ZOOM}
+              className="grid size-10 place-items-center rounded-full bg-white/10 text-paper transition hover:bg-white/20 disabled:opacity-30"
+            >
+              <Plus className="size-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={reset}
+              aria-label="Przywróć rozmiar"
+              className="grid size-10 place-items-center rounded-full bg-white/10 text-paper transition hover:bg-white/20"
+            >
+              <Maximize2 className="size-4" aria-hidden="true" />
+            </button>
           </div>
 
           {count > 1 && (
