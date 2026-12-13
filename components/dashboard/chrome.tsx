@@ -52,6 +52,7 @@ const NAV = [
     label: "System",
     items: [
       { href: "/panel/agenci", label: "Agenci AI", icon: Bot, badgeKey: "agents" as const },
+      { href: "/panel/shoper", label: "Katalog Shoper", icon: Store },
       { href: "/panel/ustawienia", label: "Integracje", icon: Plug },
     ],
   },

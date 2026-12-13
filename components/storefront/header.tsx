@@ -13,6 +13,7 @@ import { SearchBar } from "./search-bar";
 
 const NAV = [
   { href: "/czesci", label: "Części" },
+  { href: "/sklep", label: "Katalog" },
   { href: "/czesci#marki", label: "Marki" },
   { href: "/dostawa-i-zwroty", label: "Jak kupujemy" },
   { href: "/kontakt", label: "Kontakt" },

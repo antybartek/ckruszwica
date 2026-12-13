@@ -1,1 +1,6 @@
 node_modules
+.next
+.npm-cache
+data/shoper
+*.tsbuildinfo
+.env.local

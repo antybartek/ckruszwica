@@ -1,0 +1,229 @@
+import fs from "node:fs";
+import path from "node:path";
+import { normalize } from "@/lib/search";
+
+export interface ShoperProduct {
+  id: string;
+  name: string;
+  slug: string;
+  code: string;
+  ean: string;
+  price: number;
+  stock: number;
+  active: boolean;
+  category: string;
+  categories: string[];
+  producer: string;
+  tax: string;
+  attrs: Record<string, string>;
+  img: string | null;
+  url: string;
+  added: string;
+  updated: string;
+  desc: string;
+}
+
+export interface ShoperCategory {
+  id: string;
+  name: string;
+  active: boolean;
+  items: number;
+  parent: string;
+  order: number;
+  permalink: string;
+}
+
+export interface ShoperMeta {
+  fetchedAt: string;
+  shop: string;
+  categories: ShoperCategory[];
+  attributes: { id: string; name: string; active: boolean; options: unknown[] }[];
+  producers: { id: string; name: string }[];
+  taxes: { id: string; name: string; value: string }[];
+  options: { id: string; name: string }[];
+}
+
+const DATA_DIR = path.join(process.cwd(), "data", "shoper");
+const PRODUCTS_FILE = path.join(DATA_DIR, "products.ndjson");
+const META_FILE = path.join(DATA_DIR, "meta.json");
+const RELOAD_THROTTLE_MS = 20_000;
+
+interface ProductCache {
+  stamp: string;
+  loadedAt: number;
+  products: ShoperProduct[];
+}
+interface MetaCache {
+  stamp: string;
+  meta: ShoperMeta;
+}
+
+const globalCache = globalThis as unknown as {
+  __shoperProductCache?: ProductCache;
+  __shoperMetaCache?: MetaCache;
+};
+
+function stampOf(file: string): string {
+  try {
+    const stat = fs.statSync(file);
+    return `${stat.mtimeMs}:${stat.size}`;
+  } catch {
+    return "missing";
+  }
+}
+
+/** Wczytuje katalog z dysku; przeładowuje tylko gdy plik się zmienił (max raz na 20 s). */
+export function loadShoperProducts(): ShoperProduct[] {
+  const stamp = stampOf(PRODUCTS_FILE);
+  const cached = globalCache.__shoperProductCache;
+  if (cached && cached.stamp === stamp) return cached.products;
+  if (cached && Date.now() - cached.loadedAt < RELOAD_THROTTLE_MS) return cached.products;
+
+  let products: ShoperProduct[] = [];
+  try {
+    const raw = fs.readFileSync(PRODUCTS_FILE, "utf8");
+    products = [];
+    for (const line of raw.split("\n")) {
+      if (!line.trim()) continue;
+      try {
+        products.push(JSON.parse(line) as ShoperProduct);
+      } catch {
+        /* pomijamy uszkodzony wiersz */
+      }
+    }
+  } catch {
+    products = [];
+  }
+  globalCache.__shoperProductCache = { stamp, loadedAt: Date.now(), products };
+  return products;
+}
+
+export function loadShoperMeta(): ShoperMeta | null {
+  const stamp = stampOf(META_FILE);
+  const cached = globalCache.__shoperMetaCache;
+  if (cached && cached.stamp === stamp) return cached.meta;
+  try {
+    const meta = JSON.parse(fs.readFileSync(META_FILE, "utf8")) as ShoperMeta;
+    globalCache.__shoperMetaCache = { stamp, meta };
+    return meta;
+  } catch {
+    return null;
+  }
+}
+
+export function shoperCatalogReady(): boolean {
+  return fs.existsSync(PRODUCTS_FILE) && fs.existsSync(META_FILE);
+}
+
+export function categoryPath(meta: ShoperMeta | null, categoryId: string): string {
+  if (!meta) return "";
+  const byId = new Map(meta.categories.map((row) => [row.id, row]));
+  const category = byId.get(categoryId);
+  return category?.name ?? "";
+}
+
+export interface CatalogQuery {
+  q?: string;
+  category?: string;
+  producer?: string;
+  stockOnly?: boolean;
+  sort?: "newest" | "price-asc" | "price-desc" | "name";
+  page?: number;
+  pageSize?: number;
+}
+
+export interface CatalogResult {
+  items: ShoperProduct[];
+  total: number;
+  page: number;
+  pages: number;
+  pageSize: number;
+  stockTotal: number;
+}
+
+function matches(product: ShoperProduct, needle: string) {
+  const haystack = [
+    product.name,
+    product.code,
+    product.ean,
+    product.producer,
+    ...Object.values(product.attrs),
+  ]
+    .map(normalize)
+    .join(" ");
+  return needle.split(/\s+/).every((part) => haystack.includes(part));
+}
+
+export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
+  const pageSize = Math.min(Math.max(query.pageSize ?? 24, 1), 60);
+  const all = loadShoperProducts();
+  let rows = all.filter((product) => product.active);
+
+  if (query.q?.trim()) {
+    const needle = normalize(query.q.trim());
+    rows = rows.filter((product) => matches(product, needle));
+  }
+  if (query.category) rows = rows.filter((product) => product.categories.includes(query.category!));
+  if (query.producer) rows = rows.filter((product) => product.producer === query.producer);
+  if (query.stockOnly) rows = rows.filter((product) => product.stock > 0);
+
+  switch (query.sort) {
+    case "price-asc":
+      rows.sort((a, b) => a.price - b.price);
+      break;
+    case "price-desc":
+      rows.sort((a, b) => b.price - a.price);
+      break;
+    case "name":
+      rows.sort((a, b) => a.name.localeCompare(b.name, "pl"));
+      break;
+    default:
+      rows.sort((a, b) => (a.added < b.added ? 1 : a.added > b.added ? -1 : 0));
+  }
+
+  const total = rows.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(Math.max(query.page ?? 1, 1), pages);
+  const items = rows.slice((page - 1) * pageSize, page * pageSize);
+  const stockTotal = all.filter((product) => product.active && product.stock > 0).length;
+  return { items, total, page, pages, pageSize, stockTotal };
+}
+
+export function getShoperProduct(id: string): ShoperProduct | null {
+  return loadShoperProducts().find((product) => product.id === id) ?? null;
+}
+
+export interface CategoryFacet {
+  id: string;
+  name: string;
+  count: number;
+}
+
+/** Kategorie faktycznie używane przez produkty, z licznikami — do filtra w sklepie. */
+export function categoryFacets(meta: ShoperMeta | null, limit = 24): CategoryFacet[] {
+  const counts = new Map<string, number>();
+  for (const product of loadShoperProducts()) {
+    if (!product.active) continue;
+    for (const id of new Set(product.categories)) counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  const names = new Map((meta?.categories ?? []).map((row) => [row.id, row.name]));
+  return [...counts.entries()]
+    .map(([id, count]) => ({ id, name: names.get(id) ?? `Kategoria ${id}`, count }))
+    .filter((row) => row.count > 0)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
+}
+
+export function catalogStats() {
+  const products = loadShoperProducts();
+  const active = products.filter((product) => product.active);
+  const inStock = active.filter((product) => product.stock > 0);
+  const categories = new Set<string>();
+  for (const product of active) for (const id of product.categories) categories.add(id);
+  return {
+    total: products.length,
+    active: active.length,
+    inStock: inStock.length,
+    categories: categories.size,
+  };
+}
