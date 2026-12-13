@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, PackageSearch } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { displayCode, getShoperProduct, loadShoperMeta } from "@/lib/shoper/catalog";
 import { getProductDescription, parseDescription, type DescriptionBlock } from "@/lib/shoper/description";
+import { getProductImages } from "@/lib/shoper/gallery";
+import { ProductGallery } from "@/components/storefront/product-gallery";
 import { cn, formatPLN } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +35,7 @@ export default async function ShoperProductPage({ params }: PageProps) {
     .map((category) => category.name);
   const attributes = Object.entries(product.attrs).filter(([, value]) => value);
 
+  const images = await getProductImages(product.id, product.img);
   const description = await getProductDescription(product.id, product.desc);
   const blocks = parseDescription(description.text);
   const groups: { kind: "prose" | "specs"; paragraphs?: string[]; specs?: { label: string; value: string }[] }[] = [];
@@ -55,16 +58,7 @@ export default async function ShoperProductPage({ params }: PageProps) {
       </Link>
 
       <div className="mt-6 grid gap-8 md:grid-cols-[1.05fr_1fr]">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink/8 bg-ink/[0.04]">
-          {product.img ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={product.img} alt={product.name} className="h-full w-full object-cover" />
-          ) : (
-            <div className="flex h-full items-center justify-center text-steel-light">
-              <PackageSearch className="h-12 w-12" aria-hidden="true" />
-            </div>
-          )}
-        </div>
+        <ProductGallery images={images} alt={product.name} />
 
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">
