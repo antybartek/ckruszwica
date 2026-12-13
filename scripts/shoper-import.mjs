@@ -61,6 +61,7 @@ const args = new Map(
   }),
 );
 const maxPages = args.has("pages") ? Number(args.get("pages")) : Infinity;
+const fromPage = args.has("from") ? Math.max(1, Number(args.get("from"))) : 1;
 const concurrency = Math.max(1, Number(args.get("concurrency") || process.env.SHOPER_CONCURRENCY || 4));
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -267,11 +268,11 @@ async function main() {
   const isDone = (page) => fs.existsSync(pageFile(page));
 
   let completed = 0;
-  for (let page = 1; page <= lastPage; page += 1) if (isDone(page)) completed += 1;
+  for (let page = fromPage; page <= lastPage; page += 1) if (isDone(page)) completed += 1;
   if (completed > 0) process.stdout.write(`wznawiam: ${completed} stron juz pobranych\n`);
 
   const queue = [];
-  for (let page = 1; page <= lastPage; page += 1) if (!isDone(page)) queue.push(page);
+  for (let page = fromPage; page <= lastPage; page += 1) if (!isDone(page)) queue.push(page);
 
   let saved = 0;
   let started = 0;
@@ -298,10 +299,19 @@ async function main() {
 
   await Promise.all(Array.from({ length: concurrency }, () => worker()));
 
-  // Scalanie stron w jeden plik (kolejnosc rosnaca).
-  const out = fs.createWriteStream(NDJSON, { flags: "w" });
+  if (args.has("no-merge")) {
+    fs.writeFileSync(
+      PROGRESS,
+      JSON.stringify({ completedAt: new Date().toISOString(), total, totalPages, shop: SHOP, merge: "external" }, null, 1),
+    );
+    process.stdout.write("GOTOWE (bez scalania): strony w data/shoper/pages, dopisze je shoper-append.mjs\n");
+    return;
+  }
+
+  // Scalanie stron w jeden plik; przy --from dopisujemy do istniejacego katalogu.
+  const out = fs.createWriteStream(NDJSON, { flags: fromPage > 1 ? "a" : "w" });
   let merged = 0;
-  for (let page = 1; page <= lastPage; page += 1) {
+  for (let page = fromPage; page <= lastPage; page += 1) {
     const file = pageFile(page);
     if (!fs.existsSync(file)) continue;
     const chunk = fs.readFileSync(file);
