@@ -22,7 +22,7 @@ import {
   X,
   Bell,
   CircleHelp,
-  Plus,
+  RefreshCw,
 } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
@@ -149,10 +149,10 @@ export function DashboardChrome({ children, counts }: { children: React.ReactNod
           </Link>
         </div>
         <div className="flex items-center gap-2.5 rounded-xl px-1.5 py-1.5">
-          <Avatar name="Ewa Zawadzka" className="size-8 bg-accent text-white" />
+          <Avatar name="Rafał Radomski" className="size-8 bg-accent text-white" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[11.5px] font-semibold text-paper">Ewa Zawadzka</p>
-            <p className="truncate text-[10px] text-paper/35">Właściciel · pełny dostęp</p>
+            <p className="truncate text-[11.5px] font-semibold text-paper">Rafał Radomski</p>
+            <p className="truncate text-[10px] text-paper/35">Auto-Maja · administrator</p>
           </div>
           <ChevronRight className="size-3.5 text-paper/25" />
         </div>
@@ -234,10 +234,10 @@ export function DashboardChrome({ children, counts }: { children: React.ReactNod
                 <CircleHelp className="size-4" />
               </button>
 
-              <Link href="/panel/produkty/nowy" className={buttonStyles({ size: "sm", className: "ml-1 h-9 gap-1.5 px-4" })}>
-                <Plus className="size-3.5" />
-                <span className="hidden sm:inline">Dodaj produkt</span>
-                <span className="sm:hidden">Dodaj</span>
+              <Link href="/panel/shoper" className={buttonStyles({ size: "sm", className: "ml-1 h-9 gap-1.5 px-4" })}>
+                <RefreshCw className="size-3.5" />
+                <span className="hidden sm:inline">Katalog Shoper</span>
+                <span className="sm:hidden">Shoper</span>
               </Link>
             </div>
           </div>
@@ -248,7 +248,7 @@ export function DashboardChrome({ children, counts }: { children: React.ReactNod
         <footer className="border-t border-ink/6 px-4 py-4 text-[10px] text-steel sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span>Części Kruszwica · panel operacyjny</span>
-            <span className="font-mono">v1.0 demo · dane odświeżane lokalnie</span>
+            <span className="font-mono">Shoper API · dane na żywo</span>
           </div>
         </footer>
       </div>

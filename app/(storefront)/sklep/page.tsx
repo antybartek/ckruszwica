@@ -92,7 +92,6 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
           </p>
         </div>
         <form action="/sklep" className="flex w-full max-w-md items-center gap-2">
-          {category && <input type="hidden" name="kategoria" value={category} />}
           {sort && <input type="hidden" name="sort" value={sort} />}
           {stockOnly && <input type="hidden" name="dostepne" value="1" />}
           <label className="relative flex-1">

@@ -1,124 +1,131 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { CreditCard, Package, ShoppingBag, Truck, Wallet } from "lucide-react";
-import { InlineAlert, KpiCard, PageHeader, Panel } from "@/components/dashboard/ui";
-import { buttonStyles } from "@/components/ui/button";
-import { getDb } from "@/lib/db";
-import { OrdersTable, type OrderListRow } from "@/components/dashboard/ops/orders-table";
-import { money } from "@/components/dashboard/ops/format";
+import Link from "next/link";
+import { PageHeader, Panel } from "@/components/dashboard/ui";
+import { fetchOrdersPage, orderStatusLabel, ordersApiReady } from "@/lib/shoper/orders";
+import { formatDateTime, formatPLN } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Zamówienia",
-  description: "Lista zamówień ze sklepu i Allegro z filtrami, statusami i szczegółami realizacji.",
+  description: "Zamówienia pobrane bezpośrednio z API Shopera.",
 };
 
-const DAY = 86_400_000;
+const PAGE_SIZE = 50;
 
-export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const { q } = await searchParams;
-  const db = getDb();
-  const now = Date.now();
+interface PageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
 
-  const newOrders = db.orders.filter((order) => order.status === "new");
-  const toShip = db.orders.filter((order) => order.status === "paid" || order.status === "packing");
-  const paid30 = db.orders.filter(
-    (order) =>
-      order.payment.status === "paid" && now - new Date(order.createdAt).getTime() <= 30 * DAY,
-  );
-  const revenue = db.orders
-    .filter((order) => order.status !== "cancelled" && order.status !== "returned")
-    .reduce((sum, order) => sum + order.total, 0);
+export default async function PanelOrdersPage({ searchParams }: PageProps) {
+  const params = await searchParams;
+  const rawPage = Number(Array.isArray(params.page) ? params.page[0] : params.page ?? 1);
+  const page = Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1;
 
-  const rows: OrderListRow[] = db.orders.map((order) => ({
-    id: order.id,
-    number: order.number,
-    customer: order.customer.name,
-    email: order.customer.email,
-    channel: order.channel,
-    itemCount: order.items.reduce((sum, item) => sum + item.qty, 0),
-    itemSummary: order.items.map((item) => item.title).join(", "),
-    total: order.total,
-    paymentStatus: order.payment.status,
-    paymentLabel: order.payment.label,
-    shippingLabel: order.shipping.label,
-    status: order.status,
-    createdAt: order.createdAt,
-    searchText: [
-      order.number,
-      order.customer.name,
-      order.customer.email,
-      order.customer.phone,
-      order.customer.company ?? "",
-      ...order.items.map((item) => `${item.sku} ${item.title} ${item.oem}`),
-    ].join(" "),
-  }));
+  if (!ordersApiReady()) {
+    return (
+      <div className="mx-auto max-w-[1180px] px-5 py-8">
+        <PageHeader eyebrow="Sprzedaż" title="Zamówienia" description="Brak tokenu API Shopera." />
+        <Panel>
+          <p className="text-[12.5px] text-steel">
+            Uzupełnij <code className="font-mono">SHOPER_TOKEN</code> w <code className="font-mono">.env.local</code>, aby pobierać zamówienia.
+          </p>
+        </Panel>
+      </div>
+    );
+  }
+
+  let data: Awaited<ReturnType<typeof fetchOrdersPage>> | null = null;
+  let error: string | null = null;
+  try {
+    data = await fetchOrdersPage(page, PAGE_SIZE);
+  } catch (cause) {
+    error = cause instanceof Error ? cause.message : "Nie udało się pobrać zamówień.";
+  }
+
+  const total = data?.total ?? 0;
+  const pages = data?.pages ?? 1;
+  const items = data?.items ?? [];
 
   return (
-    <div>
+    <div className="mx-auto max-w-[1180px] px-5 py-8">
       <PageHeader
-        eyebrow="Sprzedaż i realizacja"
+        eyebrow="Sprzedaż"
         title="Zamówienia"
-        description="Zamówienia ze sklepu i Allegro w jednym miejscu. Status realizacji zmieniasz ręcznie, płatność potwierdza wyłącznie webhook operatora."
-        actions={
-          <>
-            <Link href="/panel/magazyn" className={buttonStyles({ variant: "outline", size: "sm", className: "h-9 gap-1.5" })}>
-              <Package className="size-3.5" />
-              Magazyn
-            </Link>
-            <Link href="/panel/agenci" className={buttonStyles({ variant: "dark", size: "sm", className: "h-9 gap-1.5" })}>
-              <Truck className="size-3.5" />
-              Fulfillment AI
-            </Link>
-          </>
-        }
+        description={`${total.toLocaleString("pl-PL")} zamówień w sklepie Shoper · dane pobierane na żywo z API (cache 5 min).`}
       />
 
-      <div className="mb-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <KpiCard
-          label="Nowe zamówienia"
-          value={newOrders.length}
-          icon={<ShoppingBag className="size-4" />}
-          footnote={newOrders.length ? money(newOrders.reduce((sum, order) => sum + order.total, 0)) : "Brak nowych"}
-          tone={newOrders.length ? "accent" : "default"}
-        />
-        <KpiCard
-          label="Do wysyłki"
-          value={toShip.length}
-          icon={<Package className="size-4" />}
-          footnote={`${money(toShip.reduce((sum, order) => sum + order.total, 0))} do zrealizowania`}
-        />
-        <KpiCard
-          label="Opłacone 30 dni"
-          value={paid30.length}
-          icon={<CreditCard className="size-4" />}
-          footnote={`${money(paid30.reduce((sum, order) => sum + order.total, 0))} potwierdzone webhookiem`}
-        />
-        <KpiCard
-          label="Wartość zamówień"
-          value={money(revenue)}
-          icon={<Wallet className="size-4" />}
-          footnote="Bez anulowanych i zwrotów"
-          tone="dark"
-        />
-      </div>
-
-      <div className="mb-4">
-        <InlineAlert tone="info" title="Płatność to nie status realizacji">
-          Panel zmienia wyłącznie status pakowania, wysyłki, dostawy, anulowania i zwrotu. Zmiana na „opłacone” nie
-          potwierdza płatności — robi to webhook operatora (P24 / PayPal / Allegro Finance). Dlatego przycisk „Oznacz
-          jako opłacone” nie istnieje.
-        </InlineAlert>
-      </div>
-
-      <Panel
-        title="Wszystkie zamówienia"
-        subtitle="Filtruj po statusie, kanale i treści (numer, klient, SKU)"
-        action={<span className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">źródło: db.json</span>}
-      >
-        <OrdersTable orders={rows} initialQuery={q ?? ""} />
+      <Panel padded={false}>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-[12px]">
+            <thead>
+              <tr className="border-b border-ink/6 text-[10px] uppercase tracking-[0.08em] text-steel">
+                <th className="px-4 py-2.5 font-medium">Nr</th>
+                <th className="px-3 py-2.5 font-medium">Data</th>
+                <th className="px-3 py-2.5 font-medium">E-mail</th>
+                <th className="px-3 py-2.5 font-medium">Status</th>
+                <th className="px-3 py-2.5 text-right font-medium">Poz.</th>
+                <th className="px-3 py-2.5 text-right font-medium">Zapłacono</th>
+                <th className="px-4 py-2.5 text-right font-medium">Wartość</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((order) => (
+                <tr key={order.id} className="border-b border-ink/5 last:border-0 hover:bg-ink/[0.02]">
+                  <td className="px-4 py-2.5 font-mono text-[11px] text-ink">#{order.id}</td>
+                  <td className="px-3 py-2.5 text-steel">{formatDateTime(order.date.replace(" ", "T"))}</td>
+                  <td className="max-w-[240px] truncate px-3 py-2.5 text-steel">{order.email || "—"}</td>
+                  <td className="px-3 py-2.5">
+                    <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-[10.5px] text-ink">
+                      {orderStatusLabel(order.statusId)}
+                    </span>
+                  </td>
+                  <td className="px-3 py-2.5 text-right font-mono text-[11px] text-steel">{order.productsCount}</td>
+                  <td className="px-3 py-2.5 text-right font-mono text-[11px] text-steel">{formatPLN(order.paid)}</td>
+                  <td className="px-4 py-2.5 text-right font-mono text-[11px] text-ink">{formatPLN(order.sum)}</td>
+                </tr>
+              ))}
+              {items.length === 0 && (
+                <tr>
+                  <td colSpan={7} className="px-4 py-8 text-center text-[12px] text-steel">
+                    {error ?? "Brak zamówień."}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </Panel>
+
+      <div className="mt-4 flex items-center justify-between text-[12px] text-steel">
+        <span>
+          Strona {page} z {pages}
+        </span>
+        <div className="flex gap-2">
+          <Link
+            href={page <= 1 ? "/panel/zamowienia" : `/panel/zamowienia?page=${page - 1}`}
+            aria-disabled={page <= 1}
+            className={
+              page <= 1
+                ? "pointer-events-none rounded-lg border border-ink/10 px-3 py-1.5 opacity-40"
+                : "rounded-lg border border-ink/10 px-3 py-1.5 hover:bg-ink/5"
+            }
+          >
+            Poprzednia
+          </Link>
+          <Link
+            href={`/panel/zamowienia?page=${page + 1}`}
+            aria-disabled={page >= pages}
+            className={
+              page >= pages
+                ? "pointer-events-none rounded-lg border border-ink/10 px-3 py-1.5 opacity-40"
+                : "rounded-lg border border-ink/10 px-3 py-1.5 hover:bg-ink/5"
+            }
+          >
+            Następna
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

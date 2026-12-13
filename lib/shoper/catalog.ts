@@ -28,6 +28,7 @@ export interface ShoperProduct {
   added: string;
   updated: string;
   desc: string;
+  haystack?: string;
 }
 
 export interface ShoperCategory {
@@ -108,6 +109,14 @@ export function loadShoperProducts(): ShoperProduct[] {
   } catch {
     products = [];
   }
+  const meta = loadShoperMeta();
+  const categoryNames = new Map((meta?.categories ?? []).map((row) => [row.id, row.name]));
+  for (const product of products) {
+    const categories = product.categories.map((id) => categoryNames.get(id) ?? "").join(" ");
+    product.haystack = normalize(
+      [product.name, product.code, product.ean, product.producer, categories, ...Object.values(product.attrs ?? {})].join(" "),
+    );
+  }
   globalCache.__shoperProductCache = { stamp, loadedAt: Date.now(), products };
   return products;
 }
@@ -155,17 +164,45 @@ export interface CatalogResult {
   stockTotal: number;
 }
 
+const SYNONYMS: Record<string, string[]> = {
+  reflektor: ["lampa"],
+  reflektory: ["lampa"],
+  lampa: ["reflektor"],
+  lampy: ["reflektor"],
+  migacz: ["kierunkowskaz"],
+  kierunkowskaz: ["migacz"],
+  kierunkowskazy: ["migacz"],
+  blotnik: ["nadkole"],
+  nadkole: ["blotnik"],
+  chlodnica: ["chlodnic"],
+  turbo: ["turbosprezarka"],
+  turbina: ["turbosprezarka"],
+  alternator: ["alternatory"],
+  rozrusznik: ["rozruszniki"],
+  zderzak: ["zderzaki", "belka"],
+  skrzynia: ["skrzynia", "biegow"],
+  silnik: ["motor"],
+};
+
+/** Proste rdzeniowanie polskich koncowek: lampy -> lamp, alternatory -> alternator. */
+function stem(word: string) {
+  if (word.length <= 4) return word;
+  return word.replace(/(ow|ami|ach|ami|ie|ów|y|i|a|e|u)$/u, "");
+}
+
+function tokenMatches(haystack: string, token: string) {
+  if (haystack.includes(token)) return true;
+  const stemmed = stem(token);
+  if (stemmed.length >= 3 && haystack.includes(stemmed)) return true;
+  for (const synonym of SYNONYMS[token] ?? []) {
+    if (haystack.includes(synonym) || haystack.includes(stem(synonym))) return true;
+  }
+  return false;
+}
+
 function matches(product: ShoperProduct, needle: string) {
-  const haystack = [
-    product.name,
-    product.code,
-    product.ean,
-    product.producer,
-    ...Object.values(product.attrs),
-  ]
-    .map(normalize)
-    .join(" ");
-  return needle.split(/\s+/).every((part) => haystack.includes(part));
+  const haystack = product.haystack ?? normalize(product.name);
+  return needle.split(/\s+/).every((part) => part.length > 0 && tokenMatches(haystack, part));
 }
 
 export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
