@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { queryShoperCatalog, shoperCatalogReady } from "@/lib/shoper/catalog";
+import { displayCode, queryShoperCatalog, shoperCatalogReady } from "@/lib/shoper/catalog";
 
 export async function GET(request: Request) {
   const q = new URL(request.url).searchParams.get("q")?.trim() ?? "";
@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   const results = items.map((product) => ({
     id: product.id,
     title: product.name,
-    code: product.code,
+    code: displayCode(product.code),
     price: product.price,
     image: product.img,
     stock: product.stock,

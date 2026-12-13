@@ -107,18 +107,34 @@ async function fetchAll(pathname, label) {
   return rows;
 }
 
+const NAMED_ENTITIES = {
+  nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", ndash: "–", mdash: "—", hellip: "…",
+  laquo: "«", raquo: "»", copy: "©", reg: "®", deg: "°", euro: "€", bdquo: "„", rdquo: "”", ldquo: "“", bull: "•",
+};
+
+function decodeEntities(value) {
+  return value
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Math.min(parseInt(hex, 16), 0x10ffff)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Math.min(parseInt(dec, 10), 0x10ffff)))
+    .replace(/&([a-z][a-z0-9]+);/gi, (match, name) => NAMED_ENTITIES[name.toLowerCase()] ?? match);
+}
+
+/** HTML -> tekst z zachowanymi akapitami (bez sklejania linii i bez encji typu &#xa0;). */
 function stripHtml(html) {
-  return String(html || "")
+  let text = String(html || "")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/\s+/g, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<li[^>]*>/gi, "\n• ")
+    .replace(/<\/(p|div|section|article|li|ul|ol|h[1-6]|tr|table|blockquote)>/gi, "\n")
+    .replace(/<[^>]+>/g, " ");
+  text = decodeEntities(text);
+  return text
+    .replace(/\r/g, "")
+    .replace(/[\u00a0\u2007\u202f]/g, " ")
+    .replace(/[ \t\f\v]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
 
@@ -212,10 +228,14 @@ async function main() {
     const tr = row.translations?.pl_PL ?? {};
     const stock = row.stock ?? {};
     const attrs = {};
-    for (const [attributeId, values] of Object.entries(row.attributes ?? {})) {
-      const name = attributeNames[attributeId];
-      const value = Array.isArray(values) ? values.filter(Boolean).join(", ") : values ? String(values) : "";
-      if (name && value) attrs[name] = value;
+    // Shoper zwraca atrybuty jako {grupa: {attribute_id: wartosc}} — nie jako tablice.
+    for (const group of Object.values(row.attributes ?? {})) {
+      if (!group || typeof group !== "object") continue;
+      for (const [attributeId, rawValue] of Object.entries(group)) {
+        const name = attributeNames[attributeId];
+        const value = typeof rawValue === "string" ? rawValue.trim() : rawValue == null ? "" : String(rawValue).trim();
+        if (name && value && !value.includes("[object Object]")) attrs[name] = value;
+      }
     }
     const description = tr.description ?? "";
     return {
@@ -236,7 +256,7 @@ async function main() {
       url: tr.permalink ?? "",
       added: row.add_date ?? "",
       updated: row.edit_date ?? "",
-      desc: stripHtml(description).slice(0, 700),
+      desc: stripHtml(description).slice(0, 2500),
     };
   };
 

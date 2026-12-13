@@ -12,7 +12,7 @@ import {
   Truck,
 } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
-import { categoryFacets, catalogStats, loadShoperMeta, queryShoperCatalog } from "@/lib/shoper/catalog";
+import { categoryFacets, catalogStats, displayCode, loadShoperMeta, queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 import { buttonStyles } from "@/components/ui/button";
 import { CategoryGrid } from "@/components/storefront/category-grid";
@@ -319,7 +319,7 @@ export default function HomePage() {
                 <div className="flex flex-1 flex-col gap-1.5 p-4">
                   <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{product.name}</p>
                   <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel">
-                    {product.code ? `Kod ${product.code}` : "brak kodu"}
+                    {displayCode(product.code) ? `Kod ${displayCode(product.code)}` : "brak kodu"}
                   </p>
                   <p className="mt-auto pt-2 text-[15px] font-semibold text-ink">{formatPLN(product.price)}</p>
                 </div>

@@ -2,6 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { normalize } from "@/lib/search";
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Nie pokazujemy wewnętrznych identyfikatorów (UUID z importu BaseLinkera) jako kodu produktu. */
+export function displayCode(code: string): string {
+  return code && !UUID_PATTERN.test(code) ? code : "";
+}
+
 export interface ShoperProduct {
   id: string;
   name: string;
@@ -86,7 +93,14 @@ export function loadShoperProducts(): ShoperProduct[] {
     for (const line of raw.split("\n")) {
       if (!line.trim()) continue;
       try {
-        products.push(JSON.parse(line) as ShoperProduct);
+        const record = JSON.parse(line) as ShoperProduct;
+        // Ochrona przed starymi rekordami z atrybutami "[object Object]".
+        if (record.attrs) {
+          record.attrs = Object.fromEntries(
+            Object.entries(record.attrs).filter(([, value]) => value && !String(value).includes("[object Object]")),
+          );
+        }
+        products.push(record);
       } catch {
         /* pomijamy uszkodzony wiersz */
       }

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, PackageSearch } from "lucide-react";
-import { getShoperProduct, loadShoperMeta } from "@/lib/shoper/catalog";
-import { formatPLN } from "@/lib/utils";
+import { displayCode, getShoperProduct, loadShoperMeta } from "@/lib/shoper/catalog";
+import { getProductDescription, parseDescription, type DescriptionBlock } from "@/lib/shoper/description";
+import { cn, formatPLN } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,21 @@ export default async function ShoperProductPage({ params }: PageProps) {
     .filter((category) => product.categories.includes(category.id))
     .map((category) => category.name);
   const attributes = Object.entries(product.attrs).filter(([, value]) => value);
+
+  const description = await getProductDescription(product.id, product.desc);
+  const blocks = parseDescription(description.text);
+  const groups: { kind: "prose" | "specs"; paragraphs?: string[]; specs?: { label: string; value: string }[] }[] = [];
+  for (const block of blocks as DescriptionBlock[]) {
+    if (block.type === "spec") {
+      const last = groups[groups.length - 1];
+      if (last?.kind === "specs") last.specs!.push({ label: block.label!, value: block.value });
+      else groups.push({ kind: "specs", specs: [{ label: block.label!, value: block.value }] });
+    } else {
+      const last = groups[groups.length - 1];
+      if (last?.kind === "prose") last.paragraphs!.push(block.value);
+      else groups.push({ kind: "prose", paragraphs: [block.value] });
+    }
+  }
 
   return (
     <main className="mx-auto max-w-[1100px] px-5 pb-24 pt-10">
@@ -68,10 +84,10 @@ export default async function ShoperProductPage({ params }: PageProps) {
           </div>
 
           <dl className="mt-6 divide-y divide-ink/8 rounded-2xl border border-ink/8 bg-white/70">
-            {product.code && (
+            {displayCode(product.code) && (
               <div className="flex justify-between gap-4 px-4 py-2.5">
                 <dt className="text-[12px] text-steel">Kod / SKU</dt>
-                <dd className="font-mono text-[12px] text-ink">{product.code}</dd>
+                <dd className="font-mono text-[12px] text-ink">{displayCode(product.code)}</dd>
               </div>
             )}
             {product.ean && (
@@ -107,10 +123,40 @@ export default async function ShoperProductPage({ params }: PageProps) {
         </div>
       </div>
 
-      {product.desc && (
-        <section className="mt-10 max-w-3xl">
-          <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-steel">Opis</h2>
-          <p className="mt-3 whitespace-pre-line text-[14px] leading-relaxed text-ink/85">{product.desc}</p>
+      {blocks.length > 0 && (
+        <section className="mt-12 max-w-3xl">
+          <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-steel">Opis egzemplarza</h2>
+          <div className="mt-4 space-y-4">
+            {groups.map((group, index) =>
+              group.kind === "prose" ? (
+                <div key={`p-${index}`} className="space-y-2.5">
+                  {group.paragraphs!.map((paragraph, pIndex) => (
+                    <p
+                      key={pIndex}
+                      className={cn(
+                        "text-[14px] leading-7 text-ink/85",
+                        index === 0 && pIndex === 0 && "text-[15px] font-medium text-ink",
+                      )}
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              ) : (
+                <dl key={`s-${index}`} className="divide-y divide-ink/8 overflow-hidden rounded-2xl border border-ink/8 bg-white/70">
+                  {group.specs!.map((spec) => (
+                    <div key={`${spec.label}-${spec.value}`} className="grid grid-cols-[minmax(0,9.5rem)_1fr] gap-3 px-4 py-2.5">
+                      <dt className="font-mono text-[10px] uppercase leading-5 tracking-[0.08em] text-steel">{spec.label}</dt>
+                      <dd className="text-[12.5px] leading-5 text-ink">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ),
+            )}
+          </div>
+          {description.source === "catalog" && (
+            <p className="mt-3 text-[11px] text-steel">Opis skrócony — pełna wersja jest w sklepie Shoper.</p>
+          )}
         </section>
       )}
     </main>

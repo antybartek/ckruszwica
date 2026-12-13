@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, PackageSearch, Search } from "lucide-react";
 import {
   categoryFacets,
+  displayCode,
   loadShoperMeta,
   queryShoperCatalog,
   shoperCatalogReady,
@@ -194,7 +195,7 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
                 <div className="flex flex-1 flex-col gap-1.5 p-4">
                   <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{product.name}</p>
                   <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel">
-                    {product.code ? `Kod ${product.code}` : "brak kodu"}
+                    {displayCode(product.code) ? `Kod ${displayCode(product.code)}` : "brak kodu"}
                   </p>
                   <p className="mt-auto pt-2 text-[15px] font-semibold text-ink">{formatPLN(product.price)}</p>
                 </div>

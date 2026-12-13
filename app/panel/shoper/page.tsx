@@ -4,6 +4,7 @@ import { ArrowUpRight, Boxes, DatabaseZap, RefreshCw, Tags } from "lucide-react"
 import { PageHeader } from "@/components/dashboard/ui";
 import {
   catalogStats,
+  displayCode,
   categoryFacets,
   loadShoperMeta,
   loadShoperProducts,
@@ -120,7 +121,7 @@ export default function ShoperPanelPage() {
                         {product.name}
                       </Link>
                     </td>
-                    <td className="py-2 pr-3 font-mono text-[11px] text-steel">{product.code || "—"}</td>
+                    <td className="py-2 pr-3 font-mono text-[11px] text-steel">{displayCode(product.code) || "—"}</td>
                     <td className="py-2 pr-3 text-right font-mono text-[11px] text-steel">{product.stock}</td>
                     <td className="py-2 text-right font-mono text-[11px] text-ink">{formatPLN(product.price)}</td>
                   </tr>
