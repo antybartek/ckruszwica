@@ -79,16 +79,45 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
     page: Number.isFinite(pageParam) ? pageParam : 1,
   });
   let yearIgnored = false;
-  if (year && result.total === 0) {
-    // Nie wszystkie opisy mają rocznik — wtedy pokazujemy wyniki bez filtra roku.
-    yearIgnored = true;
-    result = queryShoperCatalog({
-      q,
-      category,
-      sort,
-      stockOnly,
-      page: Number.isFinite(pageParam) ? pageParam : 1,
-    });
+  let partialMatch = false;
+  let matchedOn: string | null = null;
+  if (result.total === 0 && q && q.trim().split(/\s+/).length > 1) {
+    const tokens = q.trim().split(/\s+/);
+    const attempts: string[] = [];
+
+    // 1) bez rocznika (np. „lampa fiat ducato 2019” -> „lampa fiat ducato”)
+    const withoutYears = tokens.filter((word) => !/^(19|20)\d{2}$/.test(word)).join(" ");
+    if (withoutYears && withoutYears !== q.trim()) attempts.push(withoutYears);
+
+    // 2) skracanie frazy od końca („lampa audi a4 b7” -> „lampa audi a4” -> „lampa audi”)
+    for (let length = tokens.length - 1; length >= 1; length -= 1) {
+      const candidate = tokens.slice(0, length).join(" ");
+      if (!attempts.includes(candidate)) attempts.push(candidate);
+    }
+
+    for (const candidate of attempts) {
+      const relaxed = queryShoperCatalog({ q: candidate, category, sort, stockOnly, year, page: 1 });
+      if (relaxed.total > 0) {
+        result = relaxed;
+        partialMatch = true;
+        matchedOn = candidate;
+        break;
+      }
+    }
+
+    // 3) ostatnia deska ratunku: najwęższe pojedyncze słowo
+    if (!partialMatch) {
+      let best: { candidate: string; total: number } | null = null;
+      for (const word of tokens) {
+        const single = queryShoperCatalog({ q: word, category, sort, stockOnly, year, page: 1 });
+        if (single.total > 0 && (!best || single.total < best.total)) best = { candidate: word, total: single.total };
+      }
+      if (best) {
+        result = queryShoperCatalog({ q: best.candidate, category, sort, stockOnly, year, page: 1 });
+        partialMatch = true;
+        matchedOn = best.candidate;
+      }
+    }
   }
 
   const baseParams = { q, kategoria: category, sort, dostepne: stockOnly ? "1" : undefined, rok: year ? String(year) : undefined };
@@ -106,6 +135,7 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
             {result.total.toLocaleString("pl-PL")} produktów · {result.stockTotal.toLocaleString("pl-PL")} dostępnych od ręki
             {year && !yearIgnored ? ` · rocznik ${year}` : ""}
             {yearIgnored ? ` · brak dopasowań dla rocznika ${year}, pokazujemy bez filtra` : ""}
+            {partialMatch && matchedOn ? ` · brak ścisłych dopasowań — wyniki dla „${matchedOn}”` : ""}
           </p>
         </div>
         <form action="/sklep" className="flex w-full max-w-md items-center gap-2">

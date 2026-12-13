@@ -185,6 +185,8 @@ export interface CatalogQuery {
   producer?: string;
   stockOnly?: boolean;
   year?: number;
+  /** Dopasowanie po dowolnym słowie (fallback, gdy cała fraza nic nie zwraca). */
+  anyWord?: boolean;
   sort?: "newest" | "price-asc" | "price-desc" | "name";
   page?: number;
   pageSize?: number;
@@ -241,11 +243,37 @@ function tokenMatches(haystack: string, token: string) {
   return false;
 }
 
-function matches(product: ShoperProduct, needle: string) {
+function queryWords(needle: string) {
+  return needle.split(/\s+/).map((word) => normalize(word)).filter(Boolean);
+}
+
+function matches(product: ShoperProduct, needle: string, anyWord = false) {
   const haystack = product.haystack ?? normalizeWords(product.name);
-  const words = needle.split(/\s+/).map((word) => normalize(word)).filter(Boolean);
+  const words = queryWords(needle);
   if (words.length === 0) return true;
-  return words.every((word) => tokenMatches(haystack, word));
+  const test = (word: string) => tokenMatches(haystack, word);
+  return anyWord ? words.some(test) : words.every(test);
+}
+
+/** Trafienia dokładnym słowem w nazwie ważą najwięcej — „lampa audi” wyprzedza „lampkę”. */
+function relevance(product: ShoperProduct, needle: string) {
+  const nameWords = normalizeWords(product.name).split(" ").filter(Boolean);
+  const words = queryWords(needle);
+  let score = 0;
+  for (const word of words) {
+    if (nameWords.includes(word)) score += 3;
+    else if (nameWords.some((nameWord) => nameWord.startsWith(stem(word)))) score += 2;
+    else if (tokenMatches(nameWords.join(" "), word)) score += 1;
+  }
+  return score;
+}
+
+function matchedWords(product: ShoperProduct, needle: string) {
+  const haystack = product.haystack ?? normalizeWords(product.name);
+  // Roczniki traktujemy osobno (filtr „rok”), żeby nie zawyżały częściowych dopasowań.
+  return queryWords(needle)
+    .filter((word) => !/^(19|20)\d{2}$/.test(word))
+    .filter((word) => tokenMatches(haystack, word)).length;
 }
 
 export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
@@ -254,7 +282,18 @@ export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
   let rows = all.filter((product) => product.active);
 
   if (query.q?.trim()) {
-    rows = rows.filter((product) => matches(product, query.q!.trim()));
+    const needle = query.q!.trim();
+    if (query.anyWord) {
+      const words = queryWords(needle);
+      const threshold = Math.max(1, Math.ceil(words.length / 2));
+      rows = rows
+        .map((product) => ({ product, hits: matchedWords(product, needle) }))
+        .filter((entry) => entry.hits >= threshold)
+        .sort((a, b) => b.hits - a.hits)
+        .map((entry) => entry.product);
+    } else {
+      rows = rows.filter((product) => matches(product, needle));
+    }
   }
   if (query.category) rows = rows.filter((product) => product.categories.includes(query.category!));
   if (query.producer) rows = rows.filter((product) => product.producer === query.producer);
@@ -269,6 +308,11 @@ export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
     );
   }
 
+  if (query.q?.trim()) {
+    const needle = query.q.trim();
+    rows = [...rows].sort((a, b) => relevance(b, needle) - relevance(a, needle));
+  }
+
   switch (query.sort) {
     case "price-asc":
       rows.sort((a, b) => a.price - b.price);
@@ -280,7 +324,8 @@ export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
       rows.sort((a, b) => a.name.localeCompare(b.name, "pl"));
       break;
     default:
-      rows.sort((a, b) => (a.added < b.added ? 1 : a.added > b.added ? -1 : 0));
+      // Przy zapytaniu zostawiamy sortowanie po trafności; bez zapytania — od najnowszych.
+      if (!query.q?.trim()) rows.sort((a, b) => (a.added < b.added ? 1 : a.added > b.added ? -1 : 0));
   }
 
   const total = rows.length;

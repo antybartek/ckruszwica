@@ -228,6 +228,13 @@ export function SearchBar({
                 Spróbuj numeru OEM bez spacji lub sprawdź cały katalog. Możesz też zadzwonić — sprawdzimy
                 numer przy Tobie.
               </p>
+              <Link
+                href={`/sklep?q=${encodeURIComponent(trimmed)}`}
+                onClick={() => setOpen(false)}
+                className="mt-2 inline-flex items-center gap-1 text-[11.5px] font-semibold text-accent hover:underline"
+              >
+                Szukaj „{trimmed}” w katalogu <ArrowRight className="size-3" aria-hidden="true" />
+              </Link>
             </div>
           )}
           {results.length > 0 && (
