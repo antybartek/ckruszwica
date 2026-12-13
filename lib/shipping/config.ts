@@ -149,10 +149,10 @@ function senderFrom(integration: Integration | undefined) {
   return {
     company: value(["senderCompany", "company"], "Części Kruszwica"),
     person: value(["senderName", "person"], "Magazyn Części Kruszwica"),
-    street: value(["senderStreet", "street"], "Goplańska"),
+    street: value(["senderStreet", "street"], "Kwiatowa"),
     houseNumber: value(["senderHouseNumber", "houseNumber"], "18"),
     flatNumber: value(["senderFlatNumber"], ""),
-    postalCode: value(["senderPostalCode", "postalCode"], "88-150"),
+    postalCode: value(["senderPostalCode", "postalCode"], "88-153"),
     city: value(["senderCity", "city"], "Kruszwica"),
     phone: value(["senderPhone", "phone"], "+48523512210"),
     email: value(["senderEmail", "email"], "sklep@czesci-kruszwica.pl"),

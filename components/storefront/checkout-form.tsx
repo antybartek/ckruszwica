@@ -396,7 +396,7 @@ export function CheckoutForm() {
               </div>
               {values.shippingMethod === "pickup" && (
                 <p className="mt-3 rounded-xl bg-paper-2/80 px-3.5 py-2.5 text-[11.5px] leading-snug text-steel">
-                  Odbiór osobisty: ul. Goplańska 18, 88-150 Kruszwica. Adres podajemy do dokumentu sprzedaży.
+                  Odbiór osobisty: ul. Kwiatowa 27, 88-153 Kruszwica. Adres podajemy do dokumentu sprzedaży.
                 </p>
               )}
             </section>

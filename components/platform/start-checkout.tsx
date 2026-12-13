@@ -115,7 +115,7 @@ export function StartCheckout({ initialPlan }: { initialPlan: PlanId }) {
               <Input id="start-store" value={form.store} onChange={(event) => update("store", event.target.value)} placeholder="Części Kruszwica" />
             </Field>
             <Field label="NIP" htmlFor="start-nip" hint="Opcjonalnie — do faktury">
-              <Input id="start-nip" value={form.nip} onChange={(event) => update("nip", event.target.value)} placeholder="557-123-45-67" />
+              <Input id="start-nip" value={form.nip} onChange={(event) => update("nip", event.target.value)} placeholder="5561850307" />
             </Field>
             <Field label="Domena" htmlFor="start-domain" hint="Możesz podpiąć później" className="sm:col-span-2">
               <Input id="start-domain" value={form.domain} onChange={(event) => update("domain", event.target.value)} placeholder="czesci-kruszwica.pl" />

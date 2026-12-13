@@ -1,3 +1,4 @@
+import { STORE } from "./site";
 import { MapPin, PackageCheck, ScanLine, ShieldCheck } from "lucide-react";
 
 const PILLARS = [
@@ -19,7 +20,7 @@ const PILLARS = [
   {
     icon: MapPin,
     title: "Odbiór w Kruszwicy",
-    text: "Ul. Goplańska 18, pon.–pt. 8–17, sob. 8–13.",
+    text: `Ul. ${STORE.street}, pon.–pt. 8–16, sob. 8–13.`,
   },
 ] as const;
 

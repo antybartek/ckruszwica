@@ -273,7 +273,7 @@ export default async function ProductPage({ params }: PageProps) {
               {[
                 { icon: Truck, label: "Wysyłka 24 h", text: "InPost / DPD / DHL" },
                 { icon: ShieldCheck, label: "Gwarancja", text: `${Math.round(product.warrantyDays / 30)} miesięcy` },
-                { icon: MapPin, label: "Odbiór", text: "Kruszwica, Goplańska 18" },
+                { icon: MapPin, label: "Odbiór", text: `Kruszwica, ${STORE.street}` },
                 { icon: RotateCcw, label: "Zwrot", text: "14 dni na decyzję" },
               ].map(({ icon: Icon, label, text }) => (
                 <div key={label} className="rounded-xl border border-ink/8 bg-white/65 p-3">

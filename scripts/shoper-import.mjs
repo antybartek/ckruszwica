@@ -3,9 +3,9 @@
  * Import katalogu Shoper -> data/shoper/products.ndjson + meta.json
  *
  * Uzycie:
- *   node scripts/shoper-import.mjs                # pelny import (wznawialny)
- *   node scripts/shoper-import.mjs --pages=40     # tylko pierwsze 40 stron (2000 produktow)
- *   node scripts/shoper-import.mjs --reset        # od zera
+ *   node scripts/shoper-import.mjs                 # pelny import
+ *   node scripts/shoper-import.mjs --pages=20      # tylko 20 stron (1000 produktow)
+ *   node scripts/shoper-import.mjs --concurrency=5 # rownolegle zadania (domyslnie 4)
  *
  * Wymaga w .env.local (lub srodowisku):
  *   SHOPER_SHOP_URL=https://czesci-kruszwica.pl
@@ -17,6 +17,7 @@ import path from "node:path";
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data", "shoper");
 const NDJSON = path.join(DATA_DIR, "products.ndjson");
+const TMP = path.join(DATA_DIR, "products.tmp.ndjson");
 const META = path.join(DATA_DIR, "meta.json");
 const PROGRESS = path.join(DATA_DIR, "progress.json");
 
@@ -37,7 +38,7 @@ const SHOP = (process.env.SHOPER_SHOP_URL || "https://czesci-kruszwica.pl").repl
 const TOKEN = process.env.SHOPER_TOKEN || "";
 const BASE = `${SHOP}/webapi/rest`;
 const PAGE_LIMIT = 50;
-const PAUSE_MS = Number(process.env.SHOPER_PAUSE_MS || 280);
+const PAUSE_MS = Number(process.env.SHOPER_PAUSE_MS || 250);
 
 if (!TOKEN) {
   console.error("Brak SHOPER_TOKEN (ustaw w .env.local albo w srodowisku).");
@@ -51,20 +52,20 @@ const args = new Map(
   }),
 );
 const maxPages = args.has("pages") ? Number(args.get("pages")) : Infinity;
-const reset = args.has("reset");
+const concurrency = Math.max(1, Number(args.get("concurrency") || process.env.SHOPER_CONCURRENCY || 4));
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function api(pathname, params = {}) {
   const url = new URL(BASE + pathname);
   for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
-  for (let attempt = 0; attempt < 5; attempt += 1) {
+  for (let attempt = 0; attempt < 6; attempt += 1) {
     const response = await fetch(url, {
       headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/json", "User-Agent": "czesci-kruszwica-import/1.0" },
     });
     if (response.status === 429 || response.status >= 500) {
       const wait = Number(response.headers.get("retry-after") || 2) * 1000;
-      await sleep(Math.max(wait, 1000));
+      await sleep(Math.max(wait, 1000) + attempt * 250);
       continue;
     }
     if (!response.ok) {
@@ -109,6 +110,12 @@ function firstImage(html) {
   return match ? match[1] : null;
 }
 
+function imageUrl(mainImage) {
+  if (!mainImage?.gfx_id) return null;
+  const extension = mainImage.extension || "jpg";
+  return `${SHOP}/userdata/public/gfx/${mainImage.gfx_id}.${extension}`;
+}
+
 function slugify(value) {
   return String(value || "")
     .toLowerCase()
@@ -128,9 +135,6 @@ function slugify(value) {
 
 async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (reset) {
-    for (const file of [NDJSON, META, PROGRESS]) fs.rmSync(file, { force: true });
-  }
 
   const [categories, attributes, producers, taxes, options] = await Promise.all([
     fetchAll("/categories", "kategorie"),
@@ -180,65 +184,98 @@ async function main() {
   );
   process.stdout.write(`meta.json zapisany (kategorie: ${categories.length}, atrybuty: ${attributes.length})\n`);
 
-  const state = (() => {
-    try {
-      return JSON.parse(fs.readFileSync(PROGRESS, "utf8"));
-    } catch {
-      return { nextPage: 1, saved: 0 };
-    }
-  })();
-
   const filters = JSON.stringify({ "translations.active": "1" });
   const first = await api("/products", { limit: PAGE_LIMIT, page: 1, filters });
   const totalPages = Number(first.pages) || 0;
   const total = Number(first.count) || 0;
-  process.stdout.write(`produkty aktywne: ${total}, stron: ${totalPages}\n`);
+  const lastPage = Math.min(totalPages, maxPages === Infinity ? totalPages : maxPages);
+  process.stdout.write(`produkty aktywne: ${total}, stron: ${lastPage} (concurrency: ${concurrency})\n`);
 
-  const stream = fs.createWriteStream(NDJSON, { flags: state.nextPage > 1 ? "a" : "w" });
-  let saved = state.nextPage > 1 ? state.saved : 0;
-  const lastPage = Math.min(totalPages, maxPages === Infinity ? totalPages : state.nextPage + maxPages - 1);
+  const stream = fs.createWriteStream(TMP, { flags: "w" });
+  let chain = Promise.resolve();
+  let saved = 0;
+  let started = 0;
+  const startedAt = Date.now();
 
-  for (let page = state.nextPage; page <= lastPage; page += 1) {
-    const batch = page === 1 ? first : await api("/products", { limit: PAGE_LIMIT, page, filters });
-    for (const row of batch.list) {
-      const tr = row.translations?.pl_PL ?? {};
-      const stock = row.stock ?? {};
-      const attrs = {};
-      for (const [attributeId, values] of Object.entries(row.attributes ?? {})) {
-        const name = attributeNames[attributeId];
-        const value = Array.isArray(values) ? values.filter(Boolean).join(", ") : values ? String(values) : "";
-        if (name && value) attrs[name] = value;
-      }
-      const description = tr.description ?? "";
-      const record = {
-        id: String(row.product_id),
-        name: tr.name ?? "",
-        slug: slugify(tr.name ?? ""),
-        code: row.code ?? "",
-        ean: row.ean ?? "",
-        price: Number(stock.price ?? 0),
-        stock: Number(stock.stock ?? 0),
-        active: tr.active === "1",
-        category: String(row.category_id ?? ""),
-        categories: (row.categories ?? []).map(String),
-        producer: row.producer_id ? producerNames[String(row.producer_id)] ?? "" : "",
-        tax: String(row.tax_id ?? ""),
-        attrs,
-        img: firstImage(description),
-        url: tr.permalink ?? "",
-        added: row.add_date ?? "",
-        updated: row.edit_date ?? "",
-        desc: stripHtml(description).slice(0, 700),
-      };
-      saved += 1;
-      if (!stream.write(JSON.stringify(record) + "\n")) await new Promise((resolve) => stream.once("drain", resolve));
+  const writeLine = (line) => {
+    chain = chain.then(
+      () =>
+        new Promise((resolve) => {
+          if (!stream.write(line)) stream.once("drain", resolve);
+          else resolve();
+        }),
+    );
+    return chain;
+  };
+
+  const toRecord = (row) => {
+    const tr = row.translations?.pl_PL ?? {};
+    const stock = row.stock ?? {};
+    const attrs = {};
+    for (const [attributeId, values] of Object.entries(row.attributes ?? {})) {
+      const name = attributeNames[attributeId];
+      const value = Array.isArray(values) ? values.filter(Boolean).join(", ") : values ? String(values) : "";
+      if (name && value) attrs[name] = value;
     }
-    fs.writeFileSync(PROGRESS, JSON.stringify({ nextPage: page + 1, saved, total, totalPages, updatedAt: new Date().toISOString() }));
-    if (page % 10 === 0 || page === lastPage) process.stdout.write(`  produkty ${page}/${lastPage} (zapisane: ${saved})\n`);
-    if (page < lastPage) await sleep(PAUSE_MS);
+    const description = tr.description ?? "";
+    return {
+      id: String(row.product_id),
+      name: tr.name ?? "",
+      slug: slugify(tr.name ?? ""),
+      code: row.code ?? "",
+      ean: row.ean ?? "",
+      price: Number(stock.price ?? 0),
+      stock: Number(stock.stock ?? 0),
+      active: tr.active === "1",
+      category: String(row.category_id ?? ""),
+      categories: (row.categories ?? []).map(String),
+      producer: row.producer_id ? producerNames[String(row.producer_id)] ?? "" : "",
+      tax: String(row.tax_id ?? ""),
+      attrs,
+      img: imageUrl(row.main_image) ?? firstImage(description),
+      url: tr.permalink ?? "",
+      added: row.add_date ?? "",
+      updated: row.edit_date ?? "",
+      desc: stripHtml(description).slice(0, 700),
+    };
+  };
+
+  const queue = [];
+  for (let page = 2; page <= lastPage; page += 1) queue.push(page);
+
+  const worker = async () => {
+    while (queue.length > 0) {
+      const page = queue.shift();
+      if (!page) return;
+      const batch = await api("/products", { limit: PAGE_LIMIT, page, filters });
+      for (const row of batch.list) {
+        await writeLine(JSON.stringify(toRecord(row)) + "\n");
+        saved += 1;
+      }
+      started += 1;
+      if (started % 25 === 0) {
+        const elapsed = (Date.now() - startedAt) / 1000;
+        const rate = saved / Math.max(elapsed, 1);
+        process.stdout.write(`  strony ${started}/${lastPage - 1} | produkty ${saved} | ${rate.toFixed(0)}/s\n`);
+      }
+      await sleep(PAUSE_MS);
+    }
+  };
+
+  for (const row of first.list) {
+    await writeLine(JSON.stringify(toRecord(row)) + "\n");
+    saved += 1;
   }
 
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  await chain;
   await new Promise((resolve) => stream.end(resolve));
+
+  fs.renameSync(TMP, NDJSON);
+  fs.writeFileSync(
+    PROGRESS,
+    JSON.stringify({ completedAt: new Date().toISOString(), saved, total, totalPages, shop: SHOP }, null, 1),
+  );
   process.stdout.write(`GOTOWE: zapisano ${saved} produktow do ${path.relative(ROOT, NDJSON)}\n`);
 }
 

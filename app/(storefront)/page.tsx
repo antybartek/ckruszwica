@@ -163,17 +163,16 @@ export default function HomePage() {
               aria-hidden="true"
             />
             <div className="relative rounded-[2.2rem] border border-white/10 bg-white/[0.035] p-2.5">
-              <div className="studio relative overflow-hidden rounded-[1.7rem]">
-                <div className="grid-lines-dark absolute inset-0 opacity-50" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[1.7rem] bg-paper">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/products/reflektor.svg"
-                  alt="Reflektor przedni LED — wizualizacja poglądowa części z magazynu w Kruszwicy"
+                  src="/hero/reflektor.jpg"
+                  alt="Reflektor przedni VW Tiguan I 5N1941032AB — egzemplarz z magazynu w Kruszwicy"
                   fetchPriority="high"
-                  className="relative w-full transition-transform duration-[1.1s] ease-out group-hover:rotate-[-1.2deg] group-hover:scale-[1.02]"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-[1.1s] ease-out group-hover:scale-[1.03]"
                 />
-                <span className="absolute bottom-3 right-4 font-mono text-[8px] uppercase tracking-[0.16em] text-ink/35">
-                  Wizualizacja • reflektor LED
+                <span className="absolute bottom-3 right-3 rounded-full bg-paper/90 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-ink/60 backdrop-blur">
+                  Reflektor VW Tiguan • 5N1941032AB
                 </span>
               </div>
             </div>
@@ -186,7 +185,7 @@ export default function HomePage() {
                 <span className="block font-mono text-[7.5px] uppercase tracking-[0.14em] text-steel">
                   OEM zweryfikowany
                 </span>
-                <span className="mt-0.5 block text-[11px] font-semibold text-ink">5G1941005</span>
+                <span className="mt-0.5 block text-[11px] font-semibold text-ink">5N1941032AB</span>
               </span>
             </div>
 

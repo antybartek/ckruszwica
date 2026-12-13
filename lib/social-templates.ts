@@ -124,9 +124,9 @@ export const SOCIAL_STORE = {
   name: "Części Kruszwica",
   domain: "czesci-kruszwica.pl",
   siteUrl: "https://czesci-kruszwica.pl",
-  phone: "+48 52 351 22 10",
-  street: "ul. Goplańska 18",
-  postalCode: "88-150",
+  phone: "+48 510 118 851",
+  street: "ul. Kwiatowa 27",
+  postalCode: "88-153",
   city: "Kruszwica",
 } as const;
 

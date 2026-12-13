@@ -4,21 +4,21 @@ export const SITE_URL = "http://localhost:4310";
 
 export const STORE = {
   name: "Części Kruszwica",
-  legalName: "Części Kruszwica",
-  street: "ul. Goplańska 18",
-  postalCode: "88-150",
+  legalName: "Auto-Maja Rafał Radomski",
+  street: "Kwiatowa 27",
+  postalCode: "88-153",
   city: "Kruszwica",
-  phone: "+48 52 351 22 10",
-  phoneHref: "tel:+48523512210",
-  email: "sklep@czesci-kruszwica.pl",
-  emailHref: "mailto:sklep@czesci-kruszwica.pl",
-  nip: "557-123-45-67",
+  phone: "+48 510 118 851",
+  phoneHref: "tel:+48510118851",
+  email: "czescikruszwica@gmail.com",
+  emailHref: "mailto:czescikruszwica@gmail.com",
+  nip: "5561850307",
   url: SITE_URL,
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=ul.+Gopla%C5%84ska+18%2C+88-150+Kruszwica",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Kwiatowa+27%2C+88-153+Kruszwica",
 } as const;
 
 export const OPENING_HOURS = [
-  { days: "Poniedziałek–piątek", hours: "8:00–17:00" },
+  { days: "Poniedziałek–piątek", hours: "8:00–16:00" },
   { days: "Sobota", hours: "8:00–13:00" },
   { days: "Niedziela", hours: "nieczynne" },
 ] as const;

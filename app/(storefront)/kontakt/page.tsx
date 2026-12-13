@@ -7,7 +7,7 @@ import { OPENING_HOURS, STORE } from "@/components/storefront/site";
 export const metadata: Metadata = {
   title: "Kontakt — Części Kruszwica",
   description:
-    "Skontaktuj się z Częściami Kruszwica: telefon +48 52 351 22 10, e-mail sklep@czesci-kruszwica.pl. Magazyn przy ul. Goplańskiej 18 w Kruszwicy.",
+    "Skontaktuj się z Częściami Kruszwica: telefon +48 510 118 851, e-mail czescikruszwica@gmail.com. Magazyn przy ul. Kwiatowej 27 w Kruszwicy.",
   alternates: { canonical: "/kontakt" },
 };
 

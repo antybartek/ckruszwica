@@ -18,7 +18,7 @@ import {
 import { buttonStyles } from "@/components/ui/button";
 import { ActiveFilterChips, CatalogFilters as CatalogFiltersPanel, CatalogSort } from "@/components/storefront/catalog-filters";
 import { ProductCard } from "@/components/storefront/product-card";
-import { piecesLabel } from "@/components/storefront/site";
+import { piecesLabel, STORE } from "@/components/storefront/site";
 import { formatPLN } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -303,8 +303,8 @@ export default async function CatalogPage({ searchParams }: PageProps) {
                   <Link href="/czesci" className={buttonStyles({ variant: "primary", size: "md" })}>
                     Wyczyść filtry
                   </Link>
-                  <a href="tel:+48523512210" className={buttonStyles({ variant: "outline", size: "md" })}>
-                    Zadzwoń: +48 52 351 22 10
+                  <a href={STORE.phoneHref} className={buttonStyles({ variant: "outline", size: "md" })}>
+                    Zadzwoń: {STORE.phone}
                   </a>
                 </div>
               </div>

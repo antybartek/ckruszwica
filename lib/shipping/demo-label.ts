@@ -76,8 +76,8 @@ export function buildDemoLabel({
   <line x1="40" y1="400" x2="660" y2="400" stroke="#0B0E12" stroke-opacity=".15"/>
   <text x="40" y="436" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#5D6672" letter-spacing="2">NADAWCA</text>
   <text x="40" y="462" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0B0E12">Części Kruszwica</text>
-  <text x="40" y="484" font-family="Arial, sans-serif" font-size="12" fill="#5D6672">ul. Goplańska 18 · 88-150 Kruszwica</text>
-  <text x="40" y="504" font-family="Arial, sans-serif" font-size="12" fill="#5D6672">+48 52 351 22 10 · sklep@czesci-kruszwica.pl</text>
+  <text x="40" y="484" font-family="Arial, sans-serif" font-size="12" fill="#5D6672">ul. Kwiatowa 27 · 88-153 Kruszwica</text>
+  <text x="40" y="504" font-family="Arial, sans-serif" font-size="12" fill="#5D6672">+48 510 118 851 · czescikruszwica@gmail.com</text>
 
   <text x="40" y="555" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#5D6672" letter-spacing="2">ZAMÓWIENIE</text>
   <text x="40" y="585" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0B0E12">${esc(order.number)}</text>

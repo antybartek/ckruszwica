@@ -130,7 +130,7 @@ export const SHIPPING_OPTIONS = [
   {
     id: "pickup" as const,
     label: "Odbiór osobisty — Kruszwica",
-    description: "Ul. Goplańska 18, pon.–pt. 8:00–17:00",
+    description: "Ul. Kwiatowa 27, pon.–pt. 8:00–16:00",
     price: 0,
     carrier: "Odbiór osobisty",
   },

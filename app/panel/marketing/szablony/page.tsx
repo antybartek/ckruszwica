@@ -200,7 +200,7 @@ export default function SocialTemplatesPage() {
           </span>
           <span className="inline-flex items-center gap-1">
             <Phone className="size-3" />
-            +48 52 351 22 10
+            +48 510 118 851
           </span>
         </div>
       </div>
