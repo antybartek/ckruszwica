@@ -26,8 +26,10 @@ export function VehicleFinder({ className }: { className?: string }) {
       return;
     }
     setError(null);
-    const phrase = [make, model, year].filter(Boolean).join(" ");
-    router.push(`/sklep?q=${encodeURIComponent(phrase)}`);
+    const params = new URLSearchParams();
+    params.set("q", [make, model].filter(Boolean).join(" "));
+    if (year) params.set("rok", year);
+    router.push(`/sklep?${params.toString()}`);
   };
 
   return (

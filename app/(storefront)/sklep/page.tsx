@@ -52,6 +52,8 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
   const sortParam = text(params.sort, 20);
   const sort = (SORTS.find((option) => option.id === sortParam)?.id ?? "newest") as CatalogQuery["sort"];
   const stockOnly = single(params.dostepne) === "1";
+  const yearRaw = Number(single(params.rok));
+  const year = Number.isFinite(yearRaw) && yearRaw > 1950 ? Math.floor(yearRaw) : undefined;
   const pageParam = Number(single(params.strona) ?? 1);
 
   if (!shoperCatalogReady()) {
@@ -68,15 +70,28 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
 
   const meta = loadShoperMeta();
   const facets = categoryFacets(meta, 24);
-  const result = queryShoperCatalog({
+  let result = queryShoperCatalog({
     q,
     category,
     sort,
     stockOnly,
+    year,
     page: Number.isFinite(pageParam) ? pageParam : 1,
   });
+  let yearIgnored = false;
+  if (year && result.total === 0) {
+    // Nie wszystkie opisy mają rocznik — wtedy pokazujemy wyniki bez filtra roku.
+    yearIgnored = true;
+    result = queryShoperCatalog({
+      q,
+      category,
+      sort,
+      stockOnly,
+      page: Number.isFinite(pageParam) ? pageParam : 1,
+    });
+  }
 
-  const baseParams = { q, kategoria: category, sort, dostepne: stockOnly ? "1" : undefined };
+  const baseParams = { q, kategoria: category, sort, dostepne: stockOnly ? "1" : undefined, rok: year ? String(year) : undefined };
   const current = facets.find((facet) => facet.id === category);
 
   return (
@@ -89,6 +104,8 @@ export default async function ShoperCatalogPage({ searchParams }: PageProps) {
           </h1>
           <p className="mt-2 text-[13px] text-steel">
             {result.total.toLocaleString("pl-PL")} produktów · {result.stockTotal.toLocaleString("pl-PL")} dostępnych od ręki
+            {year && !yearIgnored ? ` · rocznik ${year}` : ""}
+            {yearIgnored ? ` · brak dopasowań dla rocznika ${year}, pokazujemy bez filtra` : ""}
           </p>
         </div>
         <form action="/sklep" className="flex w-full max-w-md items-center gap-2">

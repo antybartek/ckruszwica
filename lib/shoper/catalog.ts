@@ -2,6 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { normalize } from "@/lib/search";
 
+/** Normalizuje każde słowo osobno i skleja spacjami — dzięki temu fraza „VW Golf” działa. */
+function normalizeWords(value: string): string {
+  return value
+    .split(/[^\p{L}\p{N}]+/u)
+    .map((word) => normalize(word))
+    .filter(Boolean)
+    .join(" ");
+}
+
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Nie pokazujemy wewnętrznych identyfikatorów (UUID z importu BaseLinkera) jako kodu produktu. */
@@ -28,6 +37,8 @@ export interface ShoperProduct {
   added: string;
   updated: string;
   desc: string;
+  yearFrom?: number;
+  yearTo?: number;
   haystack?: string;
 }
 
@@ -113,9 +124,32 @@ export function loadShoperProducts(): ShoperProduct[] {
   const categoryNames = new Map((meta?.categories ?? []).map((row) => [row.id, row.name]));
   for (const product of products) {
     const categories = product.categories.map((id) => categoryNames.get(id) ?? "").join(" ");
-    product.haystack = normalize(
-      [product.name, product.code, product.ean, product.producer, categories, ...Object.values(product.attrs ?? {})].join(" "),
+    // Numery OEM bywają tylko w opisie — wyciągamy tokeny alfanumeryczne (np. 5N1941032AB).
+    const oemTokens = [...new Set(product.desc.match(/\b[A-Z0-9]{4,20}\b/g) ?? [])]
+      .filter((token) => (/\d/.test(token) && /[A-Z]/.test(token)) || /^(19|20)\d{2}$/.test(token))
+      .slice(0, 10)
+      .join(" ");
+    product.haystack = normalizeWords(
+      [product.name, product.code, product.ean, product.producer, categories, oemTokens, ...Object.values(product.attrs ?? {})].join(" "),
     );
+
+    const range = product.desc.match(/od\s+(19\d{2}|20\d{2})\s+do\s+(19\d{2}|20\d{2})/i);
+    if (range) {
+      product.yearFrom = Number(range[1]);
+      product.yearTo = Number(range[2]);
+    } else {
+      const span = product.desc.match(/(19\d{2}|20\d{2})\s*[-–]\s*(19\d{2}|20\d{2})/);
+      if (span) {
+        product.yearFrom = Number(span[1]);
+        product.yearTo = Number(span[2]);
+      } else {
+        const single = product.desc.match(/rocznik\s*:?\s*(19\d{2}|20\d{2})/i);
+        if (single) {
+          product.yearFrom = Number(single[1]);
+          product.yearTo = Number(single[1]);
+        }
+      }
+    }
   }
   globalCache.__shoperProductCache = { stamp, loadedAt: Date.now(), products };
   return products;
@@ -150,6 +184,7 @@ export interface CatalogQuery {
   category?: string;
   producer?: string;
   stockOnly?: boolean;
+  year?: number;
   sort?: "newest" | "price-asc" | "price-desc" | "name";
   page?: number;
   pageSize?: number;
@@ -180,6 +215,12 @@ const SYNONYMS: Record<string, string[]> = {
   alternator: ["alternatory"],
   rozrusznik: ["rozruszniki"],
   zderzak: ["zderzaki", "belka"],
+  volkswagen: ["vw"],
+  vw: ["volkswagen"],
+  mercedesbenz: ["mercedes"],
+  mercedes: ["mercedesbenz"],
+  skoda: ["skoda"],
+  chevrolet: ["chevy"],
   skrzynia: ["skrzynia", "biegow"],
   silnik: ["motor"],
 };
@@ -201,8 +242,10 @@ function tokenMatches(haystack: string, token: string) {
 }
 
 function matches(product: ShoperProduct, needle: string) {
-  const haystack = product.haystack ?? normalize(product.name);
-  return needle.split(/\s+/).every((part) => part.length > 0 && tokenMatches(haystack, part));
+  const haystack = product.haystack ?? normalizeWords(product.name);
+  const words = needle.split(/\s+/).map((word) => normalize(word)).filter(Boolean);
+  if (words.length === 0) return true;
+  return words.every((word) => tokenMatches(haystack, word));
 }
 
 export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
@@ -211,12 +254,20 @@ export function queryShoperCatalog(query: CatalogQuery): CatalogResult {
   let rows = all.filter((product) => product.active);
 
   if (query.q?.trim()) {
-    const needle = normalize(query.q.trim());
-    rows = rows.filter((product) => matches(product, needle));
+    rows = rows.filter((product) => matches(product, query.q!.trim()));
   }
   if (query.category) rows = rows.filter((product) => product.categories.includes(query.category!));
   if (query.producer) rows = rows.filter((product) => product.producer === query.producer);
   if (query.stockOnly) rows = rows.filter((product) => product.stock > 0);
+  if (query.year) {
+    rows = rows.filter(
+      (product) =>
+        product.yearFrom !== undefined &&
+        product.yearTo !== undefined &&
+        query.year! >= product.yearFrom &&
+        query.year! <= product.yearTo,
+    );
+  }
 
   switch (query.sort) {
     case "price-asc":
