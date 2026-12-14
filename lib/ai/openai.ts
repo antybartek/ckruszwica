@@ -128,7 +128,7 @@ const ANALYSIS_SCHEMA = {
   },
 } as const;
 
-const ANALYSIS_SYSTEM = `Jesteś ekspertem od używanych części samochodowych i asystentem sprzedawcy w polskim sklepie Części Kruszwica.
+export const ANALYSIS_SYSTEM = `Jesteś ekspertem od używanych części samochodowych i asystentem sprzedawcy w polskim sklepie Części Kruszwica.
 Analizujesz zdjęcia części i przygotowujesz komplet danych do formularza (strona + Allegro).
 
 ZASADY:
@@ -209,15 +209,46 @@ Uzupełnij wszystkie pola formularza. Przy numerze OEM zachowaj ostrożność �
   throw new Error("OpenAI analiza: nie udało się uzyskać odpowiedzi.");
 }
 
-function normalizeAnalysis(value: PartAnalysis): PartAnalysis {
-  const oem = (value.oem || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+export function normalizeAnalysis(value: PartAnalysis): PartAnalysis {
+  const oem = String(value?.oem ?? "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  const CATEGORY_KEYS = ["reflektory", "lampy-tylne", "alternatory", "rozruszniki", "zderzaki", "lusterka", "turbo", "elektronika", "zawieszenie", "chlodnice", "inne"];
+  const categoryKey = CATEGORY_KEYS.includes(String(value?.categoryKey)) ? value.categoryKey : "inne";
+  const side = ["lewa", "prawa", "przód", "tył"].includes(String(value?.side)) ? value.side : "";
+  const sideFront = value?.sideFront === "przód" || value?.sideFront === "tył" ? value.sideFront : "";
+  const sideHand = value?.sideHand === "lewa" || value?.sideHand === "prawa" ? value.sideHand : "";
+  const grade = ["A", "B", "C"].includes(String(value?.conditionGrade)) ? value.conditionGrade : "B";
+  const toList = (items: unknown) => (Array.isArray(items) ? items.filter((item): item is string => typeof item === "string") : []);
+  const attributes = Array.isArray(value?.attributes)
+    ? value.attributes
+        .filter((item) => item && typeof item.label === "string" && typeof item.value === "string")
+        .map((item) => ({ label: item.label, value: item.value }))
+    : [];
   return {
     ...value,
-    title: (value.title || "").slice(0, 75).trim(),
+    partName: String(value?.partName ?? ""),
+    title: String(value?.title ?? "").slice(0, 75).trim(),
     oem,
-    oemAlt: (value.oemAlt || []).map((item) => item.replace(/[^A-Za-z0-9]/g, "").toUpperCase()).filter(Boolean).slice(0, 6),
-    visibleCodes: (value.visibleCodes || []).map((item) => item.replace(/[^A-Za-z0-9]/g, "").toUpperCase()).filter(Boolean).slice(0, 12),
-    confidence: Math.max(0, Math.min(1, Number(value.confidence) || 0)),
+    oemAlt: toList(value?.oemAlt).map((item) => item.replace(/[^A-Za-z0-9]/g, "").toUpperCase()).filter(Boolean).slice(0, 6),
+    visibleCodes: toList(value?.visibleCodes).map((item) => item.replace(/[^A-Za-z0-9]/g, "").toUpperCase()).filter(Boolean).slice(0, 12),
+    brand: String(value?.brand ?? ""),
+    model: String(value?.model ?? ""),
+    yearRange: String(value?.yearRange ?? ""),
+    color: String(value?.color ?? ""),
+    side,
+    sideFront,
+    sideHand,
+    conditionGrade: grade,
+    conditionNotes: String(value?.conditionNotes ?? ""),
+    damageNotes: toList(value?.damageNotes),
+    attributes,
+    shortDescription: String(value?.shortDescription ?? ""),
+    description: String(value?.description ?? ""),
+    allegroDescriptionHtml: String(value?.allegroDescriptionHtml ?? ""),
+    seoKeywords: toList(value?.seoKeywords),
+    categoryKey,
+    allegroCategoryPath: String(value?.allegroCategoryPath ?? ""),
+    oemVisible: Boolean(value?.oemVisible),
+    confidence: Math.max(0, Math.min(1, Number(value?.confidence) || 0)),
   };
 }
 

@@ -18,7 +18,7 @@ export default function NewProductPage() {
       <PageHeader
         eyebrow="Kreator AI"
         title="Nowy produkt"
-        description="WGRAJ ZDJĘCIA CZĘŚCI — OpenAI usunie tło, odczyta numer OEM, opisze stan i kolor, a formularz wypełni się danymi gotowymi do publikacji na stronie i na Allegro."
+        description="WGRAJ ZDJĘCIA CZĘŚCI — AI (DeepSeek) odczyta numer OEM, opisze stan i kolor, a formularz wypełni się danymi gotowymi do publikacji na stronie i na Allegro."
         actions={
           <Link href="/panel/produkty" className={buttonStyles({ variant: "outline", size: "sm", className: "h-9 gap-1.5 px-3.5 text-[12px]" })}>
             <ArrowLeft className="size-3.5" />

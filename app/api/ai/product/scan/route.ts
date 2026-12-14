@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { analyzePartImages, openaiConfigured, verifyOemOnline, type PartAnalysis } from "@/lib/ai/openai";
+import { analyzePartImages, deepseekConfigured, verifyOemOnline } from "@/lib/ai/deepseek-vision";
+import type { PartAnalysis } from "@/lib/ai/openai";
 import { queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 import { MAKES, MODELS } from "@/lib/catalog";
@@ -13,7 +14,7 @@ export const maxDuration = 300;
 
 const MAX_FILES = 6;
 const MAX_BYTES = 12 * 1024 * 1024;
-// Usuwanie tła przez OpenAI zostało wyłączone — edytowało zdjęcia i przekłamywało numery OEM.
+// Analiza wizyjna i weryfikacja OEM: DeepSeek (deepseek-flash + DeepSeek Search).
 const MAX_VISION = Math.max(1, Number(process.env.OPENAI_VISION_MAX ?? 6));
 
 const EXTENSION: Record<string, string> = {
@@ -196,9 +197,9 @@ function estimatePrice(analysis: PartAnalysis) {
 }
 
 export async function POST(request: Request) {
-  if (!openaiConfigured()) {
+  if (!deepseekConfigured()) {
     return NextResponse.json(
-      { error: "Brak klucza OPENAI_API_KEY. Dodaj go w .env.local, aby korzystać z analizy zdjęć." },
+      { error: "Brak klucza DEEPSEEK_API_KEY. Dodaj go w .env.local, aby korzystać z analizy zdjęć." },
       { status: 503 },
     );
   }

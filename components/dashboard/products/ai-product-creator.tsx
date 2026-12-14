@@ -225,7 +225,7 @@ export function AiProductCreator() {
         <section className="rounded-2xl border border-ink/8 bg-white/80 p-4">
           <h2 className="text-[13px] font-semibold">1. Zdjęcia</h2>
           <p className="mt-0.5 text-[11.5px] text-steel">
-            Dodaj 2–6 zdjęć części (przód, tył, etykieta z numerem, uszkodzenia). OpenAI przeanalizuje zdjęcia i odczyta dane — bez edycji i bez usuwania tła.
+            Dodaj 2–6 zdjęć części (przód, tył, etykieta z numerem, uszkodzenia). AI (DeepSeek) przeanalizuje zdjęcia i odczyta dane — bez edycji i bez usuwania tła.
           </p>
 
           <input
