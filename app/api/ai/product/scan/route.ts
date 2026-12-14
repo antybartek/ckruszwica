@@ -60,6 +60,58 @@ function yearRangeFromText(text: string): string {
   return single ? single[1] : "";
 }
 
+function cleanYearRange(value: string) {
+  return String(value ?? "")
+    .replace(/\(?\s*do weryfikacji\s*\)?/gi, "")
+    .replace(/\(\s*\)/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function canonOem(value: string) {
+  return String(value ?? "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+}
+
+function editDistance(a: string, b: string) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    const current = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      current[j] = Math.min(
+        previous[j] + 1,
+        current[j - 1] + 1,
+        previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    previous = current;
+  }
+  return previous[b.length];
+}
+
+/** Jeden znak różnicy (np. 8W→8X) poprawiamy na kod widoczny na etykiecie. */
+function correctOemFromVisibleCodes(oem: string, codes: string[] | undefined): string {
+  const target = canonOem(oem);
+  const candidates = (codes ?? [])
+    .map(canonOem)
+    .filter((code) => code.length >= 8 && /\d/.test(code));
+  if (candidates.length === 0) return oem;
+  if (candidates.includes(target)) return oem;
+  let best = "";
+  let bestDistance = 3;
+  for (const candidate of candidates) {
+    if (candidate.length !== target.length) continue;
+    const distance = editDistance(target, candidate);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = candidate;
+    }
+  }
+  return bestDistance <= 1 ? best : oem;
+}
+
 const PART_NOISE = new Set([
   "przedni","przednia","przednie","tylny","tylna","tylne","lewy","lewa","lewe","prawy","prawa","prawe",
   "samochodowy","samochodowa","samochodowe","część","części","czesci","używany","używana","używane","delphi",
@@ -313,12 +365,20 @@ export async function POST(request: Request) {
     if (analysis.side === "lewa" || analysis.side === "prawa") analysis.sideHand = analysis.side;
     analysis.side = analysis.sideHand || analysis.sideFront || "";
     if (!analysis.side) analysis.side = "";
+    analysis.yearRange = cleanYearRange(analysis.yearRange);
 
     // OEM z formularza jest nadrzędny wobec odczytu ze zdjęcia.
     let oemFromUser = false;
+    let oemCorrectedFrom: string | null = null;
     if (oemHint) {
       analysis.oem = oemHint;
       oemFromUser = true;
+    } else if (analysis.oem) {
+      const corrected = correctOemFromVisibleCodes(analysis.oem, analysis.visibleCodes);
+      if (corrected !== analysis.oem) {
+        oemCorrectedFrom = analysis.oem;
+        analysis.oem = corrected;
+      }
     }
 
     // Jeśli model nie wskazał OEM, sprawdzamy odczytane kody w naszym katalogu (np. numer z naklejki).
@@ -390,6 +450,7 @@ export async function POST(request: Request) {
 
       const copy = buildVerifiedCopy(analysis, facts);
       analysis.title = copy.title;
+      analysis.shortDescription = copy.shortDescription;
       analysis.description = copy.description;
       analysis.allegroDescriptionHtml = copy.allegroDescriptionHtml;
       analysis.attributes = copy.attributes;
@@ -479,6 +540,29 @@ export async function POST(request: Request) {
       }
     }
 
+    // W trybie bez katalogu wizja mogła opisać inne auto (np. A6 zamiast A1) —
+    // po potwierdzeniu OEM odbudowujemy cały tekst z poprawionych danych.
+    if (!dataFromCatalog && oemWeb?.oemMatch) {
+      const webFacts: VerifiedFacts = {
+        brand: analysis.brand,
+        model: analysis.model,
+        yearRange: analysis.yearRange,
+        color: analysis.color,
+        producer: "",
+        ean: "",
+        partType: analysis.partName,
+        front: analysis.sideFront,
+        hand: analysis.sideHand,
+        categoryLabel: "",
+      };
+      const copy = buildVerifiedCopy(analysis, webFacts);
+      analysis.title = copy.title;
+      analysis.shortDescription = copy.shortDescription;
+      analysis.description = copy.description;
+      analysis.allegroDescriptionHtml = copy.allegroDescriptionHtml;
+      analysis.attributes = copy.attributes;
+    }
+
     // Kategoria Allegro: wybieramy z pełnej listy Allegro na podstawie typu części.
     const categorySuggestion = suggestAllegroCategory({ partName: analysis.partName, title: analysis.title });
     if (categorySuggestion) {
@@ -510,6 +594,7 @@ export async function POST(request: Request) {
       sideCorrectedFrom,
       oemFromCodes,
       oemFromUser,
+      oemCorrectedFrom,
       dataFromCatalog,
       catalogLookup: catalogLookupEnabled,
       priceDebug,

@@ -133,7 +133,7 @@ Analizujesz zdjęcia części i przygotowujesz komplet danych do formularza (str
 
 ZASADY:
 1. Numer OEM podawaj TYLKO jeśli jest wyraźnie widoczny na zdjęciu (etykieta, nadruk, wytłoczony) lub w uwagach użytkownika. Jeśli nie widzisz go, zostaw "oem": "" i "oemVisible": false. Nie wymyślaj numerów.
-   Dodatkowo w "visibleCodes" wypisz WSZYSTKIE widoczne na zdjęciach kody i numery alfanumeryczne (5–20 znaków, zawierające cyfry) — naklejki, nadruki, odlewy, kody QR, np. ["8E0807241C","5K0858248C"]. To mogą być numery OEM, numery producenta lub kody odlewu. Przepisuj je wiernie, bez zgadywania; nie powtarzaj tych samych.
+   Dodatkowo w "visibleCodes" wypisz WSZYSTKIE widoczne na zdjęciach kody i numery alfanumeryczne (5–20 znaków, zawierające cyfry) — naklejki, nadruki, odlewy, kody QR, np. ["8E0807241C","5K0858248C"]. To mogą być numery OEM, numery producenta lub kody odlewu. Przepisuj je wiernie, bez zgadywania; nie powtarzaj tych samych. Numer OEM przepisuj znak po znaku z etykiety (rozróżniaj X/W, 0/O, 1/I) — nie podawaj numeru z pamięci; jeśli OEM jest widoczny, musi to być jeden z visibleCodes.
 2. Marka/model auta: tylko jeśli da się rozpoznać po kształcie części lub napisie. W przeciwnym razie pusty string.
 3. Strona części ma DWA niezależne wymiary — podawaj oba:
    - "sideFront": "przód" (część montowana z przodu auta) albo "tył" (z tyłu),

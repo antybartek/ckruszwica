@@ -42,6 +42,7 @@ interface ScanResult {
   sideCorrectedFrom: { front: string; hand: string } | null;
   oemFromCodes?: boolean;
   oemFromUser?: boolean;
+  oemCorrectedFrom?: string | null;
   dataFromCatalog?: boolean;
   catalogLookup?: boolean;
   usage?: { input: number; output: number };
@@ -385,6 +386,11 @@ export function AiProductCreator() {
                 {result.dataFromCatalog && (
                   <span className="rounded-full bg-moss-soft px-2 py-0.5 text-[10.5px] text-moss">
                     dane z katalogu (OEM)
+                  </span>
+                )}
+                {result.oemCorrectedFrom && (
+                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] text-amber-900">
+                    OEM poprawiony z etykiety (z {result.oemCorrectedFrom})
                   </span>
                 )}
                 {result.oemFromUser && (

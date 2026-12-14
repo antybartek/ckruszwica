@@ -49,6 +49,7 @@ export function cleanPartType(value: string) {
     value
       .replace(SIDE_WORDS, " ")
       .replace(/\b(volkswagen|vw|audi|bmw|mercedes(?:-benz)?|opel|ford|renault|peugeot|citro[eë]n|toyota|skoda|seat|fiat|honda|mazda|nissan|hyundai|kia|volvo|chevrolet)\b/gi, " ")
+      .replace(/\(?\s*do weryfikacji\s*\)?/gi, " ")
       .replace(/\b[A-Z0-9]{5,20}\b/g, " ")
       .replace(/\s+/g, " ")
       .trim(),
@@ -119,6 +120,7 @@ export function buildOfferTitle(input: OfferTitleInput): string {
 
 export interface VerifiedCopy {
   title: string;
+  shortDescription: string;
   description: string;
   allegroDescriptionHtml: string;
   attributes: { label: string; value: string }[];
@@ -175,5 +177,7 @@ ${delivery}`;
   const rows = attributes.map((item) => `<li><b>${item.label}:</b> ${item.value}</li>`).join("");
   const allegroDescriptionHtml = `<h2>Opis</h2><p>${intro}</p><h2>Dane techniczne</h2><ul>${rows}</ul><h2>Stan</h2><p>${conditionText}</p><h2>Wysyłka i zwroty</h2><p>${delivery}</p>`;
 
-  return { title, description, allegroDescriptionHtml, attributes };
+  const shortDescription = `${partType} ${vehicle}${year ? ` ${facts.yearRange}` : ""}${color ? `, ${color}` : ""}${analysis.oem ? `, OEM ${analysis.oem}` : ""}`.replace(/\s{2,}/g, " ").trim();
+
+  return { title, shortDescription, description, allegroDescriptionHtml, attributes };
 }
