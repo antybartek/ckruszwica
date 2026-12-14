@@ -6,6 +6,7 @@ import { queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 import { MAKES, MODELS } from "@/lib/catalog";
 import { applySideCorrection, sideFromText, sideLabel, type SideParts } from "@/lib/ai/side";
+import { buildVerifiedCopy, partTypeFromCatalogName, type VerifiedFacts } from "@/lib/ai/verified";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -40,7 +41,20 @@ interface OemCheck {
   hand: SideParts["hand"];
   brand: string;
   model: string;
+  yearRange: string;
+  color: string;
+  producer: string;
+  ean: string;
+  partType: string;
+  categoryKey: string;
   source: string;
+}
+
+function yearRangeFromText(text: string): string {
+  const range = text.match(/od\s+((?:19|20)\d{2})\s+do\s+((?:19|20)\d{2})/i) ?? text.match(/((?:19|20)\d{2})\s*[-–]\s*((?:19|20)\d{2})/);
+  if (range) return `${range[1]}-${range[2]}`;
+  const single = text.match(/rocznik\s*:?\s*((?:19|20)\d{2})/i);
+  return single ? single[1] : "";
 }
 
 const MAKE_PATTERNS: { make: string; pattern: RegExp }[] = MAKES.map((make) => {
@@ -82,7 +96,22 @@ function verifyOem(oem: string): OemCheck {
       Object.values(item.attrs).some((value) => value.toUpperCase().includes(oem)),
   );
   if (matches.length === 0) {
-    return { found: false, count: 0, example: "", front: "", hand: "", brand: "", model: "", source: "katalog Shoper" };
+    return {
+      found: false,
+      count: 0,
+      example: "",
+      front: "",
+      hand: "",
+      brand: "",
+      model: "",
+      yearRange: "",
+      color: "",
+      producer: "",
+      ean: "",
+      partType: "",
+      categoryKey: "",
+      source: "katalog Shoper",
+    };
   }
 
   const parsed = matches
@@ -104,14 +133,25 @@ function verifyOem(oem: string): OemCheck {
     })
     .find((entry) => entry.brand);
 
+  const first = matches[0];
+  const brand = vehicle?.brand ?? "";
+  const categoryEntry = Object.entries(SHOPER_CATEGORY_BY_KEY).find(([, mapping]) =>
+    mapping ? first.categories.includes(mapping.id) : false,
+  );
   return {
     found: true,
     count: matches.length,
-    example: matches[0].name,
+    example: first.name,
     front: parsed[0]?.front ?? "",
     hand: parsed[0]?.hand ?? "",
-    brand: vehicle?.brand ?? "",
+    brand,
     model: vehicle?.model ?? "",
+    yearRange: yearRangeFromText(first.attrs["Rok produkcji"] ?? "") || yearRangeFromText(first.attrs["Rocznik"] ?? "") || yearRangeFromText(first.desc ?? ""),
+    color: first.attrs["Kolor"] ?? "",
+    producer: first.producer || first.attrs["Producent części"] || "",
+    ean: first.ean || "",
+    partType: partTypeFromCatalogName(first.name, brand),
+    categoryKey: categoryEntry?.[0] ?? "",
     source: "katalog Shoper",
   };
 }
@@ -227,8 +267,39 @@ export async function POST(request: Request) {
 
     // Weryfikacja OEM: najpierw nasz katalog (darmowe); web_search tylko gdy katalog nie podaje strony.
     const oemCheck = analysis.oem ? verifyOem(analysis.oem) : null;
-    if (oemCheck?.brand && !analysis.brand) analysis.brand = oemCheck.brand;
-    if (oemCheck?.model && !analysis.model) analysis.model = oemCheck.model;
+    // OEM jest źródłem prawdy: dane z katalogu nadpisują ustalenia modelu.
+    let dataFromCatalog = false;
+    if (oemCheck?.found) {
+      const facts: VerifiedFacts = {
+        brand: oemCheck.brand || analysis.brand,
+        model: oemCheck.model || analysis.model,
+        yearRange: oemCheck.yearRange || analysis.yearRange,
+        color: oemCheck.color || analysis.color,
+        producer: oemCheck.producer,
+        ean: oemCheck.ean,
+        partType: oemCheck.partType || analysis.partName,
+        front: oemCheck.front || analysis.sideFront,
+        hand: oemCheck.hand || analysis.sideHand,
+        categoryLabel: "",
+      };
+
+      analysis.brand = facts.brand;
+      analysis.model = facts.model;
+      analysis.yearRange = facts.yearRange;
+      if (facts.partType) analysis.partName = facts.partType;
+      if (oemCheck.color) analysis.color = oemCheck.color;
+      analysis.sideFront = facts.front;
+      analysis.sideHand = facts.hand;
+      analysis.side = facts.hand || facts.front;
+      if (oemCheck.categoryKey) analysis.categoryKey = oemCheck.categoryKey as typeof analysis.categoryKey;
+
+      const copy = buildVerifiedCopy(analysis, facts);
+      analysis.title = copy.title;
+      analysis.description = copy.description;
+      analysis.allegroDescriptionHtml = copy.allegroDescriptionHtml;
+      analysis.attributes = copy.attributes;
+      dataFromCatalog = true;
+    }
 
     const webMode = (process.env.OPENAI_WEB_VERIFY ?? "auto").toLowerCase();
     const catalogConfirmsSide = Boolean(oemCheck?.found && (oemCheck.front || oemCheck.hand));
@@ -245,9 +316,10 @@ export async function POST(request: Request) {
       if (!analysis.model && oemWeb.model) analysis.model = oemWeb.model;
     }
 
+    // Katalog (OEM) ma pierwszeństwo przed wyszukiwaniem w sieci.
     const verified: SideParts = {
-      front: oemWeb?.front || oemCheck?.front || "",
-      hand: oemWeb?.hand || oemCheck?.hand || "",
+      front: oemCheck?.front || oemWeb?.front || "",
+      hand: oemCheck?.hand || oemWeb?.hand || "",
     };
 
     // Co model podał jako "side" mapujemy na brakujący wymiar.
@@ -291,6 +363,7 @@ export async function POST(request: Request) {
       sideCorrectedFrom,
       oemFromCodes,
       oemFromUser,
+      dataFromCatalog,
       usage,
     });
   } catch (error) {
