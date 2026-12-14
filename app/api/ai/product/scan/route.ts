@@ -197,6 +197,7 @@ export async function POST(request: Request) {
     const files = form.getAll("images").filter((entry): entry is File => entry instanceof File && entry.size > 0);
     const notes = String(form.get("notes") ?? "").slice(0, 600);
     const oemHint = String(form.get("oemHint") ?? "").trim().toUpperCase().slice(0, 30);
+    const catalogLookupEnabled = process.env.AI_CATALOG_LOOKUP !== "false";
 
     if (files.length === 0) return NextResponse.json({ error: "Dodaj przynajmniej jedno zdjęcie." }, { status: 400 });
     if (files.length > MAX_FILES) return NextResponse.json({ error: `Maksymalnie ${MAX_FILES} zdjęć na raz.` }, { status: 400 });
@@ -248,7 +249,7 @@ export async function POST(request: Request) {
 
     // Jeśli model nie wskazał OEM, sprawdzamy odczytane kody w naszym katalogu (np. numer z naklejki).
     let oemFromCodes = false;
-    if (!analysis.oem && (analysis.visibleCodes?.length ?? 0) > 0) {
+    if (catalogLookupEnabled && !analysis.oem && (analysis.visibleCodes?.length ?? 0) > 0) {
       for (const code of analysis.visibleCodes) {
         const candidate = verifyOem(code);
         if (candidate.found) {
@@ -263,10 +264,10 @@ export async function POST(request: Request) {
       if (candidateTitle.length <= 75) analysis.title = candidateTitle;
     }
 
-    const price = estimatePrice(analysis);
+    const price = catalogLookupEnabled ? estimatePrice(analysis) : null;
 
     // Weryfikacja OEM: najpierw nasz katalog (darmowe); web_search tylko gdy katalog nie podaje strony.
-    const oemCheck = analysis.oem ? verifyOem(analysis.oem) : null;
+    const oemCheck = catalogLookupEnabled && analysis.oem ? verifyOem(analysis.oem) : null;
     // OEM jest źródłem prawdy: dane z katalogu nadpisują ustalenia modelu.
     let dataFromCatalog = false;
     if (oemCheck?.found) {
@@ -364,6 +365,7 @@ export async function POST(request: Request) {
       oemFromCodes,
       oemFromUser,
       dataFromCatalog,
+      catalogLookup: catalogLookupEnabled,
       usage,
     });
   } catch (error) {

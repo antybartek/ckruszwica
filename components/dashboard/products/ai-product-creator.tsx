@@ -43,6 +43,7 @@ interface ScanResult {
   oemFromCodes?: boolean;
   oemFromUser?: boolean;
   dataFromCatalog?: boolean;
+  catalogLookup?: boolean;
   usage?: { input: number; output: number };
 }
 
@@ -353,6 +354,11 @@ export function AiProductCreator() {
                 {result.oemWeb && !result.oemWeb.oemMatch && (
                   <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] text-amber-900">
                     OEM niepotwierdzony w wyszukiwaniu
+                  </span>
+                )}
+                {result.catalogLookup === false && (
+                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] text-amber-900">
+                    tryb bez katalogu — dane tylko z modelu
                   </span>
                 )}
                 {result.dataFromCatalog && (
