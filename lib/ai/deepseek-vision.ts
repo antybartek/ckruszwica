@@ -109,7 +109,7 @@ function vehicleFromResults(results: SearchResult[]): { brand: string; model: st
   let modelBest = 0;
   let modelBrand = "";
   for (const make of MAKES) {
-    for (const candidate of MODELS[make] ?? []) {
+    for (const candidate of [...(MODELS[make] ?? [])].sort((a, b) => b.length - a.length)) {
       const count = countToken(text, candidate);
       if (count > modelBest) {
         modelBest = count;

@@ -9,6 +9,7 @@ import { MAKES, MODELS } from "@/lib/catalog";
 import { applySideCorrection, sideFromText, sideLabel, type SideParts } from "@/lib/ai/side";
 import { buildOfferTitle, buildVerifiedCopy, cleanPartType, partTypeFromCatalogName, titleCase, type VerifiedFacts } from "@/lib/ai/verified";
 import { estimateAllegroPrice } from "@/lib/ai/allegro-price";
+import { isValidAllegroCategory, suggestAllegroCategory } from "@/lib/allegro/categories";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -476,6 +477,15 @@ export async function POST(request: Request) {
             : attribute,
         );
       }
+    }
+
+    // Kategoria Allegro: wybieramy z pełnej listy Allegro na podstawie typu części.
+    const categorySuggestion = suggestAllegroCategory({ partName: analysis.partName, title: analysis.title });
+    if (categorySuggestion) {
+      analysis.allegroCategoryPath = categorySuggestion.path;
+      if (categorySuggestion.storeCategory) analysis.categoryKey = categorySuggestion.storeCategory;
+    } else if (analysis.allegroCategoryPath && !isValidAllegroCategory(analysis.allegroCategoryPath)) {
+      analysis.allegroCategoryPath = "";
     }
 
     if (analysis.brand || analysis.model) {

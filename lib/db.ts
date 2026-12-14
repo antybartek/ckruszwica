@@ -446,6 +446,7 @@ export interface NewProductInput {
   title: string;
   shortTitle?: string;
   category: Product["category"];
+  allegroCategoryPath?: string;
   oem: string;
   oemAlt?: string[];
   brand: string;
@@ -494,6 +495,7 @@ export async function createProduct(input: NewProductInput): Promise<Product> {
       title: input.title,
       shortTitle: input.shortTitle ?? input.title,
       category: input.category,
+      allegroCategoryPath: input.allegroCategoryPath,
       oem: input.oem,
       oemAlt: input.oemAlt ?? [],
       brand: input.brand,

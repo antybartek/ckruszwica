@@ -89,18 +89,18 @@ export const MAKES = [
 ] as const;
 
 export const MODELS: Record<string, string[]> = {
-  Audi: ["A3", "A4", "A6", "Q3", "Q5"],
-  BMW: ["Seria 1", "Seria 3", "Seria 5", "X1", "X3"],
-  Citroën: ["C3", "C4", "C5", "Berlingo"],
-  Ford: ["Focus", "Mondeo", "Kuga", "C-Max"],
-  "Mercedes-Benz": ["Klasa A", "Klasa C", "Klasa E", "GLA"],
-  Opel: ["Astra", "Insignia", "Corsa", "Mokka"],
-  Peugeot: ["208", "308", "508", "3008"],
-  Renault: ["Clio", "Megane", "Captur", "Scenic"],
-  Seat: ["Ibiza", "Leon", "Ateca"],
-  Skoda: ["Fabia", "Octavia", "Superb", "Kodiaq"],
-  Toyota: ["Auris", "Corolla", "Yaris", "Avensis"],
-  Volkswagen: ["Golf", "Passat", "Polo", "Tiguan", "Touran"],
+  Audi: ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "Q2", "Q3", "Q5", "Q7", "Q8", "TT"],
+  BMW: ["Seria 1", "Seria 2", "Seria 3", "Seria 4", "Seria 5", "Seria 6", "Seria 7", "X1", "X2", "X3", "X4", "X5", "X6", "Z3", "Z4"],
+  Citroën: ["C1", "C2", "C3", "C3 Picasso", "C4", "C4 Cactus", "C4 Picasso", "C5", "C6", "C8", "C-Elysee", "Berlingo", "Jumpy", "Jumper", "Nemo", "Saxo", "Xsara", "Xantia", "Evasion", "Xsara Picasso"],
+  Ford: ["Fiesta", "Focus", "Mondeo", "Kuga", "C-Max", "S-Max", "Galaxy", "Transit", "Transit Custom", "Transit Connect", "Tourneo", "Tourneo Custom", "EcoSport", "Puma", "Ranger", "Escort", "Fusion", "Ka", "Maverick", "Mustang", "Explorer", "Edge", "Cougar", "Scorpio"],
+  "Mercedes-Benz": ["Klasa A", "Klasa B", "Klasa C", "Klasa E", "Klasa S", "Klasa V", "CLA", "CLS", "GLA", "GLB", "GLC", "GLE", "GLS", "Sprinter", "Vito", "Viano", "Citan", "ML", "GL", "SLK", "SL", "CLK", "CL", "Atego", "Actros"],
+  Opel: ["Astra", "Insignia", "Corsa", "Mokka", "Zafira", "Meriva", "Vectra", "Signum", "Agila", "Adam", "Cascada", "Combo", "Vivaro", "Movano", "Tigra", "Calibra", "Omega", "Antara", "Grandland", "Crossland"],
+  Peugeot: ["106", "107", "108", "205", "206", "207", "208", "301", "307", "308", "3008", "406", "407", "408", "5008", "508", "607", "806", "807", "Partner", "Expert", "Boxer", "Bipper", "RCZ", "Traveller", "Rifter"],
+  Renault: ["Clio", "Megane", "Megane Scenic", "Captur", "Scenic", "Grand Scenic", "Kadjar", "Koleos", "Laguna", "Espace", "Twingo", "Modus", "Kangoo", "Trafic", "Master", "Symbol", "Thalia", "Fluence", "Latitude", "Zoe", "Talisman", "Arkana", "Austral"],
+  Seat: ["Ibiza", "Leon", "Ateca", "Altea", "Toledo", "Arona", "Tarraco", "Exeo", "Cordoba", "Mii", "Alhambra", "Arosa", "Inca"],
+  Skoda: ["Fabia", "Octavia", "Superb", "Kodiaq", "Kamiq", "Karoq", "Yeti", "Roomster", "Rapid", "Scala", "Citigo", "Felicia", "Enyaq", "Praktik"],
+  Toyota: ["Auris", "Corolla", "Yaris", "Yaris Cross", "Avensis", "Aygo", "C-HR", "RAV4", "Land Cruiser", "Prius", "Verso", "Camry", "Hilux", "Proace", "Supra", "GT86", "Celica", "Carina", "Highlander"],
+  Volkswagen: ["Golf", "Passat", "Polo", "Tiguan", "Touran", "Sharan", "Arteon", "Touareg", "T-Roc", "T-Cross", "Taigo", "Up", "Lupo", "Fox", "Jetta", "Bora", "Beetle", "Scirocco", "Caddy", "Crafter", "Transporter", "Multivan", "California", "Amarok", "ID.3", "ID.4", "ID.5", "ID.6", "ID.7", "Phaeton", "CC", "Eos", "Vento", "Derby", "Santana"],
 };
 
 export const FREE_SHIPPING_THRESHOLD = 299;

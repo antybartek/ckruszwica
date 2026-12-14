@@ -79,6 +79,7 @@ export interface Product {
   title: string;
   shortTitle: string;
   category: CategoryKey;
+  allegroCategoryPath?: string;
   oem: string;
   oemAlt: string[];
   brand: string;

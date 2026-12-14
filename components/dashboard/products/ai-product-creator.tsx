@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Loader2, Sparkles, Upload, X } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
@@ -81,6 +81,9 @@ export function AiProductCreator() {
   const [model, setModel] = useState("");
   const [yearRange, setYearRange] = useState("");
   const [category, setCategory] = useState<CategoryKey>("inne");
+  const [allegroCategory, setAllegroCategory] = useState("");
+  const [allegroCategories, setAllegroCategories] = useState<string[]>([]);
+  const [categoryOpen, setCategoryOpen] = useState(false);
   const [sideFront, setSideFront] = useState<"" | "przód" | "tył">("");
   const [sideHand, setSideHand] = useState<"" | "lewa" | "prawa">("");
   const [color, setColor] = useState("");
@@ -90,6 +93,21 @@ export function AiProductCreator() {
   const [description, setDescription] = useState("");
   const [damageNotes, setDamageNotes] = useState("");
   const [attributes, setAttributes] = useState<{ label: string; value: string }[]>([]);
+
+  useEffect(() => {
+    fetch("/api/allegro/categories")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { categories?: string[] } | null) => {
+        if (data?.categories?.length) setAllegroCategories(data.categories);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  const categoryMatches = useMemo(() => {
+    const query = allegroCategory.trim().toLowerCase();
+    if (!query) return [] as string[];
+    return allegroCategories.filter((item) => item.toLowerCase().includes(query)).slice(0, 80);
+  }, [allegroCategory, allegroCategories]);
 
   const images = result ? result.images.originals : previews;
   const lowResolution = meta.some((item) => item.width > 0 && Math.min(item.width, item.height) < 500);
@@ -156,6 +174,7 @@ export function AiProductCreator() {
       setModel(a.model);
       setYearRange(a.yearRange);
       setCategory(a.categoryKey);
+      setAllegroCategory(a.allegroCategoryPath || "");
       setSideFront(a.sideFront || (a.side === "przód" || a.side === "tył" ? a.side : ""));
       setSideHand(a.sideHand || (a.side === "lewa" || a.side === "prawa" ? a.side : ""));
       setColor(a.color);
@@ -193,6 +212,7 @@ export function AiProductCreator() {
         oemAlt: oemAlt.split(",").map((item) => item.trim().toUpperCase()).filter(Boolean),
         brand: brand.trim() || "Do uzupełnienia",
         category,
+        allegroCategoryPath: allegroCategory.trim(),
         price: Number(price),
         conditionGrade: grade,
         side: sideHand || sideFront || null,
@@ -447,7 +467,7 @@ export function AiProductCreator() {
               </label>
 
               <label>
-                <span className="mb-1 block text-[11px] font-medium text-steel">Kategoria</span>
+                <span className="mb-1 block text-[11px] font-medium text-steel">Kategoria sklepu</span>
                 <select value={category} onChange={(event) => setCategory(event.target.value as CategoryKey)} className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2 text-[12px] outline-none focus:border-ink/30">
                   {CATEGORIES.map((item) => (
                     <option key={item.key} value={item.key}>
@@ -455,6 +475,43 @@ export function AiProductCreator() {
                     </option>
                   ))}
                 </select>
+              </label>
+
+              <label className="relative sm:col-span-2">
+                <span className="mb-1 flex items-center justify-between text-[11px] font-medium text-steel">
+                  <span>Kategoria Allegro (pełna lista)</span>
+                  <span className="text-[10px] font-normal text-steel/70">{allegroCategories.length.toLocaleString("pl-PL")} kategorii</span>
+                </span>
+                <input
+                  value={allegroCategory}
+                  autoComplete="off"
+                  placeholder="np. lampy przednie, radio, zderzak, olej..."
+                  onChange={(event) => {
+                    setAllegroCategory(event.target.value);
+                    setCategoryOpen(true);
+                  }}
+                  onFocus={() => setCategoryOpen(true)}
+                  onBlur={() => window.setTimeout(() => setCategoryOpen(false), 180)}
+                  className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2 text-[12px] outline-none focus:border-ink/30"
+                />
+                {categoryOpen && categoryMatches.length > 0 && (
+                  <div className="absolute left-0 right-0 top-full z-30 mt-1 max-h-72 overflow-auto rounded-xl border border-ink/10 bg-white shadow-lg">
+                    {categoryMatches.map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onMouseDown={(event) => {
+                          event.preventDefault();
+                          setAllegroCategory(item);
+                          setCategoryOpen(false);
+                        }}
+                        className="block w-full px-3 py-1.5 text-left text-[11.5px] leading-snug hover:bg-ink/5"
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </label>
               <label>
                 <span className="mb-1 block text-[11px] font-medium text-steel">Strona zabudowy (przód/tył) i bok (lewa/prawa)</span>
@@ -613,7 +670,7 @@ export function AiProductCreator() {
               </div>
 
               <p className="mt-3 text-[10.5px] text-steel">
-                Kategoria Allegro: {result.analysis.allegroCategoryPath || "do wyboru"} · sprzedawca: Auto-Maja Rafał Radomski ·{" "}
+                Kategoria Allegro: {allegroCategory || result.analysis.allegroCategoryPath || "do wyboru"} · sprzedawca: Auto-Maja Rafał Radomski ·{" "}
                 {result.price ? `wycena: ${result.price.basis}` : "brak wyceny z katalogu"}
               </p>
             </>

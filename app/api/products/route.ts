@@ -53,6 +53,10 @@ export async function POST(request: Request) {
 
     const product = await createProduct({
       title: body.title.trim(),
+      allegroCategoryPath:
+        typeof (body as { allegroCategoryPath?: unknown }).allegroCategoryPath === "string"
+          ? String((body as { allegroCategoryPath?: unknown }).allegroCategoryPath).trim()
+          : undefined,
       shortTitle: (body.shortTitle ?? body.title).trim(),
       category: body.category,
       oem: body.oem.trim().toUpperCase(),
