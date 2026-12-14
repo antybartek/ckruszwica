@@ -80,7 +80,16 @@ function parseVehicle(text: string): { brand: string; model: string } {
     const models = MODELS[entry.make] ?? [];
     const known = models.find((model) => rest.toLowerCase().includes(model.toLowerCase()));
     if (known) return { brand: entry.make, model: known };
-    const word = rest.split(/[^a-z0-9]+/).find((part) => part.length >= 2 && part.length <= 12 && !/^\d+$/.test(part) && !MODEL_NOISE.has(part));
+    const brandWords = new Set([entry.make.toLowerCase().replace(/[^a-z]/g, ""), ...(entry.make === "Volkswagen" ? ["vw"] : []), ...(entry.make === "Mercedes-Benz" ? ["mercedes", "benz"] : [])]);
+    const word = rest.split(/[^a-z0-9]+/).find(
+      (part) =>
+        part.length >= 2 &&
+        part.length <= 12 &&
+        !/^\d+$/.test(part) &&
+        !brandWords.has(part) &&
+        !MODEL_NOISE.has(part) &&
+        !(/^[a-z0-9]*\d[a-z0-9]*$/.test(part) && part.length >= 5),
+    );
     return { brand: entry.make, model: word ? word[0].toUpperCase() + word.slice(1) : "" };
   }
   return { brand: "", model: "" };
@@ -88,12 +97,14 @@ function parseVehicle(text: string): { brand: string; model: string } {
 
 /** Sprawdza numer OEM w naszym katalogu (78k części z Shopera) i wyciąga stronę/bok części. */
 function verifyOem(oem: string): OemCheck {
+  const canon = (value: string) => value.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  const target = canon(oem);
   const result = queryShoperCatalog({ q: oem, pageSize: 30 });
   const matches = result.items.filter(
     (item) =>
-      item.code.toUpperCase() === oem ||
-      item.name.toUpperCase().includes(oem) ||
-      Object.values(item.attrs).some((value) => value.toUpperCase().includes(oem)),
+      canon(item.code) === target ||
+      canon(item.name).includes(target) ||
+      Object.values(item.attrs).some((value) => canon(value).includes(target)),
   );
   if (matches.length === 0) {
     return {
@@ -196,7 +207,7 @@ export async function POST(request: Request) {
     const form = await request.formData();
     const files = form.getAll("images").filter((entry): entry is File => entry instanceof File && entry.size > 0);
     const notes = String(form.get("notes") ?? "").slice(0, 600);
-    const oemHint = String(form.get("oemHint") ?? "").trim().toUpperCase().slice(0, 30);
+    const oemHint = String(form.get("oemHint") ?? "").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 30);
     const catalogLookupEnabled = process.env.AI_CATALOG_LOOKUP !== "false";
 
     if (files.length === 0) return NextResponse.json({ error: "Dodaj przynajmniej jedno zdjęcie." }, { status: 400 });

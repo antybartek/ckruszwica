@@ -210,12 +210,13 @@ Uzupełnij wszystkie pola formularza. Przy numerze OEM zachowaj ostrożność �
 }
 
 function normalizeAnalysis(value: PartAnalysis): PartAnalysis {
+  const oem = (value.oem || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
   return {
     ...value,
     title: (value.title || "").slice(0, 75).trim(),
-    oem: (value.oem || "").trim().toUpperCase(),
-    oemAlt: (value.oemAlt || []).map((item) => item.trim().toUpperCase()).filter(Boolean).slice(0, 6),
-    visibleCodes: (value.visibleCodes || []).map((item) => item.trim().toUpperCase()).filter(Boolean).slice(0, 12),
+    oem,
+    oemAlt: (value.oemAlt || []).map((item) => item.replace(/[^A-Za-z0-9]/g, "").toUpperCase()).filter(Boolean).slice(0, 6),
+    visibleCodes: (value.visibleCodes || []).map((item) => item.replace(/[^A-Za-z0-9]/g, "").toUpperCase()).filter(Boolean).slice(0, 12),
     confidence: Math.max(0, Math.min(1, Number(value.confidence) || 0)),
   };
 }
