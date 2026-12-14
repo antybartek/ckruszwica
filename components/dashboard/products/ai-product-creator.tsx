@@ -92,6 +92,7 @@ export function AiProductCreator() {
   const [attributes, setAttributes] = useState<{ label: string; value: string }[]>([]);
 
   const images = result ? result.images.originals : previews;
+  const lowResolution = meta.some((item) => item.width > 0 && Math.min(item.width, item.height) < 500);
 
   const refreshMeta = async (next: File[]) => {
     const entries = await Promise.all(
@@ -265,7 +266,7 @@ export function AiProductCreator() {
             )}
           </div>
 
-          {meta.some((item) => item.width > 0 && Math.min(item.width, item.height) < 500) && (
+          {lowResolution && (
             <p className="mt-3 rounded-lg bg-amber-500/10 px-3 py-2 text-[11.5px] text-amber-900">
               Uwaga: co najmniej jedno zdjęcie ma małą rozdzielczość (
               {meta
@@ -304,7 +305,7 @@ export function AiProductCreator() {
             <button
               type="button"
               onClick={analyze}
-              disabled={scanning || files.length === 0}
+              disabled={scanning || files.length === 0 || lowResolution}
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink px-4 text-[12px] font-semibold text-paper disabled:opacity-50"
             >
               {scanning ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Sparkles className="size-4" aria-hidden="true" />}
