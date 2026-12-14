@@ -367,8 +367,29 @@ export interface Integration {
   updatedAt?: string;
 }
 
+/**
+ * Profil administratora panelu. Jedno konto demo — bez ról i wielu użytkowników.
+ * Hasło trzymamy wyłącznie jako hash scrypt; wartość jawna nigdy nie trafia do bazy.
+ */
+export interface PanelProfile {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  passwordHash: string | null;
+  passwordVersion: number;
+  passwordUpdatedAt: string | null;
+  lastLoginAt: string | null;
+  createdAt: string;
+}
+
+export interface AuthState {
+  profile: PanelProfile;
+}
+
 export interface Database {
   version: number;
+  auth: AuthState;
   products: Product[];
   orders: Order[];
   syncEvents: SyncEvent[];

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { CATEGORY_MAP, FREE_SHIPPING_THRESHOLD, PAYMENT_OPTIONS, SHIPPING_OPTIONS } from "./catalog";
+import { defaultPanelProfile, normalizePanelProfile } from "./auth";
 import { createSeedDatabase } from "./seed";
 import type {
   AIInsight,
@@ -45,6 +46,13 @@ export function getDb(): Database {
     const parsed = JSON.parse(raw) as Database;
     if (!parsed || !parsed.version || !Array.isArray(parsed.products)) return seed();
     if (!Array.isArray(parsed.shipments)) parsed.shipments = [];
+    // Starsze pliki bazy nie mają profilu administratora — dokładamy go bez
+    // nadpisywania istniejącego hasła.
+    if (!parsed.auth || !parsed.auth.profile) {
+      parsed.auth = { profile: normalizePanelProfile(parsed.auth?.profile ?? defaultPanelProfile()) };
+    } else {
+      parsed.auth.profile = normalizePanelProfile(parsed.auth.profile);
+    }
     return parsed;
   } catch {
     return seed();
@@ -71,16 +79,21 @@ export function resetDb() {
   // Reset danych biznesowych nie może kasować konfiguracji połączeń i sekretów.
   // Integracje (w tym dodane w panelu) są konfiguracją systemu, nie danymi demo.
   let preservedIntegrations: Database["integrations"] | null = null;
+  let preservedAuth: Database["auth"] | null = null;
   try {
     if (fs.existsSync(dbPath)) {
       const current = JSON.parse(fs.readFileSync(dbPath, "utf8")) as Database;
       if (Array.isArray(current.integrations)) preservedIntegrations = current.integrations;
+      if (current.auth?.profile) preservedAuth = { profile: normalizePanelProfile(current.auth.profile) };
     }
   } catch {
     preservedIntegrations = null;
+    preservedAuth = null;
   }
   const db = createSeedDatabase();
   if (preservedIntegrations) db.integrations = preservedIntegrations;
+  // Hasło i profil to konfiguracja dostępu, nie dane demo — reset ich nie kasuje.
+  if (preservedAuth) db.auth = preservedAuth;
   persist(db);
   return db;
 }

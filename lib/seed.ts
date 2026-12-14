@@ -17,6 +17,7 @@ import type {
   SyncEvent,
   VehicleFitment,
 } from "./types";
+import { defaultPanelProfile } from "./auth";
 import { slugify } from "./utils";
 
 const DAY = 86_400_000;
@@ -1695,6 +1696,7 @@ const INTEGRATIONS: Integration[] = [
 export function createSeedDatabase(): Database {
   return {
     version: 1,
+    auth: { profile: defaultPanelProfile() },
     products: PRODUCTS,
     orders: ORDERS,
     syncEvents: SYNC_EVENTS,

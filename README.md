@@ -15,7 +15,7 @@ npm run dev      # http://localhost:4310
 ```
 
 - Sklep: `http://localhost:4310/`
-- Panel: `http://localhost:4310/panel`
+- Panel: `http://localhost:4310/panel` (przekieruje na logowanie; przy pierwszym wejściu utworzysz hasło administratora)
 - Kreator AI: `http://localhost:4310/panel/produkty/nowy`
 - Agenci: `http://localhost:4310/panel/agenci`
 - Platforma SaaS: `http://localhost:4310/platforma`
@@ -34,9 +34,19 @@ Bez klucza aplikacja działa w **trybie demo** z lokalnym generatorem treści. I
 npm run build && npm start   # produkcja
 ```
 
-Reset danych demo: `POST /api/demo/reset` lub przycisk w `/panel/ustawienia`. Endpoint jest **tylko dla demo** — w realnym wdrożeniu usuń go albo ustaw `DISABLE_DEMO_RESET=true` i zabezpiecz rolą administratora.
+Reset danych demo: `POST /api/demo/reset` (po zalogowaniu do panelu) lub przycisk w `/panel/ustawienia`. Endpoint jest **tylko dla demo** — w realnym wdrożeniu usuń go albo ustaw `DISABLE_DEMO_RESET=true` i zabezpiecz rolą administratora.
 
 Zrzuty ekranu działającej aplikacji: [`preview/`](preview/).
+
+### Logowanie do panelu
+
+- Panel chroni jedno konto administratora (`/panel/profil`). Przy pierwszym wejściu na `/panel` ekran `/panel/logowanie` prosi o **utworzenie hasła** (min. 8 znaków, litera i cyfra). Potem logujesz się tym hasłem, a zmienisz je w `/panel/profil`.
+- Hasło nie jest zapisywane jawnie — w `data/db.json` trafia wyłącznie hash **scrypt** z losową solą (`auth.profile.passwordHash`). Nie da się go odczytać z bazy. Po zapomnieniu hasła wyczyść to pole i ustaw nowe na ekranie logowania.
+- Sesja to podpisany HMAC-em token w ciasteczku `ck_panel_session` (`HttpOnly`, `SameSite=Lax`, 12 h). Kod działa w **proxy** (`proxy.ts`) i dodatkowo w layoutcie panelu oraz akcjach serwerowych.
+- Zmiana hasła zwiększa `passwordVersion` i unieważnia wcześniejsze sesje, również dla API.
+- Bez sesji `/panel/*` przekierowuje na logowanie, a endpointy panelu w `/api/*` zwracają `401`. Publiczne dla sklepu zostają: `GET /api/search`, `POST /api/orders`, `POST /api/payments/mock` i `/api/webhooks/*`.
+- Sekret sesji pochodzi z `PANEL_SESSION_SECRET` (dowolny, długi ciąg); bez niego demo generuje `data/.session-secret` (uprawnienia 600). Reset danych demo zachowuje profil i hasło.
+- To demo jednego konta i jednej roli. Produkcyjnie: Auth.js/OIDC, osobne konta, uprawnienia per rola, rate limiting i audyt zalogowanego aktora.
 
 ---
 
@@ -78,7 +88,7 @@ Projekt z założenia unika przedwczesnej mikrousługowej infrastruktury. Co upr
 | Prawdziwe API Allegro/kurierów | **adaptery i log zdarzeń** | brak produkcyjnych credentiali; kontrakty i stany odwzorowane |
 | Osobny storefront (Shoper) | **własny storefront** w tej samej aplikacji | jedno źródło prawdy dla produktów i stanów |
 
-Kolejny krok produkcyjny: Postgres + Prisma (transakcje, unique constraints na rezerwacje), outbox pattern, worker BullMQ, S3 na zdjęcia, auth (np. Auth.js) i role.
+Kolejny krok produkcyjny: Postgres + Prisma (transakcje, unique constraints na rezerwacje), outbox pattern, worker BullMQ, S3 na zdjęcia oraz role i osobne konta (proste logowanie administratora z sesją już jest).
 
 ---
 
@@ -162,9 +172,9 @@ Klucz dodany w panelu jest od razu używany przez agentów, jeśli nie ustawiono
 
 ### Reset demo
 
-Reset danych biznesowych **zachowuje konfiguracje integracji i sekrety** — to konfiguracja systemu, nie dane demo. Usuwa produkty, zamówienia, posty, ceny i agentów do stanu startowego.
+Reset danych biznesowych **zachowuje konfiguracje integracji, sekrety oraz profil i hasło administratora** — to konfiguracja systemu, nie dane demo. Usuwa produkty, zamówienia, posty, ceny i agentów do stanu startowego.
 
-> To nadal demo bez logowania i ról. Każdy, kto ma dostęp do panelu, może zmienić połączenia. W produkcji: RBAC, audyt aktora z sesji, rotacja sekretów i KMS.
+> Dostęp do panelu wymaga hasła administratora (sesja w ciasteczku), ale to nadal jedno konto bez ról. W produkcji: RBAC, audyt aktora z sesji, rotacja sekretów i KMS.
 
 ---
 
@@ -234,7 +244,7 @@ Wszystkie dane ustawisz w **Integracje → Połączenia i API**; są szyfrowane 
 - Live API nie było wywoływane w tym środowisku, bo nie ma produkcyjnych/sandboxowych danych dostępowych. Kod adapterów jest oparty na dokumentacji i wymaga testu w sandboxie przed produkcją.
 - DPD: generowanie etykiety jest zaimplementowane; statusy/tracking DPD wymagają jeszcze adaptera statusów (na ten moment tracking uzupełniasz ręcznie).
 - Etykieta demo jest prawdziwym plikiem SVG, ale **nie jest dokumentem przewozowym**.
-- Endpointy wysyłki nie mają auth/RBAC — to demo. W produkcji: role, idempotency key, podpisane webhooki i kolejka retry.
+- Endpointy wysyłki są chronione sesją panelu, ale nie ma w nich RBAC ani idempotency key — to demo. W produkcji: role, idempotency key, podpisane webhooki i kolejka retry.
 
 Dokumentacja dostawców: [Polkurier API](https://www.polkurier.pl/integracje), [InPost ShipX](https://docs.inpost.pl), [DPD Polska](https://dpd.com.pl).
 
@@ -333,7 +343,7 @@ Zrzuty ekranu warstwy SaaS: `preview/platforma-hero.png`, `platforma-flow.png`, 
 
 ### Granica demo
 
-Panel operacyjny nadal publikuje realnie **sklep + Allegro** i pokazuje social. Otomoto i OLX są w warstwie SaaS pokazane jako docelowe kanały (presety integracji + flow), ale backend demo nie tworzy tam ofert. Nie ma też multi-tenancy, auth ani rozliczania subskrypcji — to warstwa marketingowo-produktowa i demo przepływu, nie gotowy operator SaaS.
+Panel operacyjny nadal publikuje realnie **sklep + Allegro** i pokazuje social. Otomoto i OLX są w warstwie SaaS pokazane jako docelowe kanały (presety integracji + flow), ale backend demo nie tworzy tam ofert. Nie ma też multi-tenancy ani rozliczania subskrypcji — to warstwa marketingowo-produktowa i demo przepływu, nie gotowy operator SaaS. Sam panel ma proste logowanie jednego administratora, ale nie ma ról ani kont dla wielu osób.
 
 Sekcja „Aktualne sklepy” i historia Rafała są **demo**. Sklepy są fikcyjne, a case study to przykład wdrożenia z zmienionym imieniem — nie prawdziwy klient produkcyjny.
 
@@ -403,7 +413,7 @@ data/db.json             lokalna baza demo (generowana)
 - płatności (P24/PayU/PayPal), Allegro API, kurierzy (InPost/DPD/DHL), social media, produkcyjny KSeF,
 - wysyłka zdjęć do storage (obecnie lokalne wizualizacje katalogowe),
 - powiadomienia e-mail/SMS,
-- logowanie i role (panel jest otwarty — demo).
+- role i wielu użytkowników (panel ma już jedno konto administratora z hasłem i sesją).
 
 Każde takie miejsce jest oznaczone w UI lub w kodzie jako demo/adapter.
 
@@ -411,7 +421,7 @@ Każde takie miejsce jest oznaczone w UI lub w kodzie jako demo/adapter.
 
 ## 8. Bezpieczeństwo i granice (produkcja)
 
-- Auth + role (właściciel / magazyn / obsługa) i sesje.
+- Role i osobne konta (właściciel / magazyn / obsługa); jest już logowanie jednego administratora z sesją.
 - Webhooki: weryfikacja podpisu, kwoty, idempotency key; brak zaufania do redirectu klienta.
 - Rezerwacje: transakcje DB, `FOR UPDATE`, wygasanie przez worker.
 - Kolejka outbox dla synchronizacji kanałów + retry z backoffem + reconcile co N minut.
@@ -424,7 +434,7 @@ Każde takie miejsce jest oznaczone w UI lub w kodzie jako demo/adapter.
 ## 9. Dalsze kroki
 
 1. Multi-tenancy: izolacja danych i subdomeny dla PartsFlow.
-2. Auth.js + role, audit actor z sesji i rozliczanie subskrypcji (P24/PayU/PayPal).
+2. Auth.js/OIDC, role i osobne konta (obecnie jedno konto administratora) oraz audit aktora z sesji.
 3. Podłączenie Otomoto i OLX adapterów po stronie backendu (nie tylko presetów i flow).
 4. Postgres + Prisma, migracje, transakcyjne rezerwacje.
 5. Prawdziwy adapter vision (OCR tabliczek) + katalog OEM/TecDoc.
@@ -439,7 +449,7 @@ Każde takie miejsce jest oznaczone w UI lub w kodzie jako demo/adapter.
 - `SITE_URL` i `metadataBase` wskazują `localhost:4310` — przed wdrożeniem podmień na domenę.
 - Link do potwierdzenia zamówienia (`/zamowienie/o_N`) jest zgadywalny; w produkcji użyj niezgadywalnego tokenu.
 - Formularz kontaktowy działa przez `mailto:`; brak backendu e-mail.
-- Panel nie ma logowania i ról — to demonstracja przepływów, nie gotowy system produkcyjny.
+- Panel ma jedno konto administratora z hasłem i sesją, ale nie ma ról ani wielu użytkowników — to demonstracja przepływów, nie gotowy system produkcyjny.
 - Panel publikuje sklep + Allegro; Otomoto/OLX są pokazane w SaaS i presetach integracji, ale nie w backendzie demo.
 - Cennik SaaS (500/3 000/9 000) i checkout są demonstracją; nie ma multi-tenancy ani prawdziwego rozliczania subskrypcji.
 - Kwoty w kalkulatorze kosztu są orientacyjne (netto, 12.2026) i nie stanowią oferty dostawców.

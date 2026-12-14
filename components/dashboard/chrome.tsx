@@ -14,6 +14,7 @@ import {
   Menu,
   Package,
   Plug,
+  Sparkles,
   Search,
   ShoppingBag,
   Store,
@@ -23,6 +24,7 @@ import {
   Bell,
   CircleHelp,
   RefreshCw,
+  UserRound,
 } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
@@ -35,6 +37,7 @@ const NAV = [
     items: [
       { href: "/panel", label: "Przegląd", icon: LayoutDashboard, exact: true },
       { href: "/panel/produkty", label: "Produkty", icon: Package, badgeKey: "products" as const },
+      { href: "/panel/produkty/nowy", label: "Dodaj produkt (AI)", icon: Sparkles },
       { href: "/panel/magazyn", label: "Magazyn", icon: Boxes, badgeKey: "warehouse" as const },
     ],
   },
@@ -54,6 +57,7 @@ const NAV = [
       { href: "/panel/agenci", label: "Agenci AI", icon: Bot, badgeKey: "agents" as const },
       { href: "/panel/shoper", label: "Katalog Shoper", icon: Store },
       { href: "/panel/ustawienia", label: "Integracje", icon: Plug },
+      { href: "/panel/profil", label: "Profil i hasło", icon: UserRound },
     ],
   },
 ];
@@ -66,7 +70,21 @@ export interface DashboardCounts {
   aiMode: "live" | "demo";
 }
 
-export function DashboardChrome({ children, counts }: { children: React.ReactNode; counts: DashboardCounts }) {
+export interface ChromeProfile {
+  name: string;
+  role: string;
+  company: string;
+}
+
+export function DashboardChrome({
+  children,
+  counts,
+  profile,
+}: {
+  children: React.ReactNode;
+  counts: DashboardCounts;
+  profile: ChromeProfile;
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -148,14 +166,19 @@ export function DashboardChrome({ children, counts }: { children: React.ReactNod
             szczegóły
           </Link>
         </div>
-        <div className="flex items-center gap-2.5 rounded-xl px-1.5 py-1.5">
-          <Avatar name="Rafał Radomski" className="size-8 bg-accent text-white" />
+        <Link
+          href="/panel/profil"
+          className="group flex items-center gap-2.5 rounded-xl px-1.5 py-1.5 transition-colors hover:bg-white/[0.05]"
+        >
+          <Avatar name={profile.name} className="size-8 bg-accent text-white" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[11.5px] font-semibold text-paper">Rafał Radomski</p>
-            <p className="truncate text-[10px] text-paper/35">Auto-Maja · administrator</p>
+            <p className="truncate text-[11.5px] font-semibold text-paper">{profile.name}</p>
+            <p className="truncate text-[10px] text-paper/35">
+              {profile.company} · {profile.role.toLowerCase()}
+            </p>
           </div>
-          <ChevronRight className="size-3.5 text-paper/25" />
-        </div>
+          <ChevronRight className="size-3.5 text-paper/25 transition-transform group-hover:translate-x-0.5 group-hover:text-paper/60" />
+        </Link>
       </div>
     </div>
   );
@@ -234,10 +257,14 @@ export function DashboardChrome({ children, counts }: { children: React.ReactNod
                 <CircleHelp className="size-4" />
               </button>
 
-              <Link href="/panel/shoper" className={buttonStyles({ size: "sm", className: "ml-1 h-9 gap-1.5 px-4" })}>
-                <RefreshCw className="size-3.5" />
-                <span className="hidden sm:inline">Katalog Shoper</span>
-                <span className="sm:hidden">Shoper</span>
+              <Link href="/panel/shoper" className="hidden h-9 items-center gap-1.5 rounded-xl border border-ink/10 px-3 text-[12px] text-steel transition hover:text-ink md:inline-flex">
+                <RefreshCw className="size-3.5" aria-hidden="true" />
+                Katalog Shoper
+              </Link>
+              <Link href="/panel/produkty/nowy" className={buttonStyles({ size: "sm", className: "ml-1 h-9 gap-1.5 px-4" })}>
+                <Sparkles className="size-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Dodaj produkt</span>
+                <span className="sm:hidden">Dodaj</span>
               </Link>
             </div>
           </div>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { Search, Sparkles } from "lucide-react";
 import { PageHeader, Panel } from "@/components/dashboard/ui";
+import { buttonStyles } from "@/components/ui/button";
 import { displayCode, loadShoperMeta, queryShoperCatalog } from "@/lib/shoper/catalog";
 import { formatPLN } from "@/lib/utils";
 
@@ -47,6 +48,11 @@ export default async function PanelProductsPage({ searchParams }: PageProps) {
         eyebrow="Katalog Shoper"
         title="Produkty"
         description={`${result.total.toLocaleString("pl-PL")} produktów spełnia filtry. Dane pochodzą z importu API Shopera.`}
+        actions={
+          <Link href="/panel/produkty/nowy" className={buttonStyles({ size: "sm", className: "gap-1.5" })}>
+            <Sparkles className="size-3.5" aria-hidden="true" /> Dodaj produkt (AI)
+          </Link>
+        }
       />
 
       <form action="/panel/produkty" className="mb-4 flex flex-wrap items-center gap-2">

@@ -75,7 +75,7 @@ export async function POST(request: Request) {
     if (files.length > MAX_FILES) return NextResponse.json({ error: `Maksymalnie ${MAX_FILES} zdjęć na raz.` }, { status: 400 });
 
     const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-    const dir = path.join(process.cwd(), "public", "uploads", "ai", id);
+    const dir = path.join(process.cwd(), "data", "uploads", "ai", id);
     await mkdir(dir, { recursive: true });
 
     const saved: { buffer: Buffer; mime: string; url: string }[] = [];
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
       const buffer = Buffer.from(await file.arrayBuffer());
       const name = `original-${index + 1}.${extension}`;
       await writeFile(path.join(dir, name), buffer);
-      saved.push({ buffer, mime, url: `/uploads/ai/${id}/${name}` });
+      saved.push({ buffer, mime, url: `/api/uploads/ai/${id}/${name}` });
     }
 
     const visionUrls = saved.slice(0, MAX_VISION).map((file) => `data:${file.mime};base64,${file.buffer.toString("base64")}`);
@@ -100,7 +100,7 @@ export async function POST(request: Request) {
           const b64 = await removeBackground({ buffer: file.buffer, mime: file.mime });
           const name = `cutout-${index + 1}.png`;
           await writeFile(path.join(dir, name), Buffer.from(b64, "base64"));
-          return `/uploads/ai/${id}/${name}`;
+          return `/api/uploads/ai/${id}/${name}`;
         } catch {
           return null;
         }

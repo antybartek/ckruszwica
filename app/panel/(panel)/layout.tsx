@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DashboardChrome, type DashboardCounts } from "@/components/dashboard/chrome";
 import { DemoDataBanner } from "@/components/dashboard/demo-banner";
 import { aiMode } from "@/lib/ai/deepseek";
+import { requirePanelSession } from "@/lib/auth-server";
 import { catalogStats } from "@/lib/shoper/catalog";
 import { fetchOrdersDigest } from "@/lib/shoper/orders";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+  const { profile } = await requirePanelSession();
   const stats = catalogStats();
   let queue = 0;
   try {
@@ -33,7 +35,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   };
 
   return (
-    <DashboardChrome counts={counts}>
+    <DashboardChrome counts={counts} profile={{ name: profile.name, role: profile.role, company: profile.company }}>
       <div data-inventory-total={stats.inStock}>
         <DemoDataBanner />
         {children}

@@ -337,8 +337,11 @@ DEEPSEEK_MODEL=${deepseek.model}
           </div>
           <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-paper/50 px-2.5 py-2 text-[10px] leading-relaxed text-steel">
             <Users className="mt-0.5 size-3.5 shrink-0" />
-            To podgląd ról w demo. Repozytorium nie ma endpointu zarządzania użytkownikami ani autoryzacji — nie
-            udajemy edycji, której nie ma.
+            To podgląd ról w demo. Panel ma jedno konto administratora z hasłem —{" "}
+            <Link href="/panel/profil" className="font-semibold text-ink underline-offset-2 hover:underline">
+              zmienisz je w profilu
+            </Link>
+            . Nadal nie ma zarządzania wieloma użytkownikami ani uprawnieniami per rola.
           </p>
         </Panel>
       </div>
@@ -363,7 +366,7 @@ DEEPSEEK_MODEL=${deepseek.model}
           {[
             { icon: <RotateCcw className="size-3.5" />, label: `Przywraca ${db.products.length} produktów i ${db.orders.length} zamówień` },
             { icon: <Users className="size-3.5" />, label: "Resetuje posty, ceny i agentów" },
-            { icon: <ShieldCheck className="size-3.5" />, label: "Konfiguracje połączeń i sekrety pozostają" },
+            { icon: <ShieldCheck className="size-3.5" />, label: "Hasło profilu, konfiguracje połączeń i sekrety pozostają" },
           ].map((item) => (
             <div key={item.label} className="flex items-start gap-2 rounded-lg border border-ink/8 bg-paper/40 px-2.5 py-2 text-[10px] leading-relaxed text-steel">
               <span className="mt-0.5 text-steel">{item.icon}</span>

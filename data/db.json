@@ -1,5 +1,18 @@
 {
   "version": 1,
+  "auth": {
+    "profile": {
+      "id": "admin",
+      "name": "Rafał Radomski",
+      "role": "Administrator",
+      "company": "Auto-Maja",
+      "passwordHash": "scrypt$16384$8$1$yeeSip_mHLeniZcRUkxgrA$_zZFhPgnJjV2BTvw4XfRpMq5Tyu5cToEXm4rskkMfeojO4OPB9leVivBcapovRTOMPeL1FCdR_69z0GY5SExAQ",
+      "passwordVersion": 1,
+      "passwordUpdatedAt": "2026-12-14T13:19:03.730Z",
+      "lastLoginAt": "2026-12-14T13:19:03.730Z",
+      "createdAt": "2026-12-14T13:06:06.211Z"
+    }
+  },
   "products": [
     {
       "id": "p_un000914",
