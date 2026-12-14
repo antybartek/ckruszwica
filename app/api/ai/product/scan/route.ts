@@ -4,6 +4,7 @@ import path from "node:path";
 import { analyzePartImages, openaiConfigured, removeBackground, verifyOemOnline, type PartAnalysis } from "@/lib/ai/openai";
 import { queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
+import { MAKES, MODELS } from "@/lib/catalog";
 import { applySideCorrection, sideFromText, sideLabel, type SideParts } from "@/lib/ai/side";
 
 export const runtime = "nodejs";
@@ -38,7 +39,38 @@ interface OemCheck {
   example: string;
   front: SideParts["front"];
   hand: SideParts["hand"];
+  brand: string;
+  model: string;
   source: string;
+}
+
+const MAKE_PATTERNS: { make: string; pattern: RegExp }[] = MAKES.map((make) => {
+  const plain = make.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (make === "Volkswagen") return { make, pattern: /\bvolkswagen\b|\bvw\b/i };
+  if (make === "Mercedes-Benz") return { make, pattern: /mercedes(?:\s*-?\s*benz)?/i };
+  return { make, pattern: new RegExp(`\\b${plain.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i") };
+});
+
+const MODEL_NOISE = new Set([
+  "zderzak", "lampa", "reflektor", "drzwi", "blotnik", "silnik", "skrzynia", "tyl", "przod",
+  "lewy", "prawy", "lewa", "prawa", "komplet", "belka", "kpl", "lusterko", "klapa", "maska",
+  "szyba", "pompa", "alternator", "rozrusznik", "chłodnica", "chlodnica", "wahacz", "amortyzator",
+]);
+
+/** Marka i model auta z nazwy produktu w katalogu (np. „BELKA ZDERZAKA TYŁ VW TIGUAN I 5N0807311”). */
+function parseVehicle(text: string): { brand: string; model: string } {
+  const name = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ł/g, "l");
+  for (const entry of MAKE_PATTERNS) {
+    const match = entry.pattern.exec(name);
+    if (!match) continue;
+    const rest = name.slice(match.index + match[0].length);
+    const models = MODELS[entry.make] ?? [];
+    const known = models.find((model) => rest.toLowerCase().includes(model.toLowerCase()));
+    if (known) return { brand: entry.make, model: known };
+    const word = rest.split(/[^a-z0-9]+/).find((part) => part.length >= 2 && part.length <= 12 && !/^\d+$/.test(part) && !MODEL_NOISE.has(part));
+    return { brand: entry.make, model: word ? word[0].toUpperCase() + word.slice(1) : "" };
+  }
+  return { brand: "", model: "" };
 }
 
 /** Sprawdza numer OEM w naszym katalogu (78k części z Shopera) i wyciąga stronę/bok części. */
@@ -50,7 +82,9 @@ function verifyOem(oem: string): OemCheck {
       item.name.toUpperCase().includes(oem) ||
       Object.values(item.attrs).some((value) => value.toUpperCase().includes(oem)),
   );
-  if (matches.length === 0) return { found: false, count: 0, example: "", front: "", hand: "", source: "katalog Shoper" };
+  if (matches.length === 0) {
+    return { found: false, count: 0, example: "", front: "", hand: "", brand: "", model: "", source: "katalog Shoper" };
+  }
 
   const parsed = matches
     .map((item) => {
@@ -60,12 +94,25 @@ function verifyOem(oem: string): OemCheck {
     })
     .filter((parts) => parts.front || parts.hand);
 
+  const sampledVehicle = parseVehicle(matches[0].name);
+  const vehicle = matches
+    .map((item) => {
+      const parsedVehicle = parseVehicle(item.name);
+      return {
+        brand: item.attrs["Marka"] || parsedVehicle.brand || sampledVehicle.brand,
+        model: item.attrs["Model"] || parsedVehicle.model || sampledVehicle.model,
+      };
+    })
+    .find((entry) => entry.brand);
+
   return {
     found: true,
     count: matches.length,
     example: matches[0].name,
     front: parsed[0]?.front ?? "",
     hand: parsed[0]?.hand ?? "",
+    brand: vehicle?.brand ?? "",
+    model: vehicle?.model ?? "",
     source: "katalog Shoper",
   };
 }
@@ -172,13 +219,17 @@ export async function POST(request: Request) {
 
     // Weryfikacja OEM: najpierw nasz katalog (darmowe); web_search tylko gdy katalog nie podaje strony.
     const oemCheck = analysis.oem ? verifyOem(analysis.oem) : null;
+    if (oemCheck?.brand && !analysis.brand) analysis.brand = oemCheck.brand;
+    if (oemCheck?.model && !analysis.model) analysis.model = oemCheck.model;
+
     const webMode = (process.env.OPENAI_WEB_VERIFY ?? "auto").toLowerCase();
     const catalogConfirmsSide = Boolean(oemCheck?.found && (oemCheck.front || oemCheck.hand));
+    const catalogHasVehicle = Boolean(oemCheck?.brand && oemCheck?.model);
     const shouldUseWeb =
       Boolean(analysis.oem) &&
       webMode !== "off" &&
       webMode !== "false" &&
-      (webMode === "always" || !catalogConfirmsSide);
+      (webMode === "always" || !catalogConfirmsSide || !catalogHasVehicle);
     const oemWeb = shouldUseWeb ? await verifyOemOnline(analysis.oem) : null;
 
     if (oemWeb) {
