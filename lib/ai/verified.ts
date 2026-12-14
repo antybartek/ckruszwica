@@ -69,6 +69,15 @@ export interface VerifiedFacts {
   categoryLabel: string;
 }
 
+/** Usuwa z opisu zdania, w których model „zastrzega”, że nie zna OEM/modelu — po weryfikacji to nieaktualne. */
+function cleanConditionNotes(text: string) {
+  return text
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => !/(nie|brak|trudno|nie można).*(potwierd|ustal|rozpozn|zidentyfik|określ)|numeru?\s*OEM|modelu pojazdu|na podstawie (tego )?zdjęcia/i.test(sentence))
+    .join(" ")
+    .trim();
+}
+
 export interface VerifiedCopy {
   title: string;
   description: string;
@@ -112,7 +121,8 @@ export function buildVerifiedCopy(analysis: PartAnalysis, facts: VerifiedFacts):
   ];
 
   const intro = `${partType} do ${vehicle || "pojazdu wskazanego numerem OEM"}${year}${side ? `, strona: ${side}` : ""}. Numer katalogowy części: ${analysis.oem || "do weryfikacji"}${color ? `. Kolor: ${color}` : ""}.`;
-  const conditionText = `Stan: ${condition}.${analysis.conditionNotes ? ` ${analysis.conditionNotes}` : ""}${damage ? ` Uwagi o uszkodzeniach: ${damage}.` : ""}`;
+  const conditionNotes = cleanConditionNotes(analysis.conditionNotes ?? "");
+  const conditionText = `Stan: ${condition}.${conditionNotes ? ` ${conditionNotes}` : ""}${damage ? ` Uwagi o uszkodzeniach: ${damage}.` : ""}`;
   const delivery = "Wysyłka: InPost, DPD lub DHL, nadanie w ciągu 24 h od potwierdzenia płatności. Możliwy odbiór osobisty w Kruszwicy. Zwrot 14 dni, gwarancja 12 miesięcy.";
 
   const description = `${intro}
