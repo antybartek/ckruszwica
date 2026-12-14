@@ -7,7 +7,7 @@ import { queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 import { MAKES, MODELS } from "@/lib/catalog";
 import { applySideCorrection, sideFromText, sideLabel, type SideParts } from "@/lib/ai/side";
-import { buildOfferTitle, buildVerifiedCopy, partTypeFromCatalogName, titleCase, type VerifiedFacts } from "@/lib/ai/verified";
+import { buildOfferTitle, buildVerifiedCopy, cleanPartType, partTypeFromCatalogName, titleCase, type VerifiedFacts } from "@/lib/ai/verified";
 import { estimateAllegroPrice } from "@/lib/ai/allegro-price";
 
 export const runtime = "nodejs";
@@ -57,6 +57,66 @@ function yearRangeFromText(text: string): string {
   if (range) return `${range[1]}-${range[2]}`;
   const single = text.match(/rocznik\s*:?\s*((?:19|20)\d{2})/i);
   return single ? single[1] : "";
+}
+
+const PART_NOISE = new Set([
+  "przedni","przednia","przednie","tylny","tylna","tylne","lewy","lewa","lewe","prawy","prawa","prawe",
+  "samochodowy","samochodowa","samochodowe","część","części","czesci","używany","używana","używane","delphi",
+]);
+
+function partKeywords(value: string) {
+  return String(value ?? "")
+    .toLowerCase()
+    .split(/[^a-ząćęłńóśźż0-9]+/i)
+    .map((word) => word.trim())
+    .filter((word) => word.length >= 4 && !PART_NOISE.has(word));
+}
+
+function partsConflict(analysisPart: string, webPart: string) {
+  const left = new Set(partKeywords(analysisPart));
+  const right = partKeywords(webPart);
+  if (left.size === 0 || right.length === 0) return false;
+  return !right.some((word) => left.has(word));
+}
+
+function webPartName(part: string) {
+  const lower = part.toLowerCase();
+  if (/nawigacj/.test(lower)) return "Nawigacja samochodowa";
+  if (/radio|odtwarzacz|multimedia/.test(lower)) {
+    return /cd/.test(lower) ? "Radio samochodowe CD/MP3" : "Radio samochodowe";
+  }
+  const rules: [RegExp, string][] = [
+    [/reflektor|faro|fara|farol|phare|headlight|scheinwerfer|koplamp|lampa przednia|światło przednie/, "Reflektor"],
+    [/lampa tylna|światło tylne|tail light|rückleuchte|kofferraumleuchte/, "Lampa tylna"],
+    [/grill|atrapa|kühlergrill|calandre/, "Grill"],
+    [/zderzak|bumper|stoßstange|bamper/, "Zderzak"],
+    [/lusterk|mirror|spiegel/, "Lusterko"],
+    [/alternator|lichtmaschine/, "Alternator"],
+    [/rozrusznik|starter|anlasser/, "Rozrusznik"],
+    [/turbo|turbosprężark/, "Turbo"],
+    [/chłodnic|chlodnic|radiator|kühler/, "Chłodnica"],
+    [/wahacz|amortyzator|zawieszeni|przegub/, "Element zawieszenia"],
+  ];
+  for (const [pattern, name] of rules) {
+    if (pattern.test(lower)) return name;
+  }
+  const first = part.split(/[/(]/)[0].replace(/\s+/g, " ").trim();
+  return titleCase(first);
+}
+
+function categoryFromPartText(text: string) {
+  const lower = text.toLowerCase();
+  if (/radio|nawigacj|multimedia|odtwarzacz|zmieniarka|wzmacniacz|\bcd\b|\bmp3\b/.test(lower)) return "elektronika";
+  if (/reflektor|lampa przednia|światło przednie/.test(lower)) return "reflektory";
+  if (/lampa tylna|światło tylne|reflektor tyl/.test(lower)) return "lampy-tylne";
+  if (/alternator/.test(lower)) return "alternatory";
+  if (/rozrusznik|starter/.test(lower)) return "rozruszniki";
+  if (/zderzak/.test(lower)) return "zderzaki";
+  if (/lusterk/.test(lower)) return "lusterka";
+  if (/turbo|turbosprężark/.test(lower)) return "turbo";
+  if (/chłodnic|chlodnic/.test(lower)) return "chlodnice";
+  if (/zawieszeni|wahacz|amortyzator|sprężyn|przegub|końcówk/.test(lower)) return "zawieszenie";
+  return null;
 }
 
 const MAKE_PATTERNS: { make: string; pattern: RegExp }[] = MAKES.map((make) => {
@@ -346,12 +406,30 @@ export async function POST(request: Request) {
     const oemWeb = shouldUseWeb ? await verifyOemOnline(analysis.oem) : null;
 
     if (oemWeb) {
+      // Weryfikacja OEM jest mocniejsza niż wizja (ale katalog jest jeszcze mocniejszy).
+      if (!dataFromCatalog) {
+        if (oemWeb.oemMatch && oemWeb.brand) analysis.brand = oemWeb.brand;
+        if (oemWeb.oemMatch && oemWeb.model) analysis.model = oemWeb.model;
+      }
       if (!analysis.brand && oemWeb.brand) analysis.brand = oemWeb.brand;
       if (!analysis.model && oemWeb.model) analysis.model = oemWeb.model;
 
-      // W trybie bez katalogu: uzupełnij typ części z weryfikacji OEM i napraw „do weryfikacji” w tytule.
-      if (oemWeb.part && /do weryfikacji|^element /i.test(analysis.partName)) {
-        analysis.partName = titleCase(oemWeb.part.replace(/\//g, " "));
+      // Weryfikacja OEM jest mocniejsza niż wizja: gdy model się pomylił (np. radio → reflektor),
+      // nadpisz typ części i kategorię danymi z sieci.
+      if (oemWeb.oemMatch && oemWeb.part) {
+        const generic = /do weryfikacji|^element /i.test(analysis.partName);
+        const conflict = partsConflict(analysis.partName, oemWeb.part);
+        if (generic || conflict) {
+          analysis.partName = webPartName(oemWeb.part);
+          const category = categoryFromPartText(oemWeb.part);
+          if (category) analysis.categoryKey = category as typeof analysis.categoryKey;
+          const sideSpecific = Boolean(oemWeb.front || oemWeb.hand);
+          if (!sideSpecific && ["elektronika", "alternatory", "rozruszniki", "turbo", "chlodnice"].includes(analysis.categoryKey)) {
+            analysis.sideFront = "";
+            analysis.sideHand = "";
+            analysis.side = "";
+          }
+        }
       }
       if (/do weryfikacji/i.test(analysis.title)) {
         let rebuilt = [analysis.partName, analysis.sideHand, analysis.sideFront, analysis.brand, analysis.model, analysis.oem].filter(Boolean).join(" ").trim();
@@ -402,7 +480,7 @@ export async function POST(request: Request) {
 
     if (analysis.brand || analysis.model) {
       analysis.title = buildOfferTitle({
-        partType: analysis.partName,
+        partType: cleanPartType(analysis.partName),
         brand: analysis.brand,
         model: analysis.model,
         front: analysis.sideFront,

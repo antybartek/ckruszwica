@@ -1,6 +1,7 @@
 import { ANALYSIS_SYSTEM, normalizeAnalysis, type OemWebCheck, type PartAnalysisResult } from "./openai";
 import { getDeepSeekRuntimeConfig } from "./credentials";
 import type { PartImage } from "./openai";
+import { MAKES, MODELS } from "@/lib/catalog";
 
 const JSON_SHAPE =
   "Zwróć WYŁĄCZNIE obiekt JSON z kluczami: partName (string), title (string, 12-75 znaków, min. 3 słowa), oem (string, bez spacji/kropek), oemAlt (string[]), visibleCodes (string[], wszystkie widoczne kody z naklejek/nadruków), brand (string), model (string), yearRange (string), color (string), side (\"lewa\"|\"prawa\"|\"przód\"|\"tył\"|\"\"), sideFront (\"\"|\"przód\"|\"tył\"), sideHand (\"\"|\"lewa\"|\"prawa\"), conditionGrade (\"A\"|\"B\"|\"C\"), conditionNotes (string), damageNotes (string[]), attributes ({\"label\":string,\"value\":string}[]), shortDescription (string), description (string), allegroDescriptionHtml (string, tylko tagi h1 h2 p ul ol li b), seoKeywords (string[]), categoryKey (jedna z: reflektory, lampy-tylne, alternatory, rozruszniki, zderzaki, lusterka, turbo, elektronika, zawieszenie, chlodnice, inne), allegroCategoryPath (string), oemVisible (boolean), confidence (number 0-1).";
@@ -83,6 +84,55 @@ ${JSON_SHAPE}`,
   throw new Error("DeepSeek analiza: nie udało się uzyskać odpowiedzi.");
 }
 
+const MAKE_ALIASES: Record<string, string[]> = {
+  Volkswagen: ["volkswagen", "vw"],
+  "Mercedes-Benz": ["mercedes"],
+  Citroën: ["citroen"],
+};
+
+function stripDiacritics(value: string) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").toLowerCase();
+}
+
+function countToken(text: string, token: string) {
+  const clean = stripDiacritics(token).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const matches = text.match(new RegExp(`\\b${clean}\\b`, "g"));
+  return matches?.length ?? 0;
+}
+
+/** Marka/model najczęściej występujące w wynikach wyszukiwania (niezależnie od „pamięci” modelu). */
+function vehicleFromResults(results: SearchResult[]): { brand: string; model: string } {
+  const text = stripDiacritics(results.map((item) => `${item.title ?? ""} ${item.summary ?? ""} ${(item.content ?? "").slice(0, 400)}`).join(" "));
+
+  // Najpierw model (paruje markę i model spójnie): np. „Fabia” → Skoda, „Tiguan” → Volkswagen.
+  let model = "";
+  let modelBest = 0;
+  let modelBrand = "";
+  for (const make of MAKES) {
+    for (const candidate of MODELS[make] ?? []) {
+      const count = countToken(text, candidate);
+      if (count > modelBest) {
+        modelBest = count;
+        model = candidate;
+        modelBrand = make;
+      }
+    }
+  }
+  if (model) return { brand: modelBrand, model };
+
+  let brand = "";
+  let best = 0;
+  for (const make of MAKES) {
+    const aliases = MAKE_ALIASES[make] ?? [stripDiacritics(make)];
+    const count = aliases.reduce((sum, alias) => sum + countToken(text, alias), 0);
+    if (count > best) {
+      best = count;
+      brand = make;
+    }
+  }
+  return { brand, model: "" };
+}
+
 interface SearchResult {
   title?: string;
   url?: string;
@@ -132,7 +182,7 @@ export async function verifyOemOnline(oem: string): Promise<OemWebCheck | null> 
           {
             role: "system",
             content:
-              "Jesteś asystentem części samochodowych. Na podstawie wyników wyszukiwania ustal, co to za część i do jakiego auta. Nie wymyślaj — jeśli nie ma potwierdzenia, ustaw oemMatch=false. side = przód/tył/lewa/prawa (albo pusty), front = przód/tył, hand = lewa/prawa. Odpowiedz JSON: {\"part\":string,\"side\":string,\"front\":string,\"hand\":string,\"oemMatch\":boolean,\"brand\":string,\"model\":string,\"summary\":string}",
+              "Jesteś asystentem części samochodowych. Ustalasz dane WYŁĄCZNIE z podanych wyników wyszukiwania — nie korzystaj z pamięci o numerze OEM. Markę i model auta przepisuj z wyników (np. 'VW Tiguan' → brand 'Volkswagen', model 'Tiguan'; 'Skoda Fabia' → 'Skoda', 'Fabia'). Jeśli wyniki nie podają marki/modelu, zostaw puste. Jeżeli wyniki nie dotyczą tego numeru OEM, ustaw oemMatch=false. side = przód/tył/lewa/prawa (albo pusty), front = przód/tył, hand = lewa/prawa. Odpowiedz JSON: {\"part\":string,\"side\":string,\"front\":string,\"hand\":string,\"oemMatch\":boolean,\"brand\":string,\"model\":string,\"summary\":string}",
           },
           { role: "user", content: `Numer OEM: ${oem}\n\nWyniki wyszukiwania:\n${snippets}` },
         ],
@@ -148,14 +198,15 @@ export async function verifyOemOnline(oem: string): Promise<OemWebCheck | null> 
     );
     const front = parsed.front === "przód" || parsed.front === "tył" ? parsed.front : "";
     const hand = parsed.hand === "lewa" || parsed.hand === "prawa" ? parsed.hand : "";
+    const vehicle = vehicleFromResults(results);
     return {
       part: String(parsed.part ?? ""),
       side: String(parsed.side ?? ""),
       front,
       hand,
       oemMatch: Boolean(parsed.oemMatch),
-      brand: String(parsed.brand ?? ""),
-      model: String(parsed.model ?? ""),
+      brand: vehicle.brand || String(parsed.brand ?? ""),
+      model: vehicle.model || String(parsed.model ?? ""),
       summary: String(parsed.summary ?? ""),
     };
   } catch {

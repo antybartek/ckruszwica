@@ -8,7 +8,12 @@ export function titleCase(value: string, forceLower = false) {
     .split(/\s+/)
     .filter(Boolean)
     .map((word) => {
-      const lower = forceLower ? word.toLowerCase() : word.toLowerCase();
+      const hasDigit = /\d/.test(word);
+      const acronym = word.length <= 4 && word === word.toUpperCase() && /[A-Z]/.test(word);
+      if (!forceLower && (hasDigit || acronym)) {
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      }
+      const lower = word.toLowerCase();
       return lower.charAt(0).toUpperCase() + lower.slice(1);
     })
     .join(" ");

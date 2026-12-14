@@ -150,6 +150,7 @@ ZASADY:
 9. allegroCategoryPath: zaproponuj ścieżkę kategorii Allegro (tekstowo), np. "Części samochodowe > Oświetlenie > Reflektory".
 10. confidence: 0-1, Twoja pewność co do rozpoznania części i stanu.
 11. Nie zmyślaj faktów o zgodności z modelami, których nie widzisz. W razie wątpliwości pisz "do weryfikacji".
+12. Jeśli zdjęcie to głównie etykieta/naklejka/nadruk (a nie cała część), typ części ustal z napisów na etykiecie (np. "RADIO-SWING", "Radio CD", "DE2-633") — nie zgaduj po kształcie. Dla fabrycznych radioodtwarzaczy z CD używaj partName "Radio samochodowe CD/MP3", categoryKey "elektronika" i nie ustawiaj strony (sideFront/sideHand puste).
 
 Zwracasz wyłącznie JSON zgodny ze schematem.`;
 
