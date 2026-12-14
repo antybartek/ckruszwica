@@ -9,7 +9,7 @@ import { ProductGallery } from "@/components/storefront/product-gallery";
 
 interface ScanResult {
   id: string;
-  images: { originals: string[]; cutouts: string[] };
+  images: { originals: string[]; cutouts: (string | null)[] };
   analysis: {
     partName: string;
     title: string;
@@ -39,6 +39,7 @@ interface ScanResult {
   oemCheck: { found: boolean; count: number; example: string; front: string; hand: string; source: string } | null;
   oemWeb: { part: string; side: string; front: string; hand: string; oemMatch: boolean; brand: string; model: string; summary: string } | null;
   sideCorrectedFrom: { front: string; hand: string } | null;
+  usage?: { input: number; output: number };
 }
 
 const ALLEGRO_TAGS = new Set(["h1", "h2", "p", "ul", "ol", "li", "b"]);
@@ -83,7 +84,9 @@ export function AiProductCreator() {
   const [damageNotes, setDamageNotes] = useState("");
   const [attributes, setAttributes] = useState<{ label: string; value: string }[]>([]);
 
-  const images = result ? (result.images.cutouts.length ? result.images.cutouts : result.images.originals) : previews;
+  const images = result
+    ? result.images.originals.map((original, index) => result.images.cutouts[index] ?? original)
+    : previews;
 
   const addFiles = (list: FileList | File[]) => {
     const next = [...files, ...Array.from(list)].slice(0, 6);
@@ -297,6 +300,11 @@ export function AiProductCreator() {
                 {result.oemWeb && !result.oemWeb.oemMatch && (
                   <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] text-amber-900">
                     OEM niepotwierdzony w wyszukiwaniu
+                  </span>
+                )}
+                {result.usage && (
+                  <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 font-mono text-[10px] text-steel">
+                    AI: {result.usage.input}+{result.usage.output} tok
                   </span>
                 )}
                 {result.sideCorrectedFrom && (

@@ -150,8 +150,13 @@ ZASADY:
 
 Zwracasz wyłącznie JSON zgodny ze schematem.`;
 
+export interface PartAnalysisResult {
+  analysis: PartAnalysis;
+  usage?: { input: number; output: number };
+}
+
 /** Analiza wizyjna zdjęć części (GPT-5.x, structured output). */
-export async function analyzePartImages(images: PartImage[], notes = ""): Promise<PartAnalysis> {
+export async function analyzePartImages(images: PartImage[], notes = ""): Promise<PartAnalysisResult> {
   const key = openaiKey();
   if (!key) throw new Error("Brak OPENAI_API_KEY.");
 
@@ -184,9 +189,15 @@ Uzupełnij wszystkie pola formularza. Przy numerze OEM zachowaj ostrożność �
     });
 
     if (response.ok) {
-      const data = (await response.json()) as { choices: { message: { content: string } }[] };
+      const data = (await response.json()) as {
+        choices: { message: { content: string } }[];
+        usage?: { prompt_tokens?: number; completion_tokens?: number };
+      };
       const parsed = JSON.parse(data.choices[0]?.message?.content ?? "{}") as PartAnalysis;
-      return normalizeAnalysis(parsed);
+      return {
+        analysis: normalizeAnalysis(parsed),
+        usage: { input: Number(data.usage?.prompt_tokens ?? 0), output: Number(data.usage?.completion_tokens ?? 0) },
+      };
     }
 
     const body = await response.text();

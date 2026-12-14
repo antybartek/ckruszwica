@@ -11,8 +11,9 @@ export const maxDuration = 300;
 
 const MAX_FILES = 6;
 const MAX_BYTES = 12 * 1024 * 1024;
-const MAX_CUTOUTS = 4;
-const MAX_VISION = 4;
+// Optymalizacja kosztów: domyślnie wycinamy tło tylko ze zdjęcia głównego (pierwszego).
+const MAX_CUTOUTS = Math.max(0, Number(process.env.OPENAI_CUTOUT_MAX ?? 1));
+const MAX_VISION = Math.max(1, Number(process.env.OPENAI_VISION_MAX ?? 3));
 
 const EXTENSION: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -147,9 +148,13 @@ export async function POST(request: Request) {
     );
 
     let analysis: PartAnalysis;
+    let usage: { input: number; output: number } | undefined;
     let cutouts: (string | null)[];
     try {
-      [analysis, cutouts] = await Promise.all([analysisPromise, cutoutPromise]);
+      const [analysisResult, produced] = await Promise.all([analysisPromise, cutoutPromise]);
+      analysis = analysisResult.analysis;
+      usage = analysisResult.usage;
+      cutouts = saved.map((_, index) => produced[index] ?? null);
     } catch (error) {
       return NextResponse.json(
         { error: error instanceof Error ? error.message : "Nie udało się przeanalizować zdjęć." },
@@ -165,11 +170,16 @@ export async function POST(request: Request) {
 
     const price = estimatePrice(analysis);
 
-    // Weryfikacja OEM: nasz katalog (78k części) + wyszukiwanie w internecie (OpenAI web_search).
-    const [oemCheck, oemWeb] = await Promise.all([
-      Promise.resolve(analysis.oem ? verifyOem(analysis.oem) : null),
-      analysis.oem && process.env.OPENAI_WEB_VERIFY !== "false" ? verifyOemOnline(analysis.oem) : Promise.resolve(null),
-    ]);
+    // Weryfikacja OEM: najpierw nasz katalog (darmowe); web_search tylko gdy katalog nie podaje strony.
+    const oemCheck = analysis.oem ? verifyOem(analysis.oem) : null;
+    const webMode = (process.env.OPENAI_WEB_VERIFY ?? "auto").toLowerCase();
+    const catalogConfirmsSide = Boolean(oemCheck?.found && (oemCheck.front || oemCheck.hand));
+    const shouldUseWeb =
+      Boolean(analysis.oem) &&
+      webMode !== "off" &&
+      webMode !== "false" &&
+      (webMode === "always" || !catalogConfirmsSide);
+    const oemWeb = shouldUseWeb ? await verifyOemOnline(analysis.oem) : null;
 
     if (oemWeb) {
       if (!analysis.brand && oemWeb.brand) analysis.brand = oemWeb.brand;
@@ -216,13 +226,14 @@ export async function POST(request: Request) {
       id,
       images: {
         originals: saved.map((file) => file.url),
-        cutouts: cutouts.filter((url): url is string => Boolean(url)),
+        cutouts,
       },
       analysis,
       price,
       oemCheck,
       oemWeb,
       sideCorrectedFrom,
+      usage,
     });
   } catch (error) {
     return NextResponse.json(
