@@ -63,6 +63,7 @@ export function AiProductCreator() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
+  const [meta, setMeta] = useState<{ name: string; size: number; width: number; height: number }[]>([]);
   const [notes, setNotes] = useState("");
   const [oemHint, setOemHint] = useState("");
   const [scanning, setScanning] = useState(false);
@@ -90,10 +91,33 @@ export function AiProductCreator() {
 
   const images = result ? result.images.originals : previews;
 
+  const refreshMeta = async (next: File[]) => {
+    const entries = await Promise.all(
+      next.map(
+        (file) =>
+          new Promise<{ name: string; size: number; width: number; height: number }>((resolve) => {
+            const url = URL.createObjectURL(file);
+            const image = new Image();
+            image.onload = () => {
+              resolve({ name: file.name, size: file.size, width: image.naturalWidth, height: image.naturalHeight });
+              URL.revokeObjectURL(url);
+            };
+            image.onerror = () => {
+              resolve({ name: file.name, size: file.size, width: 0, height: 0 });
+              URL.revokeObjectURL(url);
+            };
+            image.src = url;
+          }),
+      ),
+    );
+    setMeta(entries);
+  };
+
   const addFiles = (list: FileList | File[]) => {
     const next = [...files, ...Array.from(list)].slice(0, 6);
     setFiles(next);
     setPreviews(next.map((file) => URL.createObjectURL(file)));
+    void refreshMeta(next);
     setSaved(null);
   };
 
@@ -101,6 +125,7 @@ export function AiProductCreator() {
     const next = files.filter((_, position) => position !== index);
     setFiles(next);
     setPreviews(next.map((file) => URL.createObjectURL(file)));
+    void refreshMeta(next);
   };
 
   const analyze = async () => {
@@ -238,6 +263,21 @@ export function AiProductCreator() {
             )}
           </div>
 
+          {meta.some((item) => item.width > 0 && Math.min(item.width, item.height) < 500) && (
+            <p className="mt-3 rounded-lg bg-amber-500/10 px-3 py-2 text-[11.5px] text-amber-900">
+              Uwaga: co najmniej jedno zdjęcie ma małą rozdzielczość (
+              {meta
+                .filter((item) => item.width > 0 && Math.min(item.width, item.height) < 500)
+                .map((item) => `${item.width}×${item.height}`)
+                .join(", ")}{" "}
+              px). AI może źle odczytać numery — użyj oryginalnych zdjęć, nie miniatur.
+            </p>
+          )}
+          {meta.length > 0 && (
+            <p className="mt-2 text-[10.5px] text-steel">
+              Wgrane pliki: {meta.map((item) => `${item.width}×${item.height} (${Math.max(1, Math.round(item.size / 1024))} KB)`).join(" · ")}
+            </p>
+          )}
           <label className="mt-3 block">
             <span className="mb-1 block text-[11px] font-medium text-steel">Numer OEM (opcjonalnie — jeśli znasz; nadpisuje odczyt ze zdjęcia)</span>
             <input
