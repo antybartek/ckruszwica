@@ -182,7 +182,7 @@ export async function verifyOemOnline(oem: string): Promise<OemWebCheck | null> 
           {
             role: "system",
             content:
-              "Jesteś asystentem części samochodowych. Ustalasz dane WYŁĄCZNIE z podanych wyników wyszukiwania — nie korzystaj z pamięci o numerze OEM. Markę i model auta przepisuj z wyników (np. 'VW Tiguan' → brand 'Volkswagen', model 'Tiguan'; 'Skoda Fabia' → 'Skoda', 'Fabia'). Jeśli wyniki nie podają marki/modelu, zostaw puste. Jeżeli wyniki nie dotyczą tego numeru OEM, ustaw oemMatch=false. side = przód/tył/lewa/prawa (albo pusty), front = przód/tył, hand = lewa/prawa. Odpowiedz JSON: {\"part\":string,\"side\":string,\"front\":string,\"hand\":string,\"oemMatch\":boolean,\"brand\":string,\"model\":string,\"summary\":string}",
+              "Jesteś asystentem części samochodowych. Ustalasz dane WYŁĄCZNIE z podanych wyników wyszukiwania — nie korzystaj z pamięci o numerze OEM. Markę i model auta przepisuj z wyników (np. 'VW Tiguan' → brand 'Volkswagen', model 'Tiguan'; 'Skoda Fabia' → 'Skoda', 'Fabia'). Jeśli wyniki nie podają marki/modelu, zostaw puste. Jeżeli wyniki nie dotyczą tego numeru OEM, ustaw oemMatch=false. Uwaga na tłumaczenia: 'AHM', 'Anhängermodul', 'Trailer Towing Control Module', 'module d'attelage', 'modul přívěsu' to MODUŁ HAKA (przyczepy) — nie nazywaj go modułem deski rozdzielczej. side = przód/tył/lewa/prawa (albo pusty), front = przód/tył, hand = lewa/prawa. Odpowiedz JSON: {\"part\":string,\"side\":string,\"front\":string,\"hand\":string,\"oemMatch\":boolean,\"brand\":string,\"model\":string,\"summary\":string}",
           },
           { role: "user", content: `Numer OEM: ${oem}\n\nWyniki wyszukiwania:\n${snippets}` },
         ],

@@ -76,9 +76,11 @@ const LEAF = {
   caliper: "Motoryzacja > Części samochodowe > Układ hamulcowy > Hamulce tarczowe > Zaciski",
   clutch: "Motoryzacja > Części samochodowe > Układ napędowy > Sprzęgła > Komplety sprzęgieł",
   gearbox: "Motoryzacja > Części samochodowe > Układ napędowy > Skrzynie biegów > Kompletne skrzynie",
+  trailerModule: "Motoryzacja > Wyposażenie i akcesoria samochodowe > Holowanie > Wiązki, gniazda",
 } as const;
 
 const RULES: [RegExp, keyof typeof LEAF][] = [
+  [/ahm|anhängermodul|anhangermodul|trailer|module d'attelage|modu[łl].*haka|modu[łl].*holow|modu[łl].*przyczep/i, "trailerModule"],
   [/radio|radioodtwarzacz|odtwarzacz|car audio|\bmp3\b|\bcd\b/i, "radio"],
   [/głośnik|glosnik|speaker/i, "speakers"],
   [/wzmacniacz/i, "amplifier"],
@@ -142,6 +144,7 @@ function storeCategoryFromPath(categoryPath: string): CategoryKey | undefined {
     return "zawieszenie";
   }
   if (categoryPath.includes("Chłodnice")) return "chlodnice";
+  if (categoryPath.includes("Holowanie")) return "elektronika";
   return undefined;
 }
 

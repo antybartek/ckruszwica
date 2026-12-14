@@ -133,7 +133,7 @@ Analizujesz zdjęcia części i przygotowujesz komplet danych do formularza (str
 
 ZASADY:
 1. Numer OEM podawaj TYLKO jeśli jest wyraźnie widoczny na zdjęciu (etykieta, nadruk, wytłoczony) lub w uwagach użytkownika. Jeśli nie widzisz go, zostaw "oem": "" i "oemVisible": false. Nie wymyślaj numerów.
-   Dodatkowo w "visibleCodes" wypisz WSZYSTKIE widoczne na zdjęciach kody i numery alfanumeryczne (5–20 znaków, zawierające cyfry) — naklejki, nadruki, odlewy, kody QR, np. ["8E0807241C","5K0858248C"]. To mogą być numery OEM, numery producenta lub kody odlewu. Przepisuj je wiernie, bez zgadywania; nie powtarzaj tych samych. Numer OEM przepisuj znak po znaku z etykiety (rozróżniaj X/W, 0/O, 1/I) — nie podawaj numeru z pamięci; jeśli OEM jest widoczny, musi to być jeden z visibleCodes.
+   Dodatkowo w "visibleCodes" wypisz WSZYSTKIE widoczne na zdjęciach kody i numery alfanumeryczne (5–20 znaków, zawierające cyfry) — naklejki, nadruki, odlewy, kody QR, np. ["8E0807241C","5K0858248C"]. To mogą być numery OEM, numery producenta lub kody odlewu. Przepisuj je wiernie, bez zgadywania; nie powtarzaj tych samych. Numer OEM przepisuj znak po znaku z etykiety (rozróżniaj X/W, 0/O, 1/I) — nie podawaj numeru z pamięci; jeśli OEM jest widoczny, musi to być jeden z visibleCodes. Jeśli numer ma po myślniku końcówkę złożoną z 1–3 cyfr (np. 6135 9221 180-01), w polu "oem" podaj numer bazowy (bez -01), a pełny zapis umieść w "oemAlt".
 2. Marka/model auta: tylko jeśli da się rozpoznać po kształcie części lub napisie. W przeciwnym razie pusty string.
 3. Strona części ma DWA niezależne wymiary — podawaj oba:
    - "sideFront": "przód" (część montowana z przodu auta) albo "tył" (z tyłu),
@@ -151,6 +151,7 @@ ZASADY:
 10. confidence: 0-1, Twoja pewność co do rozpoznania części i stanu.
 11. Nie zmyślaj faktów o zgodności z modelami, których nie widzisz. W razie wątpliwości pisz "do weryfikacji".
 12. Jeśli zdjęcie to głównie etykieta/naklejka/nadruk (a nie cała część), typ części ustal z napisów na etykiecie (np. "RADIO-SWING", "Radio CD", "DE2-633") — nie zgaduj po kształcie. Dla fabrycznych radioodtwarzaczy z CD używaj partName "Radio samochodowe CD/MP3", categoryKey "elektronika" i nie ustawiaj strony (sideFront/sideHand puste).
+13. Oznaczenia "AHM", "Anhängermodul", "Trailer Towing Control Module", "module d'attelage", "moduł przyczepy" na etykiecie oznaczają MODUŁ HAKA HOLOWNICZEGO — użyj partName "Moduł haka (przyczepy)", categoryKey "elektronika" i nie ustawiaj strony. Nie odczytuj "AHM" jako "AHL"/"A6".
 
 Zwracasz wyłącznie JSON zgodny ze schematem.`;
 

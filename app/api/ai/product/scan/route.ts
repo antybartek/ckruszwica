@@ -91,6 +91,19 @@ function editDistance(a: string, b: string) {
   return previous[b.length];
 }
 
+/** Numer z etykiety typu „6135 9221 180-01” (baza + rewizja) → bazowy OEM z oemAlt. */
+function preferBaseOemFromAlternatives(oem: string, alternatives: string[] | undefined): string {
+  const target = canonOem(oem);
+  const alts = (alternatives ?? []).map(canonOem);
+  const base = alts.find((alt) => {
+    if (!alt || alt.length < 8 || alt.length >= target.length) return false;
+    if (!target.startsWith(alt)) return false;
+    const suffix = target.slice(alt.length);
+    return /^\d{1,3}$/.test(suffix);
+  });
+  return base ?? oem;
+}
+
 /** Jeden znak różnicy (np. 8W→8X) poprawiamy na kod widoczny na etykiecie. */
 function correctOemFromVisibleCodes(oem: string, codes: string[] | undefined): string {
   const target = canonOem(oem);
@@ -115,6 +128,7 @@ function correctOemFromVisibleCodes(oem: string, codes: string[] | undefined): s
 const PART_NOISE = new Set([
   "przedni","przednia","przednie","tylny","tylna","tylne","lewy","lewa","lewe","prawy","prawa","prawe",
   "samochodowy","samochodowa","samochodowe","część","części","czesci","używany","używana","używane","delphi",
+  "moduł","modul","sterownik","sterujący","sterujacy","elektroniczny","elektryczny","element","urządzenie","urzadzenie","komputer",
 ]);
 
 function partKeywords(value: string) {
@@ -134,6 +148,9 @@ function partsConflict(analysisPart: string, webPart: string) {
 
 function webPartName(part: string) {
   const lower = part.toLowerCase();
+  if (/ahm|anhängermodul|anhangermodul|trailer|module d'attelage|modu[łl].*haka|modu[łl].*holow|modu[łl].*przyczep/.test(lower)) {
+    return "Moduł haka (przyczepy)";
+  }
   if (/nawigacj/.test(lower)) return "Nawigacja samochodowa";
   if (/radio|odtwarzacz|multimedia/.test(lower)) {
     return /cd/.test(lower) ? "Radio samochodowe CD/MP3" : "Radio samochodowe";
@@ -160,6 +177,7 @@ function webPartName(part: string) {
 function categoryFromPartText(text: string) {
   const lower = text.toLowerCase();
   if (/radio|nawigacj|multimedia|odtwarzacz|zmieniarka|wzmacniacz|\bcd\b|\bmp3\b/.test(lower)) return "elektronika";
+  if (/ahm|anhängermodul|anhangermodul|trailer|module d'attelage|modu[łl].*haka|modu[łl].*holow|modu[łl].*przyczep/.test(lower)) return "elektronika";
   if (/reflektor|lampa przednia|światło przednie/.test(lower)) return "reflektory";
   if (/lampa tylna|światło tylne|reflektor tyl/.test(lower)) return "lampy-tylne";
   if (/alternator/.test(lower)) return "alternatory";
@@ -374,11 +392,22 @@ export async function POST(request: Request) {
       analysis.oem = oemHint;
       oemFromUser = true;
     } else if (analysis.oem) {
-      const corrected = correctOemFromVisibleCodes(analysis.oem, analysis.visibleCodes);
-      if (corrected !== analysis.oem) {
+      let candidate = preferBaseOemFromAlternatives(analysis.oem, analysis.oemAlt);
+      if (candidate !== analysis.oem) {
         oemCorrectedFrom = analysis.oem;
-        analysis.oem = corrected;
       }
+      const corrected = correctOemFromVisibleCodes(candidate, analysis.visibleCodes);
+      if (corrected !== candidate) {
+        if (!oemCorrectedFrom) oemCorrectedFrom = candidate;
+        candidate = corrected;
+      }
+      analysis.oem = candidate;
+    }
+
+    // Etykieta „AHM 4R” = moduł haka — rozpoznajemy po napisie z etykiety.
+    if (/AHM/i.test((analysis.visibleCodes ?? []).join(" "))) {
+      analysis.partName = "Moduł haka (przyczepy)";
+      analysis.categoryKey = "elektronika";
     }
 
     // Jeśli model nie wskazał OEM, sprawdzamy odczytane kody w naszym katalogu (np. numer z naklejki).
@@ -478,6 +507,11 @@ export async function POST(request: Request) {
 
       // Weryfikacja OEM jest mocniejsza niż wizja: gdy model się pomylił (np. radio → reflektor),
       // nadpisz typ części i kategorię danymi z sieci.
+      if (oemWeb.oemMatch && oemWeb.part && /ahm|anhängermodul|anhangermodul|trailer|module d'attelage|modu[łl].*haka|modu[łl].*holow|modu[łl].*przyczep/i.test(oemWeb.part)) {
+        analysis.partName = "Moduł haka (przyczepy)";
+        analysis.categoryKey = "elektronika";
+      }
+
       if (oemWeb.oemMatch && oemWeb.part) {
         const generic = /do weryfikacji|^element /i.test(analysis.partName);
         const conflict = partsConflict(analysis.partName, oemWeb.part);

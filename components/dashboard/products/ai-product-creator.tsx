@@ -390,7 +390,7 @@ export function AiProductCreator() {
                 )}
                 {result.oemCorrectedFrom && (
                   <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] text-amber-900">
-                    OEM poprawiony z etykiety (z {result.oemCorrectedFrom})
+                    OEM poprawiony (było: {result.oemCorrectedFrom})
                   </span>
                 )}
                 {result.oemFromUser && (
