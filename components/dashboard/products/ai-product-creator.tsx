@@ -555,6 +555,13 @@ export function AiProductCreator() {
             <>
               <ProductGallery images={images} alt={title || result.analysis.partName} />
 
+              {meta.length > 0 && (
+                <p className="mt-2 text-[10.5px] text-steel">
+                  Źródło zdjęć: {meta.map((item) => `${item.width}×${item.height} px`).join(" · ")} — podgląd pokazuje
+                  dokładnie wgrane pliki, bez zmian.
+                </p>
+              )}
+
               <h3 className="mt-4 text-[17px] font-semibold leading-snug text-ink">{title || result.analysis.partName}</h3>
 
               <div className="mt-2 flex items-end gap-3">
