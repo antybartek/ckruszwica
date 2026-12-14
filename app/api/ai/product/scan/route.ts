@@ -6,7 +6,7 @@ import { queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 import { MAKES, MODELS } from "@/lib/catalog";
 import { applySideCorrection, sideFromText, sideLabel, type SideParts } from "@/lib/ai/side";
-import { buildVerifiedCopy, partTypeFromCatalogName, type VerifiedFacts } from "@/lib/ai/verified";
+import { buildVerifiedCopy, partTypeFromCatalogName, titleCase, type VerifiedFacts } from "@/lib/ai/verified";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -326,6 +326,19 @@ export async function POST(request: Request) {
     if (oemWeb) {
       if (!analysis.brand && oemWeb.brand) analysis.brand = oemWeb.brand;
       if (!analysis.model && oemWeb.model) analysis.model = oemWeb.model;
+
+      // W trybie bez katalogu: uzupełnij typ części z weryfikacji OEM i napraw „do weryfikacji” w tytule.
+      if (oemWeb.part && /do weryfikacji|^element /i.test(analysis.partName)) {
+        analysis.partName = titleCase(oemWeb.part.replace(/\//g, " "));
+      }
+      if (/do weryfikacji/i.test(analysis.title)) {
+        let rebuilt = [analysis.partName, analysis.sideHand, analysis.sideFront, analysis.brand, analysis.model, analysis.oem].filter(Boolean).join(" ").trim();
+        if (rebuilt.length > 75) {
+          rebuilt = [analysis.partName, analysis.brand, analysis.model, analysis.oem].filter(Boolean).join(" ").trim();
+        }
+        if (rebuilt.length > 75) rebuilt = rebuilt.slice(0, 75).trim();
+        if (rebuilt) analysis.title = rebuilt.charAt(0).toUpperCase() + rebuilt.slice(1);
+      }
     }
 
     // Katalog (OEM) ma pierwszeństwo przed wyszukiwaniem w sieci.
