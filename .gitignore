@@ -4,3 +4,4 @@ node_modules
 data/shoper
 *.tsbuildinfo
 .env.local
+public/uploads

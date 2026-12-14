@@ -1,0 +1,225 @@
+import type { CategoryKey } from "@/lib/types";
+
+const OPENAI_BASE = "https://api.openai.com/v1";
+
+export const OPENAI_VISION_MODEL = process.env.OPENAI_VISION_MODEL || "gpt-5.4";
+export const OPENAI_IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2.5-flare";
+
+export function openaiKey(): string {
+  return (process.env.OPENAI_API_KEY || "").trim();
+}
+
+export function openaiConfigured(): boolean {
+  return Boolean(openaiKey());
+}
+
+export interface PartImage {
+  dataUrl: string;
+}
+
+export interface PartAttribute {
+  label: string;
+  value: string;
+}
+
+export interface PartAnalysis {
+  partName: string;
+  title: string;
+  oem: string;
+  oemAlt: string[];
+  brand: string;
+  model: string;
+  yearRange: string;
+  color: string;
+  side: "lewa" | "prawa" | "przód" | "tył" | "";
+  conditionGrade: "A" | "B" | "C";
+  conditionNotes: string;
+  damageNotes: string[];
+  attributes: PartAttribute[];
+  shortDescription: string;
+  description: string;
+  allegroDescriptionHtml: string;
+  seoKeywords: string[];
+  categoryKey: CategoryKey;
+  allegroCategoryPath: string;
+  oemVisible: boolean;
+  confidence: number;
+}
+
+const ANALYSIS_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: [
+    "partName",
+    "title",
+    "oem",
+    "oemAlt",
+    "brand",
+    "model",
+    "yearRange",
+    "color",
+    "side",
+    "conditionGrade",
+    "conditionNotes",
+    "damageNotes",
+    "attributes",
+    "shortDescription",
+    "description",
+    "allegroDescriptionHtml",
+    "seoKeywords",
+    "categoryKey",
+    "allegroCategoryPath",
+    "oemVisible",
+    "confidence",
+  ],
+  properties: {
+    partName: { type: "string" },
+    title: { type: "string" },
+    oem: { type: "string" },
+    oemAlt: { type: "array", items: { type: "string" } },
+    brand: { type: "string" },
+    model: { type: "string" },
+    yearRange: { type: "string" },
+    color: { type: "string" },
+    side: { type: "string", enum: ["lewa", "prawa", "przód", "tył", ""] },
+    conditionGrade: { type: "string", enum: ["A", "B", "C"] },
+    conditionNotes: { type: "string" },
+    damageNotes: { type: "array", items: { type: "string" } },
+    attributes: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["label", "value"],
+        properties: { label: { type: "string" }, value: { type: "string" } },
+      },
+    },
+    shortDescription: { type: "string" },
+    description: { type: "string" },
+    allegroDescriptionHtml: { type: "string" },
+    seoKeywords: { type: "array", items: { type: "string" } },
+    categoryKey: {
+      type: "string",
+      enum: [
+        "reflektory",
+        "lampy-tylne",
+        "alternatory",
+        "rozruszniki",
+        "zderzaki",
+        "lusterka",
+        "turbo",
+        "elektronika",
+        "zawieszenie",
+        "chlodnice",
+        "inne",
+      ],
+    },
+    allegroCategoryPath: { type: "string" },
+    oemVisible: { type: "boolean" },
+    confidence: { type: "number" },
+  },
+} as const;
+
+const ANALYSIS_SYSTEM = `Jesteś ekspertem od używanych części samochodowych i asystentem sprzedawcy w polskim sklepie Części Kruszwica.
+Analizujesz zdjęcia części i przygotowujesz komplet danych do formularza (strona + Allegro).
+
+ZASADY:
+1. Numer OEM podawaj TYLKO jeśli jest wyraźnie widoczny na zdjęciu (etykieta, nadruk) lub w uwagach użytkownika. Jeśli nie widzisz go, zostaw "oem": "" i "oemVisible": false. Nie wymyślaj numerów.
+2. Marka/model auta: tylko jeśli da się rozpoznać po kształcie części lub napisie. W przeciwnym razie pusty string.
+3. Stan oceniasz na A/B/C, gdzie A = bardzo dobry (drobne ślady użytkowania), B = dobry (widoczne rysy/otarcia), C = do naprawy (uszkodzenia, brakujące elementy). Wypisz konkretne uszkodzenia w damageNotes (max 5).
+4. Tytuł oferty (pole "title"): maks. 70 znaków, po polsku, format: [CZĘŚĆ] [STRONA] [MARKA MODEL] [OEM jeśli znany]. Bez znaków specjalnych poza literami, cyframi, spacjami, myślnikiem i "/". Bez słów "super", "okazja".
+5. Opis na stronę (description): 3-4 akapity zwykłego tekstu po polsku, 600-1100 znaków, konkretnie: co to za część, do jakiego auta, stan, co w zestawie, wysyłka/zwroty. Bez emoji i bez list punktowanych.
+6. Opis Allegro (allegroDescriptionHtml): poprawny HTML, tylko tagi <p>, <ul>, <li>, <strong>, <h2>, <br/>. Sekcje: "Opis", "Dane techniczne" (lista paramaterów), "Stan", "Wysyłka i zwroty". Bez skryptów, linków zewnętrznych i stylów inline.
+7. Atrybuty (attributes): lista par etykieta/wartość typowych dla Allegro (np. Stan: Używany, Marka, Model, Rok produkcji, Numer katalogowy części, Strona zabudowy, Kolor, Typ części, Producent części). Używaj polskich nazw pól. Nie dodawaj pustych par.
+8. categoryKey wybierz z podanej listy (to nasza kategoria sklepowa): reflektory, lampy-tylne, alternatory, rozruszniki, zderzaki, lusterka, turbo, elektronika, zawieszenie, chlodnice, inne.
+9. allegroCategoryPath: zaproponuj ścieżkę kategorii Allegro (tekstowo), np. "Części samochodowe > Oświetlenie > Reflektory".
+10. confidence: 0-1, Twoja pewność co do rozpoznania części i stanu.
+11. Nie zmyślaj faktów o zgodności z modelami, których nie widzisz. W razie wątpliwości pisz "do weryfikacji".
+
+Zwracasz wyłącznie JSON zgodny ze schematem.`;
+
+/** Analiza wizyjna zdjęć części (GPT-5.x, structured output). */
+export async function analyzePartImages(images: PartImage[], notes = ""): Promise<PartAnalysis> {
+  const key = openaiKey();
+  if (!key) throw new Error("Brak OPENAI_API_KEY.");
+
+  const content: Array<Record<string, unknown>> = [
+    {
+      type: "text",
+      text: `Przeanalizuj zdjęcia części samochodowej (${images.length} szt.).
+Uwagi sprzedawcy: ${notes || "brak"}.
+Uzupełnij wszystkie pola formularza. Przy numerze OEM zachowaj ostrożność — podaj go tylko, gdy jest widoczny.`,
+    },
+    ...images.map((image) => ({ type: "image_url", image_url: { url: image.dataUrl, detail: "high" } })),
+  ];
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const response = await fetch(`${OPENAI_BASE}/chat/completions`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: OPENAI_VISION_MODEL,
+        messages: [
+          { role: "system", content: ANALYSIS_SYSTEM },
+          { role: "user", content },
+        ],
+        response_format: {
+          type: "json_schema",
+          json_schema: { name: "car_part_analysis", strict: true, schema: ANALYSIS_SCHEMA },
+        },
+      }),
+      signal: AbortSignal.timeout(120_000),
+    });
+
+    if (response.ok) {
+      const data = (await response.json()) as { choices: { message: { content: string } }[] };
+      const parsed = JSON.parse(data.choices[0]?.message?.content ?? "{}") as PartAnalysis;
+      return normalizeAnalysis(parsed);
+    }
+
+    const body = await response.text();
+    if (attempt === 1) throw new Error(`OpenAI analiza: HTTP ${response.status} ${body.slice(0, 300)}`);
+  }
+  throw new Error("OpenAI analiza: nie udało się uzyskać odpowiedzi.");
+}
+
+function normalizeAnalysis(value: PartAnalysis): PartAnalysis {
+  return {
+    ...value,
+    title: (value.title || "").slice(0, 75).trim(),
+    oem: (value.oem || "").trim().toUpperCase(),
+    oemAlt: (value.oemAlt || []).map((item) => item.trim().toUpperCase()).filter(Boolean).slice(0, 6),
+    confidence: Math.max(0, Math.min(1, Number(value.confidence) || 0)),
+  };
+}
+
+/** Usuwa tło zdjęcia (gpt-image, wyjście PNG z przezroczystością). Zwraca base64 PNG. */
+export async function removeBackground(image: { buffer: Buffer; mime: string }, prompt = ""): Promise<string> {
+  const key = openaiKey();
+  if (!key) throw new Error("Brak OPENAI_API_KEY.");
+
+  const form = new FormData();
+  form.append("model", OPENAI_IMAGE_MODEL);
+  form.append("image[]", new Blob([new Uint8Array(image.buffer)], { type: image.mime }), "part.jpg");
+  form.append(
+    "prompt",
+    `Usuń tło zdjęcia używanej części samochodowej. Zostaw część bez zmian (kształt, ślady użytkowania, proporcje), wycentruj ją na przezroczystym tle. Profesjonalne, równe oświetlenie jak w studiu. ${prompt}`.trim(),
+  );
+  form.append("background", "transparent");
+  form.append("size", "1024x1024");
+
+  const response = await fetch(`${OPENAI_BASE}/images/edits`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}` },
+    body: form,
+    signal: AbortSignal.timeout(180_000),
+  });
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(`OpenAI obraz: HTTP ${response.status} ${body.slice(0, 200)}`);
+  }
+  const data = (await response.json()) as { data?: { b64_json?: string }[] };
+  const b64 = data.data?.[0]?.b64_json;
+  if (!b64) throw new Error("OpenAI obraz: brak danych wyjściowych.");
+  return b64;
+}
