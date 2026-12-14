@@ -36,13 +36,18 @@ interface ScanResult {
   price: { suggested: number; min: number; max: number; count: number; basis: string } | null;
 }
 
+const ALLEGRO_TAGS = new Set(["h1", "h2", "p", "ul", "ol", "li", "b"]);
+
+/** Allegro w opisie dopuszcza tylko h1 h2 p ul ol li b — resztę usuwamy. */
 function sanitizeHtml(html: string) {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/\son\w+="[^"]*"/gi, "")
-    .replace(/\son\w+='[^']*'/gi, "")
-    .replace(/javascript:/gi, "");
+    .replace(/<\/?([a-zA-Z0-9]+)[^>]*>/g, (match, tag: string) => {
+      const name = tag.toLowerCase();
+      if (!ALLEGRO_TAGS.has(name)) return "";
+      return match.startsWith("</") ? `</${name}>` : `<${name}>`;
+    });
 }
 
 export function AiProductCreator() {
@@ -126,9 +131,16 @@ export function AiProductCreator() {
     }
   };
 
+  const titleWords = title.trim().split(/\s+/).filter(Boolean).length;
+  const titleInvalid = title.trim().length < 12 || title.trim().length > 75 || titleWords < 3;
+
   const save = async (publish: boolean) => {
     if (!result) return;
     setError(null);
+    if (titleInvalid) {
+      setError("Tytuł Allegro musi mieć 12–75 znaków i minimum 3 słowa.");
+      return;
+    }
     setSaving(true);
     try {
       const payload = {
@@ -267,7 +279,12 @@ export function AiProductCreator() {
                   onChange={(event) => setTitle(event.target.value)}
                   className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2 text-[12px] outline-none focus:border-ink/30"
                 />
-                <span className="mt-1 block text-right font-mono text-[10px] text-steel">{title.length}/75</span>
+                <span className="mt-1 flex items-center justify-between gap-2 text-[10px]">
+                  <span className={title && titleInvalid ? "text-rust" : "text-steel"}>
+                    {title && titleInvalid ? "Wymagane 12–75 znaków i minimum 3 słowa (zasady Allegro)." : ""}
+                  </span>
+                  <span className="font-mono text-steel">{title.length}/75</span>
+                </span>
               </label>
 
               <label>
