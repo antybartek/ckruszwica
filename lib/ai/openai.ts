@@ -32,6 +32,8 @@ export interface PartAnalysis {
   yearRange: string;
   color: string;
   side: "lewa" | "prawa" | "przód" | "tył" | "";
+  sideFront: "" | "przód" | "tył";
+  sideHand: "" | "lewa" | "prawa";
   conditionGrade: "A" | "B" | "C";
   conditionNotes: string;
   damageNotes: string[];
@@ -59,6 +61,8 @@ const ANALYSIS_SCHEMA = {
     "yearRange",
     "color",
     "side",
+    "sideFront",
+    "sideHand",
     "conditionGrade",
     "conditionNotes",
     "damageNotes",
@@ -82,6 +86,8 @@ const ANALYSIS_SCHEMA = {
     yearRange: { type: "string" },
     color: { type: "string" },
     side: { type: "string", enum: ["lewa", "prawa", "przód", "tył", ""] },
+    sideFront: { type: "string", enum: ["", "przód", "tył"] },
+    sideHand: { type: "string", enum: ["", "lewa", "prawa"] },
     conditionGrade: { type: "string", enum: ["A", "B", "C"] },
     conditionNotes: { type: "string" },
     damageNotes: { type: "array", items: { type: "string" } },
@@ -126,7 +132,12 @@ Analizujesz zdjęcia części i przygotowujesz komplet danych do formularza (str
 ZASADY:
 1. Numer OEM podawaj TYLKO jeśli jest wyraźnie widoczny na zdjęciu (etykieta, nadruk) lub w uwagach użytkownika. Jeśli nie widzisz go, zostaw "oem": "" i "oemVisible": false. Nie wymyślaj numerów.
 2. Marka/model auta: tylko jeśli da się rozpoznać po kształcie części lub napisie. W przeciwnym razie pusty string.
-3. Strona (pole "side"): "przód"/"tył" oznaczają stronę pojazdu (przód auta / tył auta), a "lewa"/"prawa" bok pojazdu. Wybierz JEDNĄ wartość na podstawie kształtu, oznaczeń i wiedzy o części. Np. belka zderzaka montowana z tyłu = "tył"; lampa prawa przednia = "prawa". Jeśli nie jesteś pewien, zostaw "" i obniż confidence — nie zgaduj.
+3. Strona części ma DWA niezależne wymiary — podawaj oba:
+   - "sideFront": "przód" (część montowana z przodu auta) albo "tył" (z tyłu),
+   - "sideHand": "lewa" albo "prawa" (bok auta).
+   Przykłady: lampa prawa przednia → sideFront="przód", sideHand="prawa"; belka zderzaka tylna → sideFront="tył", sideHand=""; lusterko lewe → sideFront="", sideHand="lewa".
+   W polu "side" wpisz wartość z sideHand, a jeśli brak — z sideFront.
+   Jeśli nie jesteś pewien któregoś wymiaru, zostaw "" i obniż confidence — nie zgaduj.
 4. Stan oceniasz na A/B/C, gdzie A = bardzo dobry (drobne ślady użytkowania), B = dobry (widoczne rysy/otarcia), C = do naprawy (uszkodzenia, brakujące elementy). Wypisz konkretne uszkodzenia w damageNotes (max 5).
 4. Tytuł oferty (pole "title"): 12–75 znaków i minimum 3 słowa, po polsku, format: [CZĘŚĆ] [STRONA] [MARKA MODEL] [OEM jeśli znany]. Tylko litery, cyfry, spacja i znaki - / . , ( ) : +. Bez słów "super", "okazja".
 5. Opis na stronę (description): 3-4 akapity zwykłego tekstu po polsku, 600-1100 znaków, konkretnie: co to za część, do jakiego auta, stan, co w zestawie, wysyłka/zwroty. Bez emoji i bez list punktowanych.
@@ -197,6 +208,8 @@ function normalizeAnalysis(value: PartAnalysis): PartAnalysis {
 export interface OemWebCheck {
   part: string;
   side: string;
+  front: "" | "przód" | "tył";
+  hand: "" | "lewa" | "prawa";
   oemMatch: boolean;
   brand: string;
   model: string;
@@ -214,8 +227,8 @@ export async function verifyOemOnline(oem: string): Promise<OemWebCheck | null> 
   const input = `Sprawdź w internecie numer OEM "${oem}" (części samochodowe, rynek polski).
 Ustal, jaka to część, do jakiego auta i czy numer się zgadza.
 Odpowiedz WYŁĄCZNIE JSON-em (bez komentarzy):
-{"part":"nazwa części po polsku","side":"przód|tył|lewa|prawa|","oemMatch":true,"brand":"marka","model":"model","summary":"krótkie uzasadnienie w 1 zdaniu"}
-Zasady: side wybierz tylko gdy wynika to z opisu części (np. belka zderzaka tylna = "tył"); oemMatch=false, jeśli numer nie został potwierdzony. Nie zgaduj.`;
+{"part":"nazwa części po polsku","front":"przód|tył|","hand":"lewa|prawa|","side":"przód|tył|lewa|prawa|","oemMatch":true,"brand":"marka","model":"model","summary":"krótkie uzasadnienie w 1 zdaniu"}
+Zasady: "front" to strona auta (przód/tył), "hand" to bok (lewa/prawa) — wypełniaj tylko gdy wynika to z opisu części (np. lampa prawa przednia = front:"przód", hand:"prawa"); "side" — preferuj hand, w braku front. oemMatch=false, jeśli numer nie został potwierdzony. Nie zgaduj.`;
 
   try {
     const response = await fetch(`${OPENAI_BASE}/responses`, {
@@ -237,9 +250,13 @@ Zasady: side wybierz tylko gdy wynika to z opisu części (np. belka zderzaka ty
     const end = text.lastIndexOf("}");
     if (start < 0 || end <= start) return null;
     const parsed = JSON.parse(text.slice(start, end + 1)) as Partial<OemWebCheck>;
+    const front = parsed.front === "przód" || parsed.front === "tył" ? parsed.front : "";
+    const hand = parsed.hand === "lewa" || parsed.hand === "prawa" ? parsed.hand : "";
     return {
       part: String(parsed.part ?? ""),
       side: String(parsed.side ?? ""),
+      front,
+      hand,
       oemMatch: Boolean(parsed.oemMatch),
       brand: String(parsed.brand ?? ""),
       model: String(parsed.model ?? ""),

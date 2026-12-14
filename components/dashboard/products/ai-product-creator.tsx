@@ -20,6 +20,8 @@ interface ScanResult {
     yearRange: string;
     color: string;
     side: "lewa" | "prawa" | "przód" | "tył" | "";
+    sideFront: "" | "przód" | "tył";
+    sideHand: "" | "lewa" | "prawa";
     conditionGrade: "A" | "B" | "C";
     conditionNotes: string;
     damageNotes: string[];
@@ -34,9 +36,9 @@ interface ScanResult {
     confidence: number;
   };
   price: { suggested: number; min: number; max: number; count: number; basis: string } | null;
-  oemCheck: { found: boolean; count: number; example: string; side: string; source: string } | null;
-  oemWeb: { part: string; side: string; oemMatch: boolean; brand: string; model: string; summary: string } | null;
-  sideCorrectedFrom: string | null;
+  oemCheck: { found: boolean; count: number; example: string; front: string; hand: string; source: string } | null;
+  oemWeb: { part: string; side: string; front: string; hand: string; oemMatch: boolean; brand: string; model: string; summary: string } | null;
+  sideCorrectedFrom: { front: string; hand: string } | null;
 }
 
 const ALLEGRO_TAGS = new Set(["h1", "h2", "p", "ul", "ol", "li", "b"]);
@@ -71,7 +73,8 @@ export function AiProductCreator() {
   const [model, setModel] = useState("");
   const [yearRange, setYearRange] = useState("");
   const [category, setCategory] = useState<CategoryKey>("inne");
-  const [side, setSide] = useState<"lewa" | "prawa" | "przód" | "tył" | "">("");
+  const [sideFront, setSideFront] = useState<"" | "przód" | "tył">("");
+  const [sideHand, setSideHand] = useState<"" | "lewa" | "prawa">("");
   const [color, setColor] = useState("");
   const [grade, setGrade] = useState<ConditionGrade>("B");
   const [price, setPrice] = useState("");
@@ -119,7 +122,8 @@ export function AiProductCreator() {
       setModel(a.model);
       setYearRange(a.yearRange);
       setCategory(a.categoryKey);
-      setSide(a.side);
+      setSideFront(a.sideFront || (a.side === "przód" || a.side === "tył" ? a.side : ""));
+      setSideHand(a.sideHand || (a.side === "lewa" || a.side === "prawa" ? a.side : ""));
       setColor(a.color);
       setGrade(a.conditionGrade);
       setPrice(String(data.price?.suggested ?? ""));
@@ -157,7 +161,7 @@ export function AiProductCreator() {
         category,
         price: Number(price),
         conditionGrade: grade,
-        side: side || null,
+        side: sideHand || sideFront || null,
         color: color.trim() || null,
         damageNotes: damageNotes.split(";").map((item) => item.trim()).filter(Boolean),
         specs: attributes.filter((item) => item.label.trim() && item.value.trim()),
@@ -284,7 +288,10 @@ export function AiProductCreator() {
                 )}
                 {result.oemWeb?.oemMatch && (
                   <span className="rounded-full bg-moss-soft px-2 py-0.5 text-[10.5px] text-moss">
-                    OEM potwierdzony w sieci: {result.oemWeb.part || "część"} {result.oemWeb.side ? `(${result.oemWeb.side})` : ""}
+                    OEM potwierdzony w sieci: {result.oemWeb.part || "część"}
+                    {[result.oemWeb.hand, result.oemWeb.front].filter(Boolean).length > 0
+                      ? ` (${[result.oemWeb.hand, result.oemWeb.front].filter(Boolean).join(" ")})`
+                      : ""}
                   </span>
                 )}
                 {result.oemWeb && !result.oemWeb.oemMatch && (
@@ -294,7 +301,8 @@ export function AiProductCreator() {
                 )}
                 {result.sideCorrectedFrom && (
                   <span className="rounded-full bg-ocean-soft px-2 py-0.5 text-[10.5px] text-ocean">
-                    strona skorygowana: {result.sideCorrectedFrom || "?"} → {result.analysis.side} (katalog)
+                    strona skorygowana: {[result.sideCorrectedFrom.hand, result.sideCorrectedFrom.front].filter(Boolean).join(" ") || "?"} →{" "}
+                    {[result.analysis.sideHand, result.analysis.sideFront].filter(Boolean).join(" ") || "?"} (katalog/sieć)
                   </span>
                 )}
               </span>
@@ -363,14 +371,19 @@ export function AiProductCreator() {
                 </select>
               </label>
               <label>
-                <span className="mb-1 block text-[11px] font-medium text-steel">Strona zabudowy</span>
-                <select value={side} onChange={(event) => setSide(event.target.value as typeof side)} className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2 text-[12px] outline-none focus:border-ink/30">
-                  <option value="">—</option>
-                  <option value="lewa">lewa</option>
-                  <option value="prawa">prawa</option>
-                  <option value="przód">przód</option>
-                  <option value="tył">tył</option>
-                </select>
+                <span className="mb-1 block text-[11px] font-medium text-steel">Strona zabudowy (przód/tył) i bok (lewa/prawa)</span>
+                <div className="grid grid-cols-2 gap-2">
+                  <select value={sideFront} onChange={(event) => setSideFront(event.target.value as typeof sideFront)} className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2 text-[12px] outline-none focus:border-ink/30">
+                    <option value="">strona —</option>
+                    <option value="przód">przód</option>
+                    <option value="tył">tył</option>
+                  </select>
+                  <select value={sideHand} onChange={(event) => setSideHand(event.target.value as typeof sideHand)} className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2 text-[12px] outline-none focus:border-ink/30">
+                    <option value="">bok —</option>
+                    <option value="lewa">lewa</option>
+                    <option value="prawa">prawa</option>
+                  </select>
+                </div>
               </label>
 
               <label>

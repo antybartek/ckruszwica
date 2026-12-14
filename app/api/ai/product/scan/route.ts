@@ -4,6 +4,7 @@ import path from "node:path";
 import { analyzePartImages, openaiConfigured, removeBackground, verifyOemOnline, type PartAnalysis } from "@/lib/ai/openai";
 import { queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
+import { applySideCorrection, sideFromText, sideLabel, type SideParts } from "@/lib/ai/side";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -30,42 +31,42 @@ function priceStats(prices: number[]) {
   };
 }
 
-type Side = PartAnalysis["side"];
-
-function sideFromText(text: string): Side {
-  const value = text.toLowerCase();
-  const rear = /(^|\W)ty[lł](?=\W|$)|tyln/.test(value);
-  const front = /(^|\W)prz[oó]d(?=\W|$)|przedni/.test(value);
-  const left = /lew/.test(value);
-  const right = /praw/.test(value);
-  if (rear && !front) return "tył";
-  if (front && !rear) return "przód";
-  if (left && !right) return "lewa";
-  if (right && !left) return "prawa";
-  return "";
-}
-
 interface OemCheck {
   found: boolean;
   count: number;
   example: string;
-  side: Side;
+  front: SideParts["front"];
+  hand: SideParts["hand"];
   source: string;
 }
 
-/** Sprawdza numer OEM w naszym katalogu (78k części z Shopera) i próbuje potwierdzić stronę części. */
+/** Sprawdza numer OEM w naszym katalogu (78k części z Shopera) i wyciąga stronę/bok części. */
 function verifyOem(oem: string): OemCheck {
   const result = queryShoperCatalog({ q: oem, pageSize: 30 });
   const matches = result.items.filter(
-    (item) => item.code.toUpperCase() === oem || item.name.toUpperCase().includes(oem) || Object.values(item.attrs).some((value) => value.toUpperCase().includes(oem)),
+    (item) =>
+      item.code.toUpperCase() === oem ||
+      item.name.toUpperCase().includes(oem) ||
+      Object.values(item.attrs).some((value) => value.toUpperCase().includes(oem)),
   );
-  if (matches.length === 0) return { found: false, count: 0, example: "", side: "", source: "katalog Shoper" };
+  if (matches.length === 0) return { found: false, count: 0, example: "", front: "", hand: "", source: "katalog Shoper" };
 
-  const sides = matches
-    .map((item) => sideFromText(item.attrs["Strona zabudowy"] ?? "") || sideFromText(item.name))
-    .filter(Boolean);
-  const side = sides[0] ?? "";
-  return { found: true, count: matches.length, example: matches[0].name, side, source: "katalog Shoper" };
+  const parsed = matches
+    .map((item) => {
+      const fromAttr = sideFromText(item.attrs["Strona zabudowy"] ?? "");
+      const fromName = sideFromText(item.name);
+      return { front: fromAttr.front || fromName.front, hand: fromAttr.hand || fromName.hand };
+    })
+    .filter((parts) => parts.front || parts.hand);
+
+  return {
+    found: true,
+    count: matches.length,
+    example: matches[0].name,
+    front: parsed[0]?.front ?? "",
+    hand: parsed[0]?.hand ?? "",
+    source: "katalog Shoper",
+  };
 }
 
 function estimatePrice(analysis: PartAnalysis) {
@@ -156,6 +157,12 @@ export async function POST(request: Request) {
       );
     }
 
+    // spójność: sideFront / sideHand na podstawie "side" (gdy model nie wypełnił nowych pól)
+    if (analysis.side === "przód" || analysis.side === "tył") analysis.sideFront = analysis.side;
+    if (analysis.side === "lewa" || analysis.side === "prawa") analysis.sideHand = analysis.side;
+    analysis.side = analysis.sideHand || analysis.sideFront || "";
+    if (!analysis.side) analysis.side = "";
+
     const price = estimatePrice(analysis);
 
     // Weryfikacja OEM: nasz katalog (78k części) + wyszukiwanie w internecie (OpenAI web_search).
@@ -169,21 +176,38 @@ export async function POST(request: Request) {
       if (!analysis.model && oemWeb.model) analysis.model = oemWeb.model;
     }
 
-    const webSide = ["lewa", "prawa", "przód", "tył"].includes(oemWeb?.side ?? "") ? (oemWeb!.side as Side) : "";
-    const verifiedSide = webSide || oemCheck?.side || "";
+    const verified: SideParts = {
+      front: oemWeb?.front || oemCheck?.front || "",
+      hand: oemWeb?.hand || oemCheck?.hand || "",
+    };
 
-    let sideCorrectedFrom: Side | null = null;
-    if (verifiedSide && verifiedSide !== analysis.side) {
-      sideCorrectedFrom = analysis.side;
-      const from = analysis.side;
-      const to = verifiedSide;
-      analysis.side = to;
-      if (from && to) {
-        analysis.title = analysis.title.replace(new RegExp(from, "gi"), to);
-        analysis.allegroDescriptionHtml = analysis.allegroDescriptionHtml.replace(new RegExp(from, "gi"), to);
-        analysis.description = analysis.description.replace(new RegExp(from, "gi"), to);
+    // Co model podał jako "side" mapujemy na brakujący wymiar.
+    const current: SideParts = {
+      front: analysis.sideFront || (analysis.side === "przód" || analysis.side === "tył" ? analysis.side : ""),
+      hand: analysis.sideHand || (analysis.side === "lewa" || analysis.side === "prawa" ? analysis.side : ""),
+    };
+
+    const corrected: SideParts = {
+      front: verified.front || current.front,
+      hand: verified.hand || current.hand,
+    };
+    const sideCorrectedFrom: SideParts | null =
+      corrected.front !== current.front || corrected.hand !== current.hand ? current : null;
+
+    if (sideCorrectedFrom) {
+      analysis.title = applySideCorrection(analysis.title, current, corrected);
+      analysis.description = applySideCorrection(analysis.description, current, corrected);
+      analysis.allegroDescriptionHtml = applySideCorrection(analysis.allegroDescriptionHtml, current, corrected);
+      analysis.shortDescription = applySideCorrection(analysis.shortDescription, current, corrected);
+      analysis.sideFront = corrected.front;
+      analysis.sideHand = corrected.hand;
+      analysis.side = corrected.hand || corrected.front;
+      const label = sideLabel(corrected);
+      if (label) {
         analysis.attributes = analysis.attributes.map((attribute) =>
-          attribute.label.toLowerCase().includes("strona") ? { ...attribute, value: to } : attribute,
+          attribute.label.toLowerCase().includes("strona")
+            ? { ...attribute, value: label }
+            : attribute,
         );
       }
     }
