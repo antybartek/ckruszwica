@@ -126,7 +126,8 @@ Analizujesz zdjęcia części i przygotowujesz komplet danych do formularza (str
 ZASADY:
 1. Numer OEM podawaj TYLKO jeśli jest wyraźnie widoczny na zdjęciu (etykieta, nadruk) lub w uwagach użytkownika. Jeśli nie widzisz go, zostaw "oem": "" i "oemVisible": false. Nie wymyślaj numerów.
 2. Marka/model auta: tylko jeśli da się rozpoznać po kształcie części lub napisie. W przeciwnym razie pusty string.
-3. Stan oceniasz na A/B/C, gdzie A = bardzo dobry (drobne ślady użytkowania), B = dobry (widoczne rysy/otarcia), C = do naprawy (uszkodzenia, brakujące elementy). Wypisz konkretne uszkodzenia w damageNotes (max 5).
+3. Strona (pole "side"): "przód"/"tył" oznaczają stronę pojazdu (przód auta / tył auta), a "lewa"/"prawa" bok pojazdu. Wybierz JEDNĄ wartość na podstawie kształtu, oznaczeń i wiedzy o części. Np. belka zderzaka montowana z tyłu = "tył"; lampa prawa przednia = "prawa". Jeśli nie jesteś pewien, zostaw "" i obniż confidence — nie zgaduj.
+4. Stan oceniasz na A/B/C, gdzie A = bardzo dobry (drobne ślady użytkowania), B = dobry (widoczne rysy/otarcia), C = do naprawy (uszkodzenia, brakujące elementy). Wypisz konkretne uszkodzenia w damageNotes (max 5).
 4. Tytuł oferty (pole "title"): 12–75 znaków i minimum 3 słowa, po polsku, format: [CZĘŚĆ] [STRONA] [MARKA MODEL] [OEM jeśli znany]. Tylko litery, cyfry, spacja i znaki - / . , ( ) : +. Bez słów "super", "okazja".
 5. Opis na stronę (description): 3-4 akapity zwykłego tekstu po polsku, 600-1100 znaków, konkretnie: co to za część, do jakiego auta, stan, co w zestawie, wysyłka/zwroty. Bez emoji i bez list punktowanych.
 6. Opis Allegro (allegroDescriptionHtml): HTML zgodny z zasadami Allegro — dozwolone WYŁĄCZNIE tagi <h1>, <h2>, <p>, <ul>, <ol>, <li>, <b> (małe litery). Maksymalnie 100 sekcji i 40 000 bajtów. Sekcje: "Opis", "Dane techniczne" (lista parametrów), "Stan", "Wysyłka i zwroty". Bez skryptów, linków zewnętrznych, stylów inline, bez <br> i <strong> (używaj <b>).
@@ -191,6 +192,62 @@ function normalizeAnalysis(value: PartAnalysis): PartAnalysis {
     oemAlt: (value.oemAlt || []).map((item) => item.trim().toUpperCase()).filter(Boolean).slice(0, 6),
     confidence: Math.max(0, Math.min(1, Number(value.confidence) || 0)),
   };
+}
+
+export interface OemWebCheck {
+  part: string;
+  side: string;
+  oemMatch: boolean;
+  brand: string;
+  model: string;
+  summary: string;
+}
+
+/**
+ * Weryfikacja numeru OEM w internecie (OpenAI Responses API + web_search).
+ * Zwraca null, gdy nie udało się nic ustalić — wtedy decyduje katalog/model.
+ */
+export async function verifyOemOnline(oem: string): Promise<OemWebCheck | null> {
+  const key = openaiKey();
+  if (!key || !oem) return null;
+
+  const input = `Sprawdź w internecie numer OEM "${oem}" (części samochodowe, rynek polski).
+Ustal, jaka to część, do jakiego auta i czy numer się zgadza.
+Odpowiedz WYŁĄCZNIE JSON-em (bez komentarzy):
+{"part":"nazwa części po polsku","side":"przód|tył|lewa|prawa|","oemMatch":true,"brand":"marka","model":"model","summary":"krótkie uzasadnienie w 1 zdaniu"}
+Zasady: side wybierz tylko gdy wynika to z opisu części (np. belka zderzaka tylna = "tył"); oemMatch=false, jeśli numer nie został potwierdzony. Nie zgaduj.`;
+
+  try {
+    const response = await fetch(`${OPENAI_BASE}/responses`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: OPENAI_VISION_MODEL, input, tools: [{ type: "web_search" }] }),
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as {
+      output?: { type?: string; content?: { type?: string; text?: string }[] }[];
+    };
+    const text =
+      data.output
+        ?.filter((item) => item.type === "message")
+        .flatMap((item) => item.content ?? [])
+        .find((part) => part.type === "output_text")?.text ?? "";
+    const start = text.indexOf("{");
+    const end = text.lastIndexOf("}");
+    if (start < 0 || end <= start) return null;
+    const parsed = JSON.parse(text.slice(start, end + 1)) as Partial<OemWebCheck>;
+    return {
+      part: String(parsed.part ?? ""),
+      side: String(parsed.side ?? ""),
+      oemMatch: Boolean(parsed.oemMatch),
+      brand: String(parsed.brand ?? ""),
+      model: String(parsed.model ?? ""),
+      summary: String(parsed.summary ?? ""),
+    };
+  } catch {
+    return null;
+  }
 }
 
 /** Usuwa tło zdjęcia (gpt-image, wyjście PNG z przezroczystością). Zwraca base64 PNG. */

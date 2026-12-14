@@ -34,6 +34,9 @@ interface ScanResult {
     confidence: number;
   };
   price: { suggested: number; min: number; max: number; count: number; basis: string } | null;
+  oemCheck: { found: boolean; count: number; example: string; side: string; source: string } | null;
+  oemWeb: { part: string; side: string; oemMatch: boolean; brand: string; model: string; summary: string } | null;
+  sideCorrectedFrom: string | null;
 }
 
 const ALLEGRO_TAGS = new Set(["h1", "h2", "p", "ul", "ol", "li", "b"]);
@@ -265,8 +268,35 @@ export function AiProductCreator() {
           <section className="rounded-2xl border border-ink/8 bg-white/80 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-[13px] font-semibold">2. Dane z analizy — sprawdź i popraw</h2>
-              <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-[10.5px] text-steel">
-                pewność {Math.round(result.analysis.confidence * 100)}% · OEM {result.analysis.oemVisible ? "widoczny" : "nieczytelny"}
+              <span className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-[10.5px] text-steel">
+                  pewność {Math.round(result.analysis.confidence * 100)}% · OEM {result.analysis.oemVisible ? "widoczny" : "nieczytelny"}
+                </span>
+                {result.oemCheck?.found && (
+                  <span className="rounded-full bg-moss-soft px-2 py-0.5 text-[10.5px] text-moss">
+                    OEM potwierdzony w katalogu ({result.oemCheck.count})
+                  </span>
+                )}
+                {result.oemCheck && !result.oemCheck.found && (
+                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] text-amber-900">
+                    OEM nieznaleziony w katalogu — zweryfikuj
+                  </span>
+                )}
+                {result.oemWeb?.oemMatch && (
+                  <span className="rounded-full bg-moss-soft px-2 py-0.5 text-[10.5px] text-moss">
+                    OEM potwierdzony w sieci: {result.oemWeb.part || "część"} {result.oemWeb.side ? `(${result.oemWeb.side})` : ""}
+                  </span>
+                )}
+                {result.oemWeb && !result.oemWeb.oemMatch && (
+                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] text-amber-900">
+                    OEM niepotwierdzony w wyszukiwaniu
+                  </span>
+                )}
+                {result.sideCorrectedFrom && (
+                  <span className="rounded-full bg-ocean-soft px-2 py-0.5 text-[10.5px] text-ocean">
+                    strona skorygowana: {result.sideCorrectedFrom || "?"} → {result.analysis.side} (katalog)
+                  </span>
+                )}
               </span>
             </div>
 
