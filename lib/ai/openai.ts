@@ -3,7 +3,6 @@ import type { CategoryKey } from "@/lib/types";
 const OPENAI_BASE = "https://api.openai.com/v1";
 
 export const OPENAI_VISION_MODEL = process.env.OPENAI_VISION_MODEL || "gpt-5.4";
-export const OPENAI_IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2.5-flare";
 
 export function openaiKey(): string {
   return (process.env.OPENAI_API_KEY || "").trim();
@@ -281,35 +280,4 @@ Zasady: "front" to strona auta (przód/tył), "hand" to bok (lewa/prawa) — wyp
   } catch {
     return null;
   }
-}
-
-/** Usuwa tło zdjęcia (gpt-image, wyjście PNG z przezroczystością). Zwraca base64 PNG. */
-export async function removeBackground(image: { buffer: Buffer; mime: string }, prompt = ""): Promise<string> {
-  const key = openaiKey();
-  if (!key) throw new Error("Brak OPENAI_API_KEY.");
-
-  const form = new FormData();
-  form.append("model", OPENAI_IMAGE_MODEL);
-  form.append("image[]", new Blob([new Uint8Array(image.buffer)], { type: image.mime }), "part.jpg");
-  form.append(
-    "prompt",
-    `Usuń tło zdjęcia używanej części samochodowej. Zostaw część bez zmian (kształt, ślady użytkowania, proporcje), wycentruj ją na przezroczystym tle. Profesjonalne, równe oświetlenie jak w studiu. ${prompt}`.trim(),
-  );
-  form.append("background", "transparent");
-  form.append("size", "1024x1024");
-
-  const response = await fetch(`${OPENAI_BASE}/images/edits`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}` },
-    body: form,
-    signal: AbortSignal.timeout(180_000),
-  });
-  if (!response.ok) {
-    const body = await response.text();
-    throw new Error(`OpenAI obraz: HTTP ${response.status} ${body.slice(0, 200)}`);
-  }
-  const data = (await response.json()) as { data?: { b64_json?: string }[] };
-  const b64 = data.data?.[0]?.b64_json;
-  if (!b64) throw new Error("OpenAI obraz: brak danych wyjściowych.");
-  return b64;
 }

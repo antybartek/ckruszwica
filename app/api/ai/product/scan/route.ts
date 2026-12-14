@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { analyzePartImages, openaiConfigured, removeBackground, verifyOemOnline, type PartAnalysis } from "@/lib/ai/openai";
+import { analyzePartImages, openaiConfigured, verifyOemOnline, type PartAnalysis } from "@/lib/ai/openai";
 import { queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 import { MAKES, MODELS } from "@/lib/catalog";
@@ -12,8 +12,7 @@ export const maxDuration = 300;
 
 const MAX_FILES = 6;
 const MAX_BYTES = 12 * 1024 * 1024;
-// Optymalizacja kosztów: domyślnie wycinamy tło tylko ze zdjęcia głównego (pierwszego).
-const MAX_CUTOUTS = Math.max(0, Number(process.env.OPENAI_CUTOUT_MAX ?? 1));
+// Usuwanie tła przez OpenAI zostało wyłączone — edytowało zdjęcia i przekłamywało numery OEM.
 const MAX_VISION = Math.max(1, Number(process.env.OPENAI_VISION_MAX ?? 6));
 
 const EXTENSION: Record<string, string> = {
@@ -181,28 +180,12 @@ export async function POST(request: Request) {
 
     const visionUrls = saved.slice(0, MAX_VISION).map((file) => `data:${file.mime};base64,${file.buffer.toString("base64")}`);
 
-    const analysisPromise = analyzePartImages(visionUrls.map((dataUrl) => ({ dataUrl })), notes);
-    const cutoutPromise = Promise.all(
-      saved.slice(0, MAX_CUTOUTS).map(async (file, index) => {
-        try {
-          const b64 = await removeBackground({ buffer: file.buffer, mime: file.mime });
-          const name = `cutout-${index + 1}.png`;
-          await writeFile(path.join(dir, name), Buffer.from(b64, "base64"));
-          return `/api/uploads/ai/${id}/${name}`;
-        } catch {
-          return null;
-        }
-      }),
-    );
-
     let analysis: PartAnalysis;
     let usage: { input: number; output: number } | undefined;
-    let cutouts: (string | null)[];
     try {
-      const [analysisResult, produced] = await Promise.all([analysisPromise, cutoutPromise]);
+      const analysisResult = await analyzePartImages(visionUrls.map((dataUrl) => ({ dataUrl })), notes);
       analysis = analysisResult.analysis;
       usage = analysisResult.usage;
-      cutouts = saved.map((_, index) => produced[index] ?? null);
     } catch (error) {
       return NextResponse.json(
         { error: error instanceof Error ? error.message : "Nie udało się przeanalizować zdjęć." },
@@ -300,10 +283,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       id,
-      images: {
-        originals: saved.map((file) => file.url),
-        cutouts,
-      },
+      images: { originals: saved.map((file) => file.url) },
       analysis,
       price,
       oemCheck,

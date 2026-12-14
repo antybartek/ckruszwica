@@ -9,7 +9,7 @@ import { ProductGallery } from "@/components/storefront/product-gallery";
 
 interface ScanResult {
   id: string;
-  images: { originals: string[]; cutouts: (string | null)[] };
+  images: { originals: string[] };
   analysis: {
     partName: string;
     title: string;
@@ -88,9 +88,7 @@ export function AiProductCreator() {
   const [damageNotes, setDamageNotes] = useState("");
   const [attributes, setAttributes] = useState<{ label: string; value: string }[]>([]);
 
-  const images = result
-    ? result.images.originals.map((original, index) => result.images.cutouts[index] ?? original)
-    : previews;
+  const images = result ? result.images.originals : previews;
 
   const addFiles = (list: FileList | File[]) => {
     const next = [...files, ...Array.from(list)].slice(0, 6);
@@ -199,7 +197,7 @@ export function AiProductCreator() {
         <section className="rounded-2xl border border-ink/8 bg-white/80 p-4">
           <h2 className="text-[13px] font-semibold">1. Zdjęcia</h2>
           <p className="mt-0.5 text-[11.5px] text-steel">
-            Dodaj 2–6 zdjęć części (przód, tył, etykieta z numerem, uszkodzenia). OpenAI usunie tło i odczyta dane.
+            Dodaj 2–6 zdjęć części (przód, tył, etykieta z numerem, uszkodzenia). OpenAI przeanalizuje zdjęcia i odczyta dane — bez edycji i bez usuwania tła.
           </p>
 
           <input
@@ -268,7 +266,7 @@ export function AiProductCreator() {
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink px-4 text-[12px] font-semibold text-paper disabled:opacity-50"
             >
               {scanning ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Sparkles className="size-4" aria-hidden="true" />}
-              {scanning ? "Analizuję… (usuwanie tła + odczyt)" : "Analizuj zdjęcia"}
+              {scanning ? "Analizuję zdjęcia…" : "Analizuj zdjęcia"}
             </button>
             {scanning && <span className="text-[11.5px] text-steel">To może zająć 20–90 sekund…</span>}
           </div>
