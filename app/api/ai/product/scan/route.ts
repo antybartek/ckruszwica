@@ -14,7 +14,7 @@ const MAX_FILES = 6;
 const MAX_BYTES = 12 * 1024 * 1024;
 // Optymalizacja kosztów: domyślnie wycinamy tło tylko ze zdjęcia głównego (pierwszego).
 const MAX_CUTOUTS = Math.max(0, Number(process.env.OPENAI_CUTOUT_MAX ?? 1));
-const MAX_VISION = Math.max(1, Number(process.env.OPENAI_VISION_MAX ?? 3));
+const MAX_VISION = Math.max(1, Number(process.env.OPENAI_VISION_MAX ?? 6));
 
 const EXTENSION: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -157,6 +157,7 @@ export async function POST(request: Request) {
     const form = await request.formData();
     const files = form.getAll("images").filter((entry): entry is File => entry instanceof File && entry.size > 0);
     const notes = String(form.get("notes") ?? "").slice(0, 600);
+    const oemHint = String(form.get("oemHint") ?? "").trim().toUpperCase().slice(0, 30);
 
     if (files.length === 0) return NextResponse.json({ error: "Dodaj przynajmniej jedno zdjęcie." }, { status: 400 });
     if (files.length > MAX_FILES) return NextResponse.json({ error: `Maksymalnie ${MAX_FILES} zdjęć na raz.` }, { status: 400 });
@@ -214,6 +215,30 @@ export async function POST(request: Request) {
     if (analysis.side === "lewa" || analysis.side === "prawa") analysis.sideHand = analysis.side;
     analysis.side = analysis.sideHand || analysis.sideFront || "";
     if (!analysis.side) analysis.side = "";
+
+    // OEM z formularza jest nadrzędny wobec odczytu ze zdjęcia.
+    let oemFromUser = false;
+    if (oemHint) {
+      analysis.oem = oemHint;
+      oemFromUser = true;
+    }
+
+    // Jeśli model nie wskazał OEM, sprawdzamy odczytane kody w naszym katalogu (np. numer z naklejki).
+    let oemFromCodes = false;
+    if (!analysis.oem && (analysis.visibleCodes?.length ?? 0) > 0) {
+      for (const code of analysis.visibleCodes) {
+        const candidate = verifyOem(code);
+        if (candidate.found) {
+          analysis.oem = code.toUpperCase();
+          oemFromCodes = true;
+          break;
+        }
+      }
+    }
+    if (analysis.oem && !analysis.title.toUpperCase().includes(analysis.oem)) {
+      const candidateTitle = `${analysis.title} ${analysis.oem}`.trim();
+      if (candidateTitle.length <= 75) analysis.title = candidateTitle;
+    }
 
     const price = estimatePrice(analysis);
 
@@ -284,6 +309,8 @@ export async function POST(request: Request) {
       oemCheck,
       oemWeb,
       sideCorrectedFrom,
+      oemFromCodes,
+      oemFromUser,
       usage,
     });
   } catch (error) {

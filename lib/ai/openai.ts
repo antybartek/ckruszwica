@@ -27,6 +27,7 @@ export interface PartAnalysis {
   title: string;
   oem: string;
   oemAlt: string[];
+  visibleCodes: string[];
   brand: string;
   model: string;
   yearRange: string;
@@ -56,6 +57,7 @@ const ANALYSIS_SCHEMA = {
     "title",
     "oem",
     "oemAlt",
+    "visibleCodes",
     "brand",
     "model",
     "yearRange",
@@ -81,6 +83,7 @@ const ANALYSIS_SCHEMA = {
     title: { type: "string" },
     oem: { type: "string" },
     oemAlt: { type: "array", items: { type: "string" } },
+    visibleCodes: { type: "array", items: { type: "string" } },
     brand: { type: "string" },
     model: { type: "string" },
     yearRange: { type: "string" },
@@ -130,7 +133,8 @@ const ANALYSIS_SYSTEM = `Jesteś ekspertem od używanych części samochodowych 
 Analizujesz zdjęcia części i przygotowujesz komplet danych do formularza (strona + Allegro).
 
 ZASADY:
-1. Numer OEM podawaj TYLKO jeśli jest wyraźnie widoczny na zdjęciu (etykieta, nadruk) lub w uwagach użytkownika. Jeśli nie widzisz go, zostaw "oem": "" i "oemVisible": false. Nie wymyślaj numerów.
+1. Numer OEM podawaj TYLKO jeśli jest wyraźnie widoczny na zdjęciu (etykieta, nadruk, wytłoczony) lub w uwagach użytkownika. Jeśli nie widzisz go, zostaw "oem": "" i "oemVisible": false. Nie wymyślaj numerów.
+   Dodatkowo w "visibleCodes" wypisz WSZYSTKIE widoczne na zdjęciach kody i numery alfanumeryczne (5–20 znaków, zawierające cyfry) — naklejki, nadruki, odlewy, kody QR, np. ["8E0807241C","5K0858248C"]. To mogą być numery OEM, numery producenta lub kody odlewu. Przepisuj je wiernie, bez zgadywania; nie powtarzaj tych samych.
 2. Marka/model auta: tylko jeśli da się rozpoznać po kształcie części lub napisie. W przeciwnym razie pusty string.
 3. Strona części ma DWA niezależne wymiary — podawaj oba:
    - "sideFront": "przód" (część montowana z przodu auta) albo "tył" (z tyłu),
@@ -212,6 +216,7 @@ function normalizeAnalysis(value: PartAnalysis): PartAnalysis {
     title: (value.title || "").slice(0, 75).trim(),
     oem: (value.oem || "").trim().toUpperCase(),
     oemAlt: (value.oemAlt || []).map((item) => item.trim().toUpperCase()).filter(Boolean).slice(0, 6),
+    visibleCodes: (value.visibleCodes || []).map((item) => item.trim().toUpperCase()).filter(Boolean).slice(0, 12),
     confidence: Math.max(0, Math.min(1, Number(value.confidence) || 0)),
   };
 }

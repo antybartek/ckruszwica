@@ -15,6 +15,7 @@ interface ScanResult {
     title: string;
     oem: string;
     oemAlt: string[];
+    visibleCodes: string[];
     brand: string;
     model: string;
     yearRange: string;
@@ -39,6 +40,8 @@ interface ScanResult {
   oemCheck: { found: boolean; count: number; example: string; front: string; hand: string; source: string } | null;
   oemWeb: { part: string; side: string; front: string; hand: string; oemMatch: boolean; brand: string; model: string; summary: string } | null;
   sideCorrectedFrom: { front: string; hand: string } | null;
+  oemFromCodes?: boolean;
+  oemFromUser?: boolean;
   usage?: { input: number; output: number };
 }
 
@@ -61,6 +64,7 @@ export function AiProductCreator() {
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
+  const [oemHint, setOemHint] = useState("");
   const [scanning, setScanning] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -112,6 +116,7 @@ export function AiProductCreator() {
       const body = new FormData();
       files.forEach((file) => body.append("images", file));
       body.append("notes", notes);
+      body.append("oemHint", oemHint);
       const response = await fetch("/api/ai/product/scan", { method: "POST", body });
       const data = (await response.json()) as ScanResult & { error?: string };
       if (!response.ok) throw new Error(data.error || "Analiza nie powiodła się.");
@@ -236,6 +241,15 @@ export function AiProductCreator() {
           </div>
 
           <label className="mt-3 block">
+            <span className="mb-1 block text-[11px] font-medium text-steel">Numer OEM (opcjonalnie — jeśli znasz; nadpisuje odczyt ze zdjęcia)</span>
+            <input
+              value={oemHint}
+              onChange={(event) => setOemHint(event.target.value)}
+              placeholder="np. 5N1941032AB"
+              className="w-full rounded-xl border border-ink/10 bg-white px-3 py-2 font-mono text-[12px] outline-none focus:border-ink/30"
+            />
+          </label>
+          <label className="mt-3 block">
             <span className="mb-1 block text-[11px] font-medium text-steel">Uwagi dla AI (opcjonalnie)</span>
             <textarea
               value={notes}
@@ -300,6 +314,19 @@ export function AiProductCreator() {
                 {result.oemWeb && !result.oemWeb.oemMatch && (
                   <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10.5px] text-amber-900">
                     OEM niepotwierdzony w wyszukiwaniu
+                  </span>
+                )}
+                {result.oemFromUser && (
+                  <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-[10.5px] text-steel">OEM z formularza</span>
+                )}
+                {result.oemFromCodes && (
+                  <span className="rounded-full bg-moss-soft px-2 py-0.5 text-[10.5px] text-moss">
+                    OEM z odczytu kodu (potwierdzony w katalogu)
+                  </span>
+                )}
+                {!result.analysis.oem && result.analysis.visibleCodes?.length > 0 && (
+                  <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-[10.5px] text-steel">
+                    widoczne kody: {result.analysis.visibleCodes.slice(0, 4).join(", ")}
                   </span>
                 )}
                 {result.usage && (
