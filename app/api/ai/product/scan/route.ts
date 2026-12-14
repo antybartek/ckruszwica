@@ -7,7 +7,8 @@ import { queryShoperCatalog } from "@/lib/shoper/catalog";
 import { SHOPER_CATEGORY_BY_KEY } from "@/lib/shoper/links";
 import { MAKES, MODELS } from "@/lib/catalog";
 import { applySideCorrection, sideFromText, sideLabel, type SideParts } from "@/lib/ai/side";
-import { buildVerifiedCopy, partTypeFromCatalogName, titleCase, type VerifiedFacts } from "@/lib/ai/verified";
+import { buildOfferTitle, buildVerifiedCopy, partTypeFromCatalogName, titleCase, type VerifiedFacts } from "@/lib/ai/verified";
+import { estimateAllegroPrice } from "@/lib/ai/allegro-price";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -276,7 +277,27 @@ export async function POST(request: Request) {
       if (candidateTitle.length <= 75) analysis.title = candidateTitle;
     }
 
-    const price = catalogLookupEnabled ? estimatePrice(analysis) : null;
+    let price: {
+      suggested: number;
+      min: number;
+      max: number;
+      count: number;
+      basis: string;
+      source?: string;
+    } | null = null;
+    if (catalogLookupEnabled) {
+      const catalogPrice = estimatePrice(analysis);
+      if (catalogPrice) price = { ...catalogPrice, source: "katalog" };
+    }
+
+    let priceDebug: string | null = null;
+    try {
+      const allegroPrice = await estimateAllegroPrice(analysis);
+      if (allegroPrice) price = allegroPrice;
+      else priceDebug = "estimateAllegroPrice: brak wyników";
+    } catch (error) {
+      priceDebug = error instanceof Error ? error.message : String(error);
+    }
 
     // Weryfikacja OEM: najpierw nasz katalog (darmowe); web_search tylko gdy katalog nie podaje strony.
     const oemCheck = catalogLookupEnabled && analysis.oem ? verifyOem(analysis.oem) : null;
@@ -379,6 +400,18 @@ export async function POST(request: Request) {
       }
     }
 
+    if (analysis.brand || analysis.model) {
+      analysis.title = buildOfferTitle({
+        partType: analysis.partName,
+        brand: analysis.brand,
+        model: analysis.model,
+        front: analysis.sideFront,
+        hand: analysis.sideHand,
+        oem: analysis.oem,
+        yearRange: analysis.yearRange,
+      });
+    }
+
     return NextResponse.json({
       id,
       images: { originals: saved.map((file) => file.url) },
@@ -391,6 +424,7 @@ export async function POST(request: Request) {
       oemFromUser,
       dataFromCatalog,
       catalogLookup: catalogLookupEnabled,
+      priceDebug,
       usage,
     });
   } catch (error) {

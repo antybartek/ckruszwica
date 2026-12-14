@@ -78,6 +78,40 @@ function cleanConditionNotes(text: string) {
     .trim();
 }
 
+export interface OfferTitleInput {
+  partType: string;
+  brand: string;
+  model: string;
+  front: string;
+  hand: string;
+  oem: string;
+  yearRange?: string;
+}
+
+/** Tytuł oferty: ZAWSZE ze marką i modelem auta (gdy znane), maks. 75 znaków. */
+export function buildOfferTitle(input: OfferTitleInput): string {
+  const part = input.partType.trim();
+  const side = [input.hand, input.front].filter(Boolean).join(" ").trim();
+  const vehicle = [input.brand, input.model].filter(Boolean).join(" ").trim();
+  const year = input.yearRange?.trim() ?? "";
+  const variants = [
+    [part, side, vehicle, year, input.oem],
+    [part, vehicle, year, input.oem],
+    [part, vehicle, input.oem],
+    [part, side, vehicle, input.oem],
+    [vehicle, part, input.oem],
+    [part, input.oem],
+  ];
+  for (const variant of variants) {
+    const title = variant.filter(Boolean).join(" ").trim();
+    if (title.length > 75) continue;
+    if (title.length < 12) continue;
+    return title.charAt(0).toUpperCase() + title.slice(1);
+  }
+  const fallback = [part, vehicle, input.oem].filter(Boolean).join(" ").trim();
+  return fallback.slice(0, 75).trim();
+}
+
 export interface VerifiedCopy {
   title: string;
   description: string;
@@ -95,13 +129,15 @@ export function buildVerifiedCopy(analysis: PartAnalysis, facts: VerifiedFacts):
   const year = facts.yearRange ? ` (${facts.yearRange})` : "";
   const partType = facts.partType || cleanPartType(analysis.partName) || "Część samochodowa";
 
-  const pieces = [partType, side, vehicle, facts.yearRange ? facts.yearRange : "", facts.ean || analysis.oem].filter(Boolean);
-  let title = pieces.join(" ").trim();
-  if (title.length > 75) {
-    title = [partType, side, vehicle, analysis.oem].filter(Boolean).join(" ").trim();
-  }
-  if (title.length > 75) title = title.slice(0, 75).trim();
-  title = title.charAt(0).toUpperCase() + title.slice(1);
+  const title = buildOfferTitle({
+    partType,
+    brand: facts.brand,
+    model: facts.model,
+    front: facts.front,
+    hand: facts.hand,
+    oem: analysis.oem,
+    yearRange: facts.yearRange,
+  });
 
   const condition = GRADE_LABEL[analysis.conditionGrade] ?? GRADE_LABEL.B;
   const damage = analysis.damageNotes.filter(Boolean).join("; ");
